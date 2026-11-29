@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<title>Passer l'hiver : les végétaux — Le passage secret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe3; --paper:#fffaf2; --ink:#2b2118; --muted:#7a6a58; --line:#e3d5bf;
+  --ochre:#2f6aa8; --ochre-l:#e3eefa; --char:#1f2f4a; --moss:#3f7d4e; --moss-l:#e5f3e8;
+  --red:#b3392c; --red-l:#fbe6e3; --gold:#c9961f; --gold-l:#fdf3d8; --blue:#2f6aa8; --blue-l:#e6eff9;
+}
+*{box-sizing:border-box}
+:root{color-scheme:light}
+.retour{display:inline-block;color:#bcd3f0;text-decoration:none;font-weight:800;font-size:15px;padding:0 0 8px}
+#atelier-progression-box{margin-top:14px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--char);color:#fff;padding:14px 16px 0}
+header .top{max-width:860px;margin:0 auto}
+header small{color:#bcd3f0;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+header h1{margin:2px 0 10px;font-size:24px}
+nav{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto}
+nav button{flex:1;min-width:110px;border:0;border-radius:10px 10px 0 0;padding:10px 8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:#3b5580;color:#e3eefa}
+nav button.on{background:var(--bg);color:var(--char)}
+main{max-width:860px;margin:0 auto;padding:16px 16px 140px}
+h2{font-size:21px;margin:22px 0 8px;color:var(--char)}
+.part{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.part h3{margin:0 0 8px;font-size:18px;color:var(--ochre)}
+.part ul{margin:6px 0;padding-left:20px}
+.part li{margin:3px 0}
+.def{background:var(--ochre-l);border-left:5px solid var(--ochre);border-radius:8px;padding:8px 10px;margin:8px 0}
+.warn{background:var(--red-l);border-left:5px solid var(--red);border-radius:8px;padding:8px 10px;margin:8px 0}
+.tip{background:var(--gold-l);border-left:5px solid var(--gold);border-radius:8px;padding:8px 10px;margin:8px 0}
+.k{font-weight:700;color:var(--char)}
+body.mem .k{color:transparent;background:#e9dcc6;border-radius:4px;cursor:pointer;user-select:none}
+body.mem .k.show{color:var(--moss);background:var(--moss-l)}
+.memctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--char);color:#fff}
+.btn.alt{background:#fff;color:var(--char);border:2px solid var(--char)}
+.btn.ok{background:var(--moss)}
+.btn:disabled{opacity:.45;cursor:default}
+.done-btn{margin-top:8px}
+.done-btn.on{background:var(--moss)}
+/* frise */
+.frise{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin-top:6px}
+.frise .d{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.frise .e{padding:4px 8px;border-radius:6px}
+.frise .pa{background:var(--ochre-l)}
+.frise .ne{background:var(--moss-l)}
+.frise .sep{grid-column:1/-1;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+/* exercices */
+.intro{background:var(--paper);border:2px solid var(--char);border-radius:14px;padding:12px 14px}
+.prog{height:10px;background:#e7dbc8;border-radius:6px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--ochre);width:0;transition:width .3s}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card .n{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.card .q{font-weight:600;margin:4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ochre)}
+.opt.good{border-color:var(--moss);background:var(--moss-l)}
+.opt.bad{border-color:var(--red);background:var(--red-l)}
+.bar{display:flex;margin:6px 0;font-weight:800;font-size:15px;max-width:460px}
+.bar span{border:2px solid #222;padding:7px 4px;text-align:center;margin-right:-2px;white-space:nowrap;overflow:hidden}
+.bar .t{background:#dfe9f5}.bar .a{background:var(--ochre-l)}.bar .b{background:var(--moss-l)}
+.bar .q{background:#fff;border-style:dashed;color:var(--red)}
+.bar .vide{border:none;background:none}
+.barlbl{font-size:13px;color:var(--muted);font-weight:700;margin-top:8px}
+.opt.sel{border-color:var(--char);background:#efe3d0}
+.revoir{background:#fff;border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin:14px 0;text-align:left}
+.revoir h3{margin-top:0;color:var(--red)}
+.revoir .part{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--paper)}
+.revoir .ques{margin:4px 0 8px;padding-left:18px}
+input[type=text],textarea{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%;max-width:340px}
+textarea{max-width:100%;min-height:70px;resize:vertical}
+input.blank{width:auto;min-width:90px;max-width:170px;padding:3px 6px;margin:2px 2px;display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{font-size:14px;color:var(--blue);background:var(--blue-l);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+.fb{margin-top:8px;border-radius:8px;padding:7px 10px;font-size:15px}
+.fb.ok{background:var(--moss-l);color:#1f5131}
+.fb.mid{background:var(--gold-l);color:#6b4e08}
+.fb.ko{background:var(--red-l);color:#7d241a}
+.seq{min-height:38px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.seq span{background:var(--char);color:#fff;border-radius:8px;padding:4px 10px}
+.sort{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center}
+.sort .opt{padding:5px 10px;font-size:14px}
+.result{border-radius:14px;padding:16px;margin:18px 0;text-align:center}
+.result.ok{background:var(--moss-l);border:2px solid var(--moss)}
+.result.ko{background:var(--red-l);border:2px solid var(--red)}
+.result .big{font-size:40px;font-weight:900}
+.notes{position:fixed;left:0;right:0;bottom:0;background:var(--char);color:#fff;z-index:20;box-shadow:0 -4px 14px rgba(0,0,0,.2)}
+.notes .in{max-width:860px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notes .box{background:#33466a;border-radius:10px;padding:6px 10px}
+.notes .lab{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#e8c9a6}
+.notes .val{font-size:18px;font-weight:800}
+.notes .ver{font-size:13px}
+.notes .ver.ok{color:#9fe0ae}.notes .ver.ko{color:#ffb4a8}
+.hidden{display:none}
+body.lock nav, body.lock .retour, body.lock #tab-lecon, body.lock #tab-aide{display:none!important}
+#lockBar{max-width:860px;margin:0 auto;padding:10px 0 12px;font-weight:800;color:#ffd9b0}
+.gate ul{margin:6px 0 10px;padding-left:20px}
+.gate .row{margin-top:8px}
+@media (max-width:520px){
+  html,body{font-size:16px}
+  .notes .val{font-size:16px}
+  .sort{grid-template-columns:1fr auto}
+  .sort .lbl{grid-column:1/-1;margin-top:4px}
+}
+.svgbox{overflow-x:auto;margin:6px 0}.svgbox svg{max-width:100%;height:auto}
+.verif{background:#fff;border:2px dashed var(--ochre);border-radius:12px;padding:10px 12px;margin:12px 0 4px}
+.verif-t{font-weight:800;color:var(--ochre);margin-bottom:4px}
+.qcm-v{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.btn-v{font:inherit;font-weight:700;text-align:left;background:#fff;border:2px solid #e2d6c3;border-radius:12px;padding:11px 14px;cursor:pointer;color:inherit}
+.btn-v:hover{border-color:var(--ochre);background:#fffaf2}
+.vq{padding:6px 0;border-top:1px dotted var(--line)}
+.vq:first-of-type{border-top:0}
+nav button.locked{opacity:.55}
+nav button.locked::before{content:"🔒 "}
+.gatebox{background:#fff;border:2px solid var(--ochre);border-radius:14px;padding:16px;margin:12px 0}
+.gatebox h3{margin-top:0}
+.steps3{display:flex;gap:6px;margin:4px 0 6px;font-size:14px;font-weight:800}
+.steps3 span{flex:1;text-align:center;border-radius:8px;padding:3px;background:#eee;color:#777}
+.steps3 span.ok{background:var(--moss-l);color:#1f5131}
+.steps3 span.cur{background:var(--gold-l);color:#6b4e08}
+.ex{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+
+.frise.f4{grid-template-columns:auto 1fr auto 1fr}
+.say{border:0;background:none;cursor:pointer;font-size:16px;padding:0 3px;line-height:1;vertical-align:middle}
+body.noson .say, body.noson .ecoute{display:none}
+.ecoute{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.ecoute a{font-size:13px;color:var(--muted)}
+.txt{background:#fff;border:2px solid var(--char);border-radius:12px;padding:10px 14px;margin:8px 0 12px;line-height:1.7}
+.txt h4{margin:0 0 4px;font-size:18px;color:var(--char)}
+.txt .num{font-weight:900;color:var(--ochre)}
+.poem{font-style:italic;line-height:1.6}
+.fr{color:var(--muted);font-size:15px}
+.sort.cx{grid-template-columns:auto repeat(var(--n),minmax(44px,auto));justify-content:start}
+.sort.cx .lbl{font-weight:800;text-align:right;padding-right:6px}
+.sort.cx.stack{grid-template-columns:repeat(var(--n),minmax(64px,auto))}
+.sort.cx.stack .lbl{grid-column:1/-1;text-align:left;margin-top:6px}
+@media (max-width:520px){
+  .sort:not(.cx){grid-template-columns:1fr 1fr}
+  .sort.cx{grid-template-columns:auto repeat(var(--n),1fr)}
+  .sort.cx .lbl{grid-column:auto;margin-top:0}
+  .sort.cx.stack{grid-template-columns:repeat(var(--n),1fr)}
+  .sort.cx.stack .lbl{grid-column:1/-1;margin-top:6px}
+  .sort.cx.stack .opt{padding:6px 2px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="retour" href="../passage-secret.html">← Retour au passage secret</a><br>
+    <small>🗝️ Passage secret · Raphaël · 6e · SVT · les saisons, partie II</small>
+    <h1>Passer l'hiver : les végétaux (et le début des animaux)</h1>
+  </div>
+  <nav>
+    <button data-tab="lecon" class="on">1 · La leçon</button>
+    <button data-tab="aide">2 · Avec aide</button>
+    <button data-tab="sans">3 · Sans aide</button>
+  </nav>
+  <div id="lockBar" class="hidden">🔒 Contrôle en cours : la leçon et l'aide sont verrouillées jusqu'à la dernière question.</div>
+</header>
+
+<main>
+<section id="tab-lecon">
+  <div class="memctl">
+    <button class="btn" id="memBtn">Mode mémoire : cacher les mots-clés</button>
+    <span id="memInfo" class="hidden" style="font-size:14px;color:var(--muted)">Dis le mot à voix haute, puis touche la case pour vérifier.</span>
+  </div>
+  <div class="tip"><b>SVT · II. Les stratégies pour passer l'hiver</b> (1. chez les végétaux, et le début des animaux). Court : <b>15 à 20 minutes</b>.</div>
+  <div class="gatebox" style="margin-top:0"><b>Les règles du parcours :</b>
+    <ol style="margin:6px 0 0">
+      <li><b>La leçon</b> : à la fin de chaque bloc, 3 questions à choix. <b>Une seule erreur = tu recommences à la question 1</b> du bloc.</li>
+      <li><b>Avec aide</b> : s'ouvre quand les 4 blocs de la leçon sont réussis.</li>
+      <li><b>Sans aide</b> : s'ouvre quand tu as au moins <b>15 / 20</b> dans la partie avec aide.</li>
+    </ol></div>
+
+  <div class="part" data-part="p1">
+    <h3>1) Plantes annuelles et plantes vivaces</h3>
+    <p>À la belle saison, on colorie en <b>vert</b> ce qui disparaît l'hiver et en <b>marron</b> ce qui reste. En hiver, chaque plante a une forme différente :</p>
+    <div class="frise">
+      <div class="d">Chêne</div><div class="e pa">branches portant des <span class="k">bourgeons</span></div>
+      <div class="d">Épicéa</div><div class="e ne">feuilles (aiguilles) <b>persistantes</b></div>
+      <div class="d">Pissenlit</div><div class="e pa"><span class="k">rosette</span> de feuilles</div>
+      <div class="d">Crocus</div><div class="e ne"><span class="k">bulbe</span></div>
+      <div class="d">Primevère</div><div class="e pa"><span class="k">rhizome</span> (= tige souterraine)</div>
+      <div class="d">Blé, moutarde</div><div class="e ne"><span class="k">graine</span> seulement</div>
+    </div>
+    <div class="def">Les végétaux qui passent l'hiver <b>seulement sous forme de graine</b> et qui vivent <b>moins d'une année</b> sont des plantes <span class="k">annuelles</span> (blé, moutarde des champs).<br>
+      Les autres sont des plantes <span class="k">vivaces</span> : un morceau de la plante reste vivant (chêne, épicéa, pissenlit, crocus, primevère).</div>
+    <div class="tip">Tom veut un jardin fleuri chaque printemps sans beaucoup jardiner : il plante des <b>vivaces</b>, pas besoin de les replanter chaque année.</div>
+    <button class="btn alt done-btn" data-done="p1">J'ai bien compris</button>
+  </div>
+
+  <div class="part" data-part="p2">
+    <h3>2) Le gel et l'expérience du sulfate de cuivre</h3>
+    <p>Les végétaux contiennent beaucoup d'<b>eau</b>. Quand il gèle, cette eau forme des <span class="k">cristaux</span> de glace dans le végétal, qui le <b>tuent</b>.</p>
+    <div class="def">Le <b>sulfate de cuivre anhydre</b> est <b>blanc</b>. Il devient <span class="k">bleu</span> en présence d'eau.</div>
+    <div class="frise">
+      <div class="d">Fruit</div><div class="e pa">bleu → il contient de l'eau</div>
+      <div class="d">Bourgeon</div><div class="e pa">bleu → il contient de l'eau</div>
+      <div class="d">Bulbe</div><div class="e pa">bleu → il contient de l'eau</div>
+      <div class="d">Graine</div><div class="e ne"><b>blanc</b> → elle ne contient <b>pas</b> d'eau</div>
+    </div>
+    <div class="def">La <span class="k">graine</span> est la forme la plus résistante au gel : elle est <span class="k">déshydratée</span> (sans eau), donc pas de cristaux de glace.</div>
+    <div class="tip">Méthode de la phrase : « J'observe que le sulfate de cuivre devient bleu. J'en déduis que la pomme contient de l'eau. »</div>
+    <button class="btn alt done-btn" data-done="p2">J'ai bien compris</button>
+  </div>
+
+  <div class="part" data-part="p3">
+    <h3>3) Le bulbe, le bourgeon et le bilan</h3>
+    <p><b>Le bulbe</b> contient une tige miniature, des feuilles miniatures et des écailles pleines de <span class="k">réserves</span>. Il est caché <b>dans le sol</b> :</p>
+    <div class="svgbox"><svg viewBox="0 0 340 210" width="340" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Nunito,sans-serif"><line x1="36" y1="180.0" x2="328" y2="180.0" stroke="#e5e5e5"/><text x="32" y="184.0" font-size="10" text-anchor="end">-10</text><line x1="36" y1="133.2" x2="328" y2="133.2" stroke="#e5e5e5"/><text x="32" y="137.2" font-size="10" text-anchor="end">-4</text><line x1="36" y1="102.0" x2="328" y2="102.0" stroke="#bbb"/><text x="32" y="106.0" font-size="10" text-anchor="end">0</text><line x1="36" y1="70.8" x2="328" y2="70.8" stroke="#e5e5e5"/><text x="32" y="74.8" font-size="10" text-anchor="end">4</text><line x1="36" y1="55.2" x2="328" y2="55.2" stroke="#e5e5e5"/><text x="32" y="59.2" font-size="10" text-anchor="end">6</text><line x1="36" y1="24.0" x2="328" y2="24.0" stroke="#e5e5e5"/><text x="32" y="28.0" font-size="10" text-anchor="end">10</text><text x="36.0" y="193" font-size="10" text-anchor="middle">0</text><text x="72.5" y="193" font-size="10" text-anchor="middle">3</text><text x="109.0" y="193" font-size="10" text-anchor="middle">6</text><text x="145.5" y="193" font-size="10" text-anchor="middle">9</text><text x="182.0" y="193" font-size="10" text-anchor="middle">12</text><text x="218.5" y="193" font-size="10" text-anchor="middle">15</text><text x="255.0" y="193" font-size="10" text-anchor="middle">18</text><text x="291.5" y="193" font-size="10" text-anchor="middle">21</text><text x="328.0" y="193" font-size="10" text-anchor="middle">24</text><line x1="36" y1="180" x2="328" y2="180" stroke="#2b2118" stroke-width="1.5"/><line x1="36" y1="180" x2="36" y2="18" stroke="#2b2118" stroke-width="1.5"/><polyline fill="none" stroke="#b3392c" stroke-width="2.2" points="36.0,180.0 48.2,158.8 60.3,139.5 72.5,122.0 84.7,106.3 96.8,92.5 109.0,80.5 121.2,70.4 133.3,62.1 145.5,55.7 157.7,51.1 169.8,48.3 182.0,47.4 194.2,48.1 206.3,50.2 218.5,53.7 230.7,58.6 242.8,64.9 255.0,72.6 267.2,81.7 279.3,92.2 291.5,104.1 303.7,117.4 315.8,132.1 328.0,148.2"/><line x1="36.0" y1="70.8" x2="328.0" y2="70.8" stroke="#7a4b14" stroke-width="2.5" stroke-dasharray="8 5"/><text x="200.2" y="42.7" font-size="11" font-weight="800" fill="#b3392c">air</text><text x="273.2" y="64.8" font-size="11" font-weight="800" fill="#7a4b14">sol (10 cm)</text><text x="38" y="14" font-size="10">Température (°C)</text><text x="328" y="206" font-size="10" text-anchor="end">temps (heures)</text></svg></div><div style="font-size:13px;color:var(--muted)">Doc 2 : Température de l'air et du sol au cours d'une journée d'hiver (courbe redessinée d'après ton cahier)</div>
+    <div class="def">La nuit, l'air descend sous 0 °C, mais à 10 cm sous terre, la température reste à <span class="k">4</span> °C : dans le sol, le végétal est protégé du froid et ne gèle pas.</div>
+    <div class="svgbox"><svg viewBox="0 0 330 190" width="330" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Nunito,sans-serif"><path d="M70,180 C30,140 30,70 70,10 C110,70 110,140 70,180 Z" fill="#8a5a2b" stroke="#4a2e12" stroke-width="2"/><path d="M70,168 C42,135 42,78 70,30 C98,78 98,135 70,168 Z" fill="#f4efe6" stroke="#c9b89a"/><path d="M70,150 C55,128 55,95 70,62 C85,95 85,128 70,150 Z" fill="#7fbf6a" stroke="#3f7d4e"/><line x1="70" y1="18" x2="190" y2="30" stroke="#2b2118"/><text x="194" y="34" font-size="12">écailles protectrices</text><line x1="52" y1="80" x2="190" y2="86" stroke="#2b2118"/><text x="194" y="90" font-size="12">duvet cotonneux</text><line x1="70" y1="110" x2="190" y2="142" stroke="#2b2118"/><text x="194" y="146" font-size="12">futures feuilles</text></svg></div><div style="font-size:13px;color:var(--muted)">Doc 3 : coupe longitudinale du bourgeon de marronnier (schéma simplifié)</div>
+    <div class="def">Une goutte d'eau sur le bourgeon ne rentre pas : ses écailles sont <span class="k">imperméables</span>. Son <b>duvet cotonneux</b> protège les futures feuilles du froid.</div>
+    <div class="def"><b>Bilan :</b> en hiver, les arbres à feuilles <span class="k">caduques</span> (qui tombent) protègent leurs futures feuilles dans des bourgeons. D'autres végétaux changent de forme : graine, bulbe, rhizome… Ainsi, ils résistent au <b>froid</b> (protégés dans le sol ou grâce à un duvet cotonneux) et au <b>gel</b> (imperméables ou déshydratation).</div>
+    <div class="tip">Comme un chirurgien protège son patient avec des champs stériles, le bourgeon protège ses futures feuilles avec ses écailles.</div>
+    <button class="btn alt done-btn" data-done="p3">J'ai bien compris</button>
+  </div>
+
+  <div class="part" data-part="p4">
+    <h3>4) Et les animaux ? (début)</h3>
+    <p>Pour chaque animal, on cherche à chaque saison :</p>
+    <ul>
+      <li>sa <span class="k">forme</span> de vie : adulte ou jeune ; <b>larve</b> (= jeune issu d'un œuf qui ne ressemble pas à l'adulte) ; <span class="k">chrysalide</span> (= cocon où la chenille se transforme en papillon) ;</li>
+      <li>son <b>milieu de vie</b> = où il vit ;</li>
+      <li>son <b>régime alimentaire</b> = ce qu'il mange ;</li>
+      <li>son <b>comportement</b> = ce qu'il fait : actif ou inactif ? hiberne ?</li>
+    </ul>
+    <div class="ex"><b>Le papillon machaon :</b> en automne, c'est une <b>chenille</b> sur sa plante nourricière. En <b>hiver</b>, c'est une <b>chrysalide</b> : il est immobile, ne s'alimente pas, et passe tout l'hiver comme ça.</div>
+    <button class="btn alt done-btn" data-done="p4">J'ai bien compris</button>
+  </div>
+
+  <div id="partLock" class="warn hidden"></div>
+  <div id="leconFinie" class="def hidden" style="border-left-color:var(--moss);background:var(--moss-l)"><b>Bravo, toute la leçon est réussie !</b> La partie <b>avec aide</b> est ouverte. Tu peux d'abord réciter avec le <b>mode mémoire</b>.<br><button class="btn" id="goAide" style="margin-top:8px">Aller à la partie avec aide →</button></div>
+</section>
+
+<!-- ================= EXERCICES ================= -->
+<section id="tab-aide" class="hidden"></section>
+<section id="tab-sans" class="hidden"></section>
+</main>
+
+<div class="notes">
+  <div class="in">
+    <div class="box"><div class="lab">Note avec aide</div><div class="val" id="nAide">—</div><div class="ver" id="vAide">Pas encore faite</div></div>
+    <div class="box"><div class="lab">Note sans aide</div><div class="val" id="nSans">—</div><div class="ver" id="vSans">Pas encore faite</div></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../atelier-progression.js"></script>
+<script>
+var FICHE_CODE = "P021";
+/* ---------- Outils ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, attrs={}, html="") => { const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html) e.innerHTML=html; return e; };
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => (s||"").toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const lower = s => (s||"").toLowerCase().replace(/[^a-zà-ÿœ0-9]+/g," ").trim();
+function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+const tol = n => n<=3?0 : n<=6?1 : 2;
+/* Chaque profil (enfant) a sa propre progression sur cet appareil :
+   les clés enregistrées dans le navigateur portent l'identifiant du profil actif. */
+const PROFIL = (()=>{ try{ return localStorage.getItem("atelier_enfant_actif") || ""; }catch(e){ return ""; } })();
+const cle = k => PROFIL ? k+"__"+PROFIL : k;
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(cle(k))); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(cle(k), JSON.stringify(v)); }catch(e){} } };
+const fmt = x => (Math.round(x*100)/100).toString().replace(".",",");
+
+/* Compare une réponse tapée à la liste des réponses acceptées.
+   Retour : "exact" | "accent" | "fuzzy" | "no" */
+function matchWord(input, answers){
+  const ni = norm(input), li = lower(input), toks = ni.split(" ");
+  if(!ni) return "no";
+  let best = "no";
+  for(const a of answers){
+    const na = norm(a), la = lower(a);
+    if(li===la || (" "+li+" ").includes(" "+la+" ")) return "exact";
+    if(ni===na || (" "+ni+" ").includes(" "+na+" ")) best = "accent";
+    else if(best==="no"){
+      const t = tol(na.length);
+      const dg = s => (s.match(/\d+[a-z]*/g)||[]).join(" ");
+      if(t>0 && dg(ni)===dg(na) && (lev(ni,na)<=t || (!na.includes(" ") && toks.some(x => lev(x,na)<=t)))) best = "fuzzy";
+    }
+  }
+  return best;
+}
+/* Cherche un mot-clé (avec variantes) dans un texte libre */
+function hasKey(text, alts){
+  const nt = " "+norm(text)+" ", toks = norm(text).split(" ");
+  for(const a of alts){
+    const na = norm(a);
+    if(nt.includes(" "+na+" ")) return true;
+    if(na.includes(" ")) continue;
+    const t = tol(na.length);
+    if(toks.some(x => (t>0 && lev(x,na)<=t) || (na.length>=5 && x.startsWith(na)))) return true;
+  }
+  return false;
+}
+/* Lit une date tapée : renvoie {val, neg} */
+function parseDate(s){
+  const raw = (s||"").toLowerCase();
+  const neg = /-|−|av|avant/.test(raw);
+  const c = raw.replace(/\s/g,"");
+  const m = c.match(/\d+([.,]\d+)?/);
+  if(!m) return null;
+  let v = parseFloat(m[0].replace(",","."));
+  if(/million/.test(raw)) v *= 1e6;
+  return {val:v, neg};
+}
+
+
+const SON = false; function majManque(){ return false; }
+function estPiege(q, input){ const ni = norm(input); if(!ni) return false; const bons = q.a.map(norm); return [...(q.d||[]), ...(q.no||[])].some(x => { const nx = norm(x); return nx === ni && !bons.includes(nx); }); }
+document.body.classList.add("noson");
+/* ---------- Banque de questions ---------- */
+const PARTS = {p1:"Plantes annuelles et vivaces", p2:"Le gel et le sulfate de cuivre", p3:"Le bulbe, le bourgeon et le bilan", p4:"Les animaux en hiver"};
+const Wd = (part,q,a,show,d,aide,x) => Object.assign({part,type:"word",q,a,show,d,aide}, x||{});
+const I = "indice";
+const BANK = [
+  // --- p1
+  {part:"p1",type:"sort",w:2,stack:true,q:"Pour chaque plante, touche <b>annuelle</b> ou <b>vivace</b>.",cats:["annuelle","vivace"],items:[
+    ["le blé",0],["le chêne",1],["la moutarde des champs",0],["le crocus",1],["la primevère",1],["l'épicéa",1]]},
+  Wd("p1","En hiver, sous quelle forme trouve-t-on la <b>primevère</b> ? Écris un mot.",["rhizome"],"un rhizome (tige souterraine)",["bulbe"],I,{h:"une tige souterraine : commence par « r », 7 lettres"}),
+  Wd("p1","En hiver, le <b>pissenlit</b> forme une … de feuilles. Écris un mot.",["rosette"],"une rosette de feuilles",["graine"],I,{h:"commence par « r », 7 lettres"}),
+  Wd("p1","Une plante qui vit <b>moins d'une année</b> et passe l'hiver seulement sous forme de graine est une plante… (écris un mot)",["annuelle","annuel"],"annuelle",["vivace"],I,{h:"commence par « a », 8 lettres"}),
+  Wd("p1","Tom veut des fleurs chaque printemps sans tout replanter. Quel type de plantes doit-il planter ? Écris un mot.",["vivaces","vivace"],"des plantes vivaces",["annuelles"],I,{h:"commence par « v », 7 lettres"}),
+  // --- p2
+  Wd("p2","Quand il gèle, l'eau contenue dans le végétal forme des … de glace qui le tuent. Écris un mot.",["cristaux","cristal"],"cristaux",["glacons"],I,{h:"commence par « c », 8 lettres"}),
+  Wd("p2","Le sulfate de cuivre anhydre est blanc. En présence d'eau, il devient… (écris une couleur)",["bleu"],"bleu",["blanc","rouge"],I,{h:"la couleur du ciel"}),
+  Wd("p2","Dans l'expérience, quel organe est resté <b>blanc</b> ? Écris un mot.",["graine","la graine"],"la graine",["bulbe","bourgeon"],I,{h:"le blé passe l'hiver sous cette forme"}),
+  Wd("p2","La graine résiste au gel car elle ne contient pas d'eau : elle est… (écris un mot)",["deshydratee","deshydrate","deshydratation","seche"],"déshydratée",["mouillee"],I,{h:"commence par « d », 11 lettres"}),
+  // --- p3
+  Wd("p3","Doc 2 : à 10 cm sous terre, la température reste à combien de °C ? Écris le nombre.",["4"],"4 °C",["0","-10"],I,{h:"regarde la ligne en pointillés"}),
+  Wd("p3","Le bulbe contient des écailles pleines de… (écris un mot)",["reserves","reserve"],"réserves",["eau"],I,{h:"commence par « r », 8 lettres"}),
+  {part:"p3",type:"set",q:"Écris les 3 parties du bourgeon (doc 3) : les … protectrices, le … cotonneux, les futures …",groups:[["ecailles","ecaille"],["duvet"],["feuilles","feuille"]],show:"écailles, duvet, feuilles"},
+  Wd("p3","Une goutte d'eau ne rentre pas dans le bourgeon : ses écailles sont… (écris un mot)",["impermeables","impermeable"],"imperméables",["permeables"],I,{h:"commence par « i », 12 lettres"}),
+  {part:"p3",type:"def",w:2,mot:"Le bilan",cloze:"En hiver, les arbres à feuilles [[caduques]] protègent leurs futures feuilles dans des [[bourgeons]]. D'autres végétaux changent de [[forme]] : graine, bulbe, rhizome.",
+   groups:[["caduques","caduque","caduc"],["bourgeons","bourgeon"],["forme","formes"]]},
+  // --- p4
+  Wd("p4","En hiver, le papillon machaon est dans un cocon où la chenille se transforme. Ce cocon s'appelle une… (écris un mot)",["chrysalide"],"chrysalide",["larve"],I,{h:"commence par « c », 10 lettres"}),
+  Wd("p4","Un jeune issu d'un œuf, qui ne ressemble pas à l'adulte, s'appelle une… (écris un mot)",["larve"],"larve",["chrysalide"],I,{h:"commence par « l », 5 lettres"}),
+  Wd("p4","Ce que mange un animal s'appelle son régime… (écris un mot)",["alimentaire"],"alimentaire",["de vie"],I,{h:"commence par « a », 11 lettres"}),
+].filter(q=>q.type!=="intro");
+const PARTS_INTRO = {p3: "<div class=\"svgbox\"><svg viewBox=\"0 0 340 210\" width=\"340\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Nunito,sans-serif\"><line x1=\"36\" y1=\"180.0\" x2=\"328\" y2=\"180.0\" stroke=\"#e5e5e5\"/><text x=\"32\" y=\"184.0\" font-size=\"10\" text-anchor=\"end\">-10</text><line x1=\"36\" y1=\"133.2\" x2=\"328\" y2=\"133.2\" stroke=\"#e5e5e5\"/><text x=\"32\" y=\"137.2\" font-size=\"10\" text-anchor=\"end\">-4</text><line x1=\"36\" y1=\"102.0\" x2=\"328\" y2=\"102.0\" stroke=\"#bbb\"/><text x=\"32\" y=\"106.0\" font-size=\"10\" text-anchor=\"end\">0</text><line x1=\"36\" y1=\"70.8\" x2=\"328\" y2=\"70.8\" stroke=\"#e5e5e5\"/><text x=\"32\" y=\"74.8\" font-size=\"10\" text-anchor=\"end\">4</text><line x1=\"36\" y1=\"55.2\" x2=\"328\" y2=\"55.2\" stroke=\"#e5e5e5\"/><text x=\"32\" y=\"59.2\" font-size=\"10\" text-anchor=\"end\">6</text><line x1=\"36\" y1=\"24.0\" x2=\"328\" y2=\"24.0\" stroke=\"#e5e5e5\"/><text x=\"32\" y=\"28.0\" font-size=\"10\" text-anchor=\"end\">10</text><text x=\"36.0\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">0</text><text x=\"72.5\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">3</text><text x=\"109.0\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">6</text><text x=\"145.5\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">9</text><text x=\"182.0\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">12</text><text x=\"218.5\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">15</text><text x=\"255.0\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">18</text><text x=\"291.5\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">21</text><text x=\"328.0\" y=\"193\" font-size=\"10\" text-anchor=\"middle\">24</text><line x1=\"36\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"#2b2118\" stroke-width=\"1.5\"/><line x1=\"36\" y1=\"180\" x2=\"36\" y2=\"18\" stroke=\"#2b2118\" stroke-width=\"1.5\"/><polyline fill=\"none\" stroke=\"#b3392c\" stroke-width=\"2.2\" points=\"36.0,180.0 48.2,158.8 60.3,139.5 72.5,122.0 84.7,106.3 96.8,92.5 109.0,80.5 121.2,70.4 133.3,62.1 145.5,55.7 157.7,51.1 169.8,48.3 182.0,47.4 194.2,48.1 206.3,50.2 218.5,53.7 230.7,58.6 242.8,64.9 255.0,72.6 267.2,81.7 279.3,92.2 291.5,104.1 303.7,117.4 315.8,132.1 328.0,148.2\"/><line x1=\"36.0\" y1=\"70.8\" x2=\"328.0\" y2=\"70.8\" stroke=\"#7a4b14\" stroke-width=\"2.5\" stroke-dasharray=\"8 5\"/><text x=\"200.2\" y=\"42.7\" font-size=\"11\" font-weight=\"800\" fill=\"#b3392c\">air</text><text x=\"273.2\" y=\"64.8\" font-size=\"11\" font-weight=\"800\" fill=\"#7a4b14\">sol (10 cm)</text><text x=\"38\" y=\"14\" font-size=\"10\">Température (°C)</text><text x=\"328\" y=\"206\" font-size=\"10\" text-anchor=\"end\">temps (heures)</text></svg></div><div style=\"font-size:13px;color:var(--muted)\">Doc 2 : Température de l'air et du sol au cours d'une journée d'hiver (courbe redessinée d'après ton cahier)</div>"};
+const AUDIO_OK = SON;
+BANK.forEach((q,i)=>{ q.id=i; q.w = q.w || 1; });
+const DATES = [];
+
+
+/* ---------- Rendu des exercices ---------- */
+const MODES = {
+  aide: {key:"p021_note_aide", box:"#tab-aide", label:"avec aide", code:FICHE_CODE+"-aide"},
+  sans: {key:"p021_note_sans", box:"#tab-sans", label:"sans aide", code:FICHE_CODE}
+};
+let STATE = {};
+
+function startMode(mode, onlyIds){
+  const M = MODES[mode], root = $(M.box);
+  const ids = onlyIds || BANK.map(q=>q.id);
+  STATE[mode] = {ids, res:{}, retry:!!onlyIds};
+  root.innerHTML = "";
+  if(mode==="sans") root.classList.add("encours");
+  const intro = el("div",{class:"intro"});
+  if(mode==="aide"){
+    intro.innerHTML = `<b>Exercices AVEC aide</b> · ${ids.length} questions${onlyIds?" (seulement tes erreurs)":""}<br>
+      Parfois tu choisis parmi 3 réponses, mais le plus souvent <b>tu écris</b> avec un <span class="hint">indice</span>.
+      <b>Il faut au moins 15 / 20 (75 %) sur la partie complète pour ouvrir la partie sans aide.</b>`;
+  } else {
+    intro.innerHTML = `<b>Exercices SANS aide</b> · ${ids.length} questions${onlyIds?" (seulement tes erreurs)":""}<br>
+      Pas de choix proposé : <b>tu écris tout toi-même</b>, comme le jour du contrôle. Tu vois la correction après chaque réponse ; à la fin, tu refais les questions ratées.<br>
+      • Mot juste = 1 point. Mot presque juste (une petite faute d'orthographe) = ½ point.<br>
+      <b>Objectif : 15 / 20 (75 %) pour être prêt</b> (et gagner 3 vies pour la salle d'arcade, une seule fois pour cette fiche).`;
+  }
+  root.appendChild(intro);
+  const pr = el("div",{class:"prog"},"<i></i>"); root.appendChild(pr);
+  const cnt = el("div",{class:"cnt",style:"font-size:14px;color:var(--muted)"}); root.appendChild(cnt);
+  let lastPart = null, n = 0;
+  for(const id of ids){
+    const q = BANK[id];
+    if(q.part!==lastPart){ root.appendChild(el("h2",{},PARTS[q.part])); if(PARTS_INTRO[q.part]) root.appendChild(el("div",{},PARTS_INTRO[q.part])); lastPart=q.part; }
+    n++;
+    root.appendChild(renderCard(q, mode, n));
+  }
+  root.appendChild(el("div",{class:"resultZone"}));
+  updateProgress(mode);
+}
+
+function renderCard(q, mode, n){
+  const c = el("div",{class:"card","data-id":q.id});
+  c.appendChild(el("div",{class:"n"},`Question ${n}${q.w>1?` · ${fmt(q.w)} points`:""}`));
+  const body = el("div");
+  c.appendChild(body);
+  const fb = el("div",{class:"fb hidden"});
+  const done = (pts, msg) => { pts = Math.max(0, Math.min(q.w, pts)); STATE[mode].res[q.id]=pts; fb.className="fb "+(pts>=q.w?"ok":pts>0?"mid":"ko"); fb.innerHTML=msg; fb.classList.remove("hidden"); updateProgress(mode); };
+
+  if(q.type==="word" || q.type==="date"){
+    body.appendChild(el("div",{class:"q"}, q.type==="date" ? `Quelle est la date ? <b>${q.q}</b>` : q.q));
+    if(q.say){
+      const ec = el("div",{class:"ecoute"});
+      ec.appendChild(el("button",{class:"btn alt",type:"button","data-say":q.say},"🔊 Écouter"));
+      const lien = el("a",{href:"#"},"Pas de son ? Voir la phrase");
+      lien.onclick = e => { e.preventDefault(); lien.replaceWith(el("span",{class:"hint"},q.say)); };
+      ec.appendChild(lien); body.appendChild(ec);
+    }
+    const useQcm = mode==="aide" && (q.type==="date" || (q.d && q.aide!=="indice"));
+    if(useQcm){
+      let opts;
+      if(q.type==="date"){
+        const big = Math.abs(q.v)>=1e6;
+        const pool = shuffle(DATES.filter(x=>x.show!==q.show && (Math.abs(x.v)>=1e6)===big)).slice(0,2).map(x=>x.show);
+        opts = shuffle([q.show, ...pool]);
+      } else opts = shuffle([q.show, ...q.d]);
+      const box = el("div",{class:"opts"});
+      opts.forEach(o=>{
+        const b = el("button",{class:"opt"}, o);
+        b.onclick = () => {
+          box.querySelectorAll("button").forEach(x=>{ x.disabled=true; if(x.textContent===q.show) x.classList.add("good"); });
+          if(o===q.show) done(1,"Bravo !");
+          else { b.classList.add("bad"); done(0,`Non. La bonne réponse : <b>${q.show}</b>`); }
+        };
+        box.appendChild(b);
+      });
+      body.appendChild(box);
+    } else {
+      if(mode==="aide"){
+        const letters = q.show.replace(/[^A-Za-zÀ-ÿœ]/g,"").length;
+        body.appendChild(el("div",{class:"hint"}, q.h ? "Indice : "+q.h : `Indice : commence par « ${q.show[0]} », ${letters} lettres`));
+      }
+      const row = el("div",{class:"row"});
+      const inp = el("input",{type:"text",autocomplete:"off",autocapitalize:"off",spellcheck:"false",placeholder: q.type==="date"?"ex : -12 000":"écris ta réponse"});
+      const b = el("button",{class:"btn"},"Valider");
+      const go = () => {
+        if(!inp.value.trim()) return;
+        inp.disabled=true; b.disabled=true;
+        if(q.type==="date"){
+          const p = parseDate(inp.value), targets=[q.v,...q.alt].map(Math.abs);
+          if(p && targets.some(t=>Math.abs(p.val-t)<0.5)){
+            if(p.neg) done(1,`Bravo ! <b>${q.show}</b>`);
+            else done(0.5,`Le nombre est juste mais il manque le signe <b>-</b> : <b>${q.show}</b> (avant J.-C.). ½ point.`);
+          } else done(0,`Non. La bonne date : <b>${q.show}</b>`);
+        } else {
+          const r = estPiege(q, inp.value) ? "no" : matchWord(inp.value, q.a);
+          if((r==="exact"||r==="accent") && majManque(inp.value)) done(0.5,`Le mot est juste, mais il manque la <b>MAJUSCULE</b> : en anglais, les jours et les mois prennent toujours une majuscule → <b>${q.show}</b>. ½ point.`);
+          else if(r==="exact") done(1, q.multi ? `Bravo ! <b>${q.show}</b>` : "Bravo !");
+          else if(r==="accent") done(1,`Juste ! <b>${q.show}</b>`);
+          else if(r==="fuzzy") done(0.5,`Presque : il y a une petite erreur (une lettre ou un petit mot). Il faut écrire <b>${q.show}</b>. ½ point.`);
+          else done(0,`Non. La bonne réponse : <b>${q.show}</b>`);
+        }
+      };
+      b.onclick=go; inp.onkeydown=e=>{ if(e.key==="Enter") go(); };
+      row.append(inp,b); body.appendChild(row);
+    }
+  }
+
+  else if(q.type==="set"){
+    body.appendChild(el("div",{class:"q"},q.q));
+    if(mode==="aide") body.appendChild(el("div",{class:"hint"},"Indices : "+q.groups.map(g=>`« ${g[0][0].toUpperCase()}… » (${g[0].length} lettres)`).join(" · ")));
+    const row = el("div",{class:"row"});
+    const ins = q.groups.map(()=>{ const i=el("input",{type:"text",autocomplete:"off",autocapitalize:"off",spellcheck:"false",style:"max-width:170px"}); row.appendChild(i); return i; });
+    const b = el("button",{class:"btn"},"Valider"); row.appendChild(b);
+    b.onclick = () => {
+      if(ins.some(i=>!i.value.trim())) return;
+      ins.forEach(i=>i.disabled=true); b.disabled=true;
+      const used = new Set(); let pts=0, typo=false;
+      ins.forEach(i=>{
+        for(let g=0; g<q.groups.length; g++){
+          if(used.has(g)) continue;
+          const r = matchWord(i.value, q.groups[g]);
+          if(r!=="no"){ used.add(g); if(r==="fuzzy" || majManque(i.value)){ pts+=0.5; typo=true; } else pts+=1; break; }
+        }
+      });
+      const sc = pts/q.groups.length;
+      done(sc, sc>=1 ? "Bravo, tout est juste !" : `${fmt(pts)} sur ${q.groups.length}${typo?" (faute d'orthographe ou majuscule oubliée)":""}. Il fallait : <b>${q.show}</b>`);
+    };
+    body.appendChild(row);
+  }
+
+  else if(q.type==="order"){
+    body.appendChild(el("div",{class:"q"},q.q));
+    const seq = el("div",{class:"seq"}); const box = el("div",{class:"opts"});
+    const picked = [];
+    const v = el("button",{class:"btn"},"Valider"); v.disabled=true;
+    const clr = el("button",{class:"btn alt"},"Effacer");
+    shuffle(q.items).forEach(it=>{
+      const b = el("button",{class:"opt"},it);
+      b.onclick=()=>{ picked.push(it); b.disabled=true; b.classList.add("sel"); seq.appendChild(el("span",{},`${picked.length}. ${it}`)); v.disabled = picked.length<q.items.length; };
+      box.appendChild(b);
+    });
+    clr.onclick=()=>{ picked.length=0; seq.innerHTML=""; box.querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.remove("sel");}); v.disabled=true; };
+    v.onclick=()=>{
+      v.disabled=true; clr.disabled=true; box.querySelectorAll("button").forEach(b=>b.disabled=true);
+      const ok = picked.every((x,i)=>x===q.items[i]);
+      done(ok?q.w:0, ok?"Bravo, l'ordre est parfait !":`Non. Le bon ordre : <b>${q.items.join(" → ")}</b>`);
+    };
+    const row = el("div",{class:"row",style:"margin-top:8px"}); row.append(v,clr);
+    body.append(box, seq, row);
+  }
+
+  else if(q.type==="sort"){
+    body.appendChild(el("div",{class:"q"},q.q));
+    const grid = el("div",{class:"sort"+(q.cats.length>2?" cx":"")+(q.stack?" stack":""),style:"--n:"+q.cats.length}); const choice = {};
+    const v = el("button",{class:"btn",style:"margin-top:10px"},"Valider"); v.disabled=true;
+    q.items.forEach(([txt],i)=>{
+      grid.appendChild(el("div",{class:"lbl"},txt));
+      q.cats.forEach((cat,ci)=>{
+        const b = el("button",{class:"opt","data-r":i,"data-c":ci},cat);
+        b.onclick=()=>{ choice[i]=ci; grid.querySelectorAll(`[data-r="${i}"]`).forEach(x=>x.classList.toggle("sel", x===b)); v.disabled = Object.keys(choice).length<q.items.length; };
+        grid.appendChild(b);
+      });
+    });
+    v.onclick=()=>{
+      v.disabled=true; let good=0;
+      grid.querySelectorAll("button").forEach(b=>{
+        b.disabled=true; const r=+b.dataset.r, c=+b.dataset.c;
+        if(c===q.items[r][1]) b.classList.add("good");
+        if(choice[r]===c && c!==q.items[r][1]) b.classList.add("bad");
+      });
+      q.items.forEach(([,c],i)=>{ if(choice[i]===c) good++; });
+      const pts = Math.round(q.w*good/q.items.length*4)/4;
+      done(pts, `${good} lignes justes sur ${q.items.length} → ${fmt(pts)} / ${q.w} points.`);
+    };
+    body.append(grid, v);
+  }
+
+  else if(q.type==="def"){
+    body.appendChild(el("div",{class:"q"},`Définition : <b>${q.mot}</b>`));
+    const keys = [...q.cloze.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]);
+    const model = q.cloze.replace(/\[\[(.+?)\]\]/g,"<b>$1</b>");
+    if(mode==="aide"){
+      body.appendChild(el("div",{class:"hint"},"Complète les mots-clés : la première lettre est donnée."));
+      const p = el("div",{style:"line-height:2.2"});
+      const ins = [];
+      q.cloze.split(/(\[\[.+?\]\])/).forEach(part=>{
+        const m = part.match(/^\[\[(.+)\]\]$/);
+        if(m){ const w=m[1]; const i=el("input",{type:"text",class:"blank",autocomplete:"off",autocapitalize:"off",spellcheck:"false",placeholder:w[0]+"…"+" ("+w.length+")"}); ins.push([i,w]); p.appendChild(i); }
+        else p.appendChild(document.createTextNode(part));
+      });
+      const b = el("button",{class:"btn",style:"margin-top:6px"},"Valider");
+      b.onclick=()=>{
+        if(ins.some(([i])=>!i.value.trim())) return;
+        b.disabled=true; let got=0;
+        ins.forEach(([i,w])=>{ i.disabled=true; const r=matchWord(i.value,[w]); if(r==="exact"||r==="accent"){got+=1;i.style.borderColor="var(--moss)";} else if(r==="fuzzy"){got+=0.5;i.style.borderColor="var(--gold)";} else i.style.borderColor="var(--red)"; });
+        const pts = Math.round(q.w*got/ins.length*4)/4;
+        done(pts, `${fmt(got)} mot(s) juste(s) sur ${ins.length} → ${fmt(pts)} / ${q.w} points.<br>Définition complète : ${model}`);
+      };
+      body.append(p,b);
+    } else {
+      const ta = el("textarea",{placeholder:"Écris la définition complète, comme dans ta leçon.",autocapitalize:"off",spellcheck:"false"});
+      const b = el("button",{class:"btn",style:"margin-top:6px"},"Valider");
+      b.onclick=()=>{
+        if(ta.value.trim().length<3) return;
+        ta.disabled=true; b.disabled=true;
+        const miss=[]; let got=0;
+        q.groups.forEach((g,i)=>{ if(hasKey(ta.value,g)) got++; else miss.push(keys[i]||g[0]); });
+        const pts = Math.round(q.w*got/q.groups.length*4)/4;
+        done(pts, `${got} mot(s)-clé(s) sur ${q.groups.length} → ${fmt(pts)} / ${q.w} points.`
+          + (miss.length?`<br>Mots-clés oubliés : <b>${miss.join(", ")}</b>`:"<br>Tous les mots-clés y sont, bravo !")
+          + `<br>Définition de la leçon : ${model}`);
+      };
+      body.append(ta,b);
+    }
+  }
+  c.appendChild(fb);
+  return c;
+}
+
+/* ---------- Contrôle sans aide verrouillé ----------
+   Pendant le contrôle : plus d'accès à la leçon, ni à l'aide, ni au retour.
+   Quitter, recharger ou ouvrir la page ailleurs arrête le contrôle :
+   les questions non faites comptent 0. */
+const KEY_C = "p021_controle_en_cours";
+let LOCKED = false;
+function lock(on){
+  LOCKED = on;
+  document.body.classList.toggle("lock", on);
+  $("#lockBar").classList.toggle("hidden", !on);
+}
+function gateSans(){
+  const root = $("#tab-sans");
+  root.innerHTML = "";
+  const g = el("div",{class:"intro gate"});
+  g.innerHTML = `<div style="font-size:22px;font-weight:900">🔒 Le contrôle sans aide</div>
+    <p>C'est comme le vrai contrôle en classe. <b>Dès que tu commences :</b></p>
+    <ul>
+      <li>la <b>leçon</b> et les <b>exercices avec aide</b> sont <b>verrouillés</b> jusqu'à la dernière question ;</li>
+      <li>tu écris tout toi-même, sans choix proposé ;</li>
+      <li>si tu quittes ou recharges la page, le contrôle s'arrête et <b>les questions non faites comptent 0</b>.</li>
+    </ul>
+    <p>Commence seulement si tu connais ta leçon par cœur.</p>`;
+  const row = el("div",{class:"row"});
+  const go = el("button",{class:"btn"},"Commencer le contrôle");
+  go.onclick = () => startControle();
+  const back = el("button",{class:"btn alt"},"Pas encore, je révise");
+  back.onclick = () => $('nav button[data-tab="lecon"]').click();
+  row.append(go, back); g.appendChild(row);
+  root.appendChild(g);
+}
+function startControle(onlyIds){
+  startMode("sans", onlyIds);
+  lock(true);
+  store.set(KEY_C, {ids:STATE.sans.ids, res:{}, retry:STATE.sans.retry});
+  window.scrollTo({top:0});
+}
+/* Page rechargée ou ouverte ailleurs pendant un contrôle : il est arrêté et noté tel quel */
+function controleInterrompu(c){
+  const root = $("#tab-sans");
+  const faites = Object.keys(c.res||{}).length;
+  STATE.sans = {ids:c.ids, res:Object.assign({}, c.res||{}), retry:!!c.retry, interrompu:true};
+  c.ids.forEach(id=>{ if(STATE.sans.res[id]===undefined) STATE.sans.res[id]=0; });
+  root.innerHTML = `<div class="intro" style="border-color:var(--red)"><b>Contrôle interrompu.</b><br>
+    La page a été quittée, rechargée ou ouverte ailleurs pendant le contrôle.
+    Tu avais répondu à ${faites} question${faites>1?"s":""} sur ${c.ids.length} : les autres comptent 0.</div><div class="resultZone"></div>`;
+  try{ localStorage.removeItem(cle(KEY_C)); }catch(e){}
+  finish("sans");
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.tab==="sans"));
+  ["lecon","aide","sans"].forEach(t=>$("#tab-"+t).classList.toggle("hidden", t!=="sans"));
+}
+window.addEventListener("beforeunload", e => { if(LOCKED){ e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("storage", e => {
+  // Le contrôle a été arrêté depuis un autre onglet : celui-ci s'arrête aussi
+  if(e.key===cle(KEY_C) && e.newValue===null && LOCKED){
+    LOCKED = false;
+    alert("Le contrôle a été arrêté : la page a été ouverte ailleurs.");
+    location.reload();
+  }
+});
+
+function updateProgress(mode){
+  const S = STATE[mode], root = $(MODES[mode].box);
+  if(mode==="sans" && LOCKED) store.set(KEY_C, {ids:S.ids, res:S.res, retry:S.retry});
+  const doneN = Object.keys(S.res).length, total = S.ids.length;
+  root.querySelector(".prog i").style.width = (100*doneN/total)+"%";
+  const pts = Object.values(S.res).reduce((a,b)=>a+b,0);
+  const maxSoFar = Object.keys(S.res).reduce((a,id)=>a+BANK[id].w,0);
+  root.querySelector(".cnt").textContent = `Questions faites : ${doneN} / ${total}` + (doneN?` · points : ${fmt(pts)} / ${fmt(maxSoFar)}`:"");
+  if(doneN===total) finish(mode);
+}
+
+const PRET = 15;   // note sans aide pour « tu es prêt » (et 3 vies dans la salle d'arcade)
+function blocDe(q){ return q.part; }
+function texteQ(q){ const d=document.createElement("div"); d.innerHTML = q.type==="def" ? "Écrire : "+q.mot : q.q; return d.textContent; }
+/* Correction du contrôle : seulement les blocs de la leçon où il y a eu des erreurs */
+function correction(wrong){
+  const z = el("div",{class:"revoir"});
+  z.appendChild(el("h3",{},`📖 À refaire : ${wrong.length} question${wrong.length>1?"s":""} ratée${wrong.length>1?"s":""}`));
+  z.appendChild(el("p",{},"Relis les parties de la leçon où tu t'es trompé, puis refais seulement ces questions. <b>Ça ne te donne pas de point en plus</b> : c'est pour comprendre tes erreurs."));
+  ORDER.forEach(pid=>{
+    const qs = wrong.filter(id=>blocDe(BANK[id])===pid);
+    if(!qs.length) return;
+    const src = document.querySelector(`#tab-lecon [data-part="${pid}"]`);
+    const c = src.cloneNode(true);
+    c.classList.remove("hidden");
+    c.querySelectorAll(".verif,[data-done]").forEach(x=>x.remove());
+    c.querySelectorAll(".k").forEach(k=>k.classList.add("show"));
+    const t = el("div",{style:"font-weight:800;margin-top:10px"},`Tu t'es trompé ici (${qs.length}) :`);
+    const ul = el("ul",{class:"ques"}); qs.forEach(id=>ul.appendChild(el("li",{},texteQ(BANK[id]))));
+    z.append(t, ul, c);
+  });
+  const b = el("button",{class:"btn"},`J'ai relu : je refais mes ${wrong.length} question${wrong.length>1?"s":""} ratée${wrong.length>1?"s":""}`);
+  b.onclick = () => startControle(wrong);
+  z.appendChild(b);
+  return z;
+}
+function finish(mode){
+  const S = STATE[mode], M = MODES[mode], root = $(M.box);
+  const max = S.ids.reduce((a,id)=>a+BANK[id].w,0);
+  const pts = Object.values(S.res).reduce((a,b)=>a+b,0);
+  const pct = Math.round(100*pts/max);
+  const sur20 = Math.round(pts/max*20*2)/2;
+  const ok = mode==="sans" ? sur20>=PRET : pct>=75;
+  const wrong = S.ids.filter(id=>S.res[id] < BANK[id].w);
+  if(mode==="sans"){ lock(false); root.classList.remove("encours"); try{ localStorage.removeItem(cle(KEY_C)); }catch(e){} }
+  if(!S.retry){
+    const prev = store.get(M.key) || {};
+    store.set(M.key, {last:{sur20,pct,date:new Date().toLocaleDateString("fr-FR")}, best: (!prev.best || pct>prev.best.pct) ? {sur20,pct} : prev.best});
+    showNotes();
+  }
+  const z = root.querySelector(".resultZone");
+  z.innerHTML = "";
+  const r = el("div",{class:"result "+(ok?"ok":"ko")});
+  let titre, texte;
+  if(S.retry){
+    titre = wrong.length ? "Encore à revoir" : "Erreurs corrigées ✓";
+    texte = (wrong.length ? `Il reste ${wrong.length} question${wrong.length>1?"s":""} à revoir : relis encore la leçon.` : "Bravo, tu as compris tes erreurs !")
+      + (mode==="sans" ? " Ta note du contrôle ne change pas. Pour l'améliorer, refais le contrôle en entier (<b>Tout recommencer</b>)." : "");
+  } else if(mode==="sans"){
+    if(sur20>=PRET){ titre = "Tu es prêt pour ton contrôle ! ✓";
+      texte = "Excellent travail ! 🎮 <b>3 vies</b> t'attendent dans la salle d'arcade (une seule fois pour cette fiche). Elles s'ajoutent quand tu ouvres la salle d'arcade, et sont valables jusqu'à minuit ce jour-là."; }
+    else if(sur20>=PRET-2){ titre = "Presque prêt";
+      texte = `Il faut ${PRET} / 20 pour être prêt. Regarde ta correction ci-dessous, puis refais le contrôle en entier un peu plus tard.`; }
+    else { titre = "À retravailler";
+      texte = `Il faut ${PRET} / 20 pour être prêt. Regarde ta correction, relis la leçon en mode mémoire, puis refais le contrôle en entier un autre moment.`; }
+  } else {
+    titre = ok ? "Acquis ✓" : "À retravailler";
+    texte = ok ? "Bien joué ! Tu as au moins 15 / 20 : la partie <b>sans aide</b> est ouverte. C'est elle qui ressemble au contrôle."
+      : "Moins de 15 / 20 : la partie sans aide reste fermée. Relis la leçon en mode mémoire, entraîne-toi sur tes erreurs, puis clique sur <b>Tout recommencer</b> : il faut 15 / 20 sur une partie complète.";
+  }
+  r.innerHTML = `<div>${S.retry?"Correction de tes erreurs (sans note)":"Ta note "+M.label}</div>
+    ${S.retry ? `<div class="big">${S.ids.length-wrong.length} / ${S.ids.length}</div><div>questions réussies</div>` : `<div class="big">${fmt(sur20)} / 20</div>
+    <div><b>${pct} %</b> de bonnes réponses (${fmt(pts)} / ${fmt(max)} points)</div>`}
+    <p style="font-size:19px;font-weight:800">${titre}</p>
+    <p>${texte}</p>`;
+  const row = el("div",{class:"row",style:"justify-content:center"});
+  const relance = ids => { if(mode==="sans") startControle(ids); else { startMode(mode, ids); window.scrollTo({top:0}); } };
+  if(wrong.length && mode==="aide"){ const b=el("button",{class:"btn"},`Refaire mes ${wrong.length} erreur${wrong.length>1?"s":""}`); b.onclick=()=>relance(wrong); row.appendChild(b); }
+  const b2 = el("button",{class:"btn alt"},mode==="sans"?"Tout recommencer (nouveau contrôle noté)":"Tout recommencer"); b2.onclick=()=>relance(); row.appendChild(b2);
+  r.appendChild(row);
+  z.appendChild(r);
+  if(mode==="sans" && wrong.length) z.appendChild(correction(wrong));
+  if(!S.retry && typeof enregistrerProgression==="function"){
+    // Score enregistré en pourcentage (sur 100) : les demi-points restent des nombres entiers
+    const bc = el("div",{class:"bilan-card"}); r.appendChild(bc);
+    Promise.resolve(enregistrerProgression(M.code, pct, 100)).then(()=>{
+      const box=document.getElementById("atelier-progression-box");
+      if(box && box.parentNode!==bc) bc.appendChild(box);
+      chargerNotesCompte();
+    });
+  }
+}
+
+/* Meilleures notes enregistrées sur le compte (tous appareils confondus) */
+const REMOTE = {};
+async function chargerNotesCompte(){
+  try{
+    if(typeof supabase==="undefined") return;
+    const sb = supabase.createClient("https://rwqsvrmjjoihuhmvbwuu.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3cXN2cm1qam9paHVobXZid3V1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjQxNTMsImV4cCI6MjA5OTk0MDE1M30.VtdOnI169-erf48NpxLPCC0th6kHqBcsBuCauOx52HI");
+    const s = await sb.auth.getSession(); if(!s.data.session) return;
+    let id = null; try{ id = localStorage.getItem("atelier_enfant_actif"); }catch(e){}
+    if(!id) return;
+    const r = await sb.from("progression").select("fiche_code,score,total").eq("enfant_id",id).in("fiche_code",[MODES.aide.code, MODES.sans.code]);
+    if(r.error || !r.data) return;
+    r.data.forEach(l=>{ const p = l.total>0 ? Math.round(l.score/l.total*100) : 0; REMOTE[l.fiche_code] = Math.max(REMOTE[l.fiche_code]||0, p); });
+    showNotes();
+  }catch(e){}
+}
+function showNotes(){
+  try{ paintTabs(); }catch(e){}
+  [["aide","#nAide","#vAide"],["sans","#nSans","#vSans"]].forEach(([m,n,v])=>{
+    const d = store.get(MODES[m].key);
+    const rb = REMOTE[MODES[m].code];
+    if(!d || !d.last){
+      if(rb!=null){ $(n).textContent=`${fmt(Math.round(rb/5*2)/2)} / 20 · ${rb} %`; const okr = m==="sans" ? Math.round(rb/5*2)/2>=PRET : rb>=75; $(v).textContent=(okr?(m==="sans"?"Prêt ✓":"Acquis ✓"):"À retravailler")+" · meilleure note du compte"; $(v).className="ver "+(okr?"ok":"ko"); }
+      else { $(n).textContent="—"; $(v).textContent="Pas encore faite"; $(v).className="ver"; }
+      return;
+    }
+    if(rb!=null && (!d.best || rb>d.best.pct)) d.best = {pct:rb};
+    $(n).textContent = `${fmt(d.last.sur20)} / 20 · ${d.last.pct} %`;
+    const ok = m==="sans" ? d.last.sur20>=PRET : d.last.pct>=75;
+    $(v).textContent = (m==="sans" ? (ok?"Prêt ✓":d.last.sur20>=PRET-2?"Presque prêt":"À retravailler") : (ok?"Acquis ✓":"À retravailler")) + ` · le ${d.last.date}` + (d.best && d.best.pct>d.last.pct ? ` · record ${d.best.pct} %` : "");
+    $(v).className = "ver "+(ok?"ok":"ko");
+  });
+}
+
+/* ---------- Onglets verrouillés ----------
+   Avec aide : seulement quand les 4 blocs de la leçon sont réussis.
+   Sans aide : seulement avec au moins 15/20 (75 %) dans la partie avec aide. */
+const SEUIL = 75;
+const leconOk = () => ORDER.every(id=>doneStore[id]);
+function meilleureAide(){
+  const d = store.get(MODES.aide.key) || {};
+  const loc = Math.max(d.best ? d.best.pct : 0, d.last ? d.last.pct : 0);
+  return Math.max(loc, REMOTE[MODES.aide.code]||0);
+}
+const aideOk = () => meilleureAide() >= SEUIL;
+function paintTabs(){
+  $('nav button[data-tab="aide"]').classList.toggle("locked", !leconOk());
+  $('nav button[data-tab="sans"]').classList.toggle("locked", !aideOk());
+}
+function verrou(tab){
+  const root = $("#tab-"+tab);
+  const g = el("div",{class:"gatebox"});
+  if(tab==="aide"){
+    const faits = ORDER.filter(id=>doneStore[id]).length;
+    g.innerHTML = `<h3>🔒 La partie avec aide est fermée</h3>
+      <p>Elle s'ouvrira quand tu auras réussi <b>les 4 blocs de la leçon</b> (3 bonnes réponses d'affilée à chaque bloc).</p>
+      <p>Pour l'instant : <b>${faits} bloc${faits>1?"s":""} sur 4</b> réussi${faits>1?"s":""}.</p>`;
+  } else {
+    const p = meilleureAide();
+    g.innerHTML = `<h3>🔒 La partie sans aide est fermée</h3>
+      <p>Elle s'ouvrira quand tu auras au moins <b>15 / 20</b> (75 %) dans la partie <b>avec aide</b>.</p>
+      <p>${p ? `Ta meilleure note avec aide : <b>${fmt(Math.round(p/5*2)/2)} / 20</b> (${p} %).` : "Tu n'as pas encore fini la partie avec aide."}
+      ${leconOk() ? "" : "<br>Et avant ça, il faut finir la leçon."}</p>`;
+  }
+  const row = el("div",{class:"row"});
+  const go = el("button",{class:"btn"}, tab==="aide" || !leconOk() ? "Retour à la leçon" : "Aller à la partie avec aide");
+  go.onclick = () => $(`nav button[data-tab="${tab==="aide" || !leconOk() ? "lecon" : "aide"}"]`).click();
+  row.appendChild(go); g.appendChild(row);
+  root.innerHTML = ""; root.appendChild(g);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  ["lecon","aide","sans"].forEach(t=>$("#tab-"+t).classList.toggle("hidden", t!==b.dataset.tab));
+  if(LOCKED) return;
+  const t = b.dataset.tab;
+  if(t==="aide"){
+    if(!leconOk()){ STATE.aide = null; verrou("aide"); }
+    else if(!STATE.aide) startMode("aide");
+  }
+  if(t==="sans"){
+    if(!aideOk()){ STATE.sans = null; verrou("sans"); }
+    else if(!STATE.sans) gateSans();
+  }
+  window.scrollTo({top:0});
+});
+$("#goAide").onclick = () => $('nav button[data-tab="aide"]').click();
+$("#memBtn").onclick=()=>{
+  const on = document.body.classList.toggle("mem");
+  document.querySelectorAll(".k").forEach(k=>k.classList.remove("show"));
+  $("#memBtn").textContent = on ? "Montrer tous les mots-clés" : "Mode mémoire : cacher les mots-clés";
+  $("#memInfo").classList.toggle("hidden", !on);
+};
+document.querySelectorAll(".k").forEach(k=>k.onclick=()=>{ if(document.body.classList.contains("mem")) k.classList.add("show"); });
+/* ---------- 3 questions de vérification par bloc ----------
+   Le bloc suivant reste caché tant que les 3 réponses ne sont pas justes.
+   Le bloc au-dessus reste visible : l'enfant peut relire pour répondre. */
+const CHECKS = {
+  p1: [["Une plante annuelle passe l'hiver sous forme de…",["graine","bulbe","bourgeons"]],
+       ["Une plante vivace…",["garde un morceau vivant en hiver","disparaît complètement","vit moins d'un an"]],
+       ["Le blé est une plante…",["annuelle","vivace","caduque"]],
+       ["Le crocus passe l'hiver sous forme de…",["bulbe","graine","rosette"]],
+       ["Un rhizome, c'est…",["une tige souterraine","une fleur","une graine"]],
+       ["L'épicéa garde en hiver…",["ses aiguilles","seulement une graine","un bulbe"]]],
+  p2: [["Quand il gèle, l'eau du végétal forme…",["des cristaux de glace","de la vapeur","du sucre"]],
+       ["Le sulfate de cuivre anhydre devient bleu en présence…",["d'eau","de lumière","d'air"]],
+       ["Dans l'expérience, la graine reste…",["blanche : pas d'eau","bleue : beaucoup d'eau","rouge"]],
+       ["La forme la plus résistante au gel est…",["la graine","le fruit","la feuille"]],
+       ["La graine résiste au gel car elle est…",["déshydratée","mouillée","chaude"]],
+       ["Le bulbe et le bourgeon ont rendu le sulfate de cuivre…",["bleu","blanc","noir"]]],
+  p3: [["À 10 cm sous terre en hiver, la température reste à environ…",["4 °C","-10 °C","20 °C"]],
+       ["Être dans le sol protège le végétal…",["du froid et du gel","de la lumière","de la pluie seulement"]],
+       ["Les écailles du bourgeon sont…",["imperméables","transparentes","comestibles"]],
+       ["Dans le bourgeon, le duvet cotonneux protège…",["les futures feuilles","les racines","les graines"]],
+       ["Un arbre à feuilles caduques…",["perd ses feuilles en hiver","garde ses feuilles","n'a pas de bourgeons"]],
+       ["Le bulbe contient des écailles pleines de…",["réserves","glace","sable"]]],
+  p4: [["Ce que mange un animal, c'est son…",["régime alimentaire","milieu de vie","comportement"]],
+       ["Là où vit un animal, c'est son…",["milieu de vie","régime alimentaire","comportement"]],
+       ["Une larve est…",["un jeune qui ne ressemble pas à l'adulte","un adulte","une graine"]],
+       ["En hiver, le machaon est…",["une chrysalide","un papillon qui vole","un œuf de poule"]],
+       ["Dans sa chrysalide, le machaon…",["est immobile et ne mange pas","mange beaucoup","vole"]],
+       ["En automne, le machaon est…",["une chenille","une chrysalide","un adulte"]]]
+};
+const ORDER = ["p1","p2","p3","p4"];
+const doneStore = store.get("p021_compris") || {};
+function paintParts(){
+  let open = true;
+  ORDER.forEach(id=>{
+    const part = document.querySelector(`[data-part="${id}"]`);
+    part.classList.toggle("hidden", !open);
+    if(!doneStore[id]) open = false;
+  });
+  const lockMsg = $("#partLock");
+  const next = ORDER.find(id=>!doneStore[id]);
+  lockMsg.classList.toggle("hidden", !next || next===ORDER[ORDER.length-1] && false);
+  lockMsg.innerHTML = next ? `🔒 La suite de la leçon (et la partie avec aide) s'ouvrira quand tu auras réussi les 3 questions d'affilée du bloc « ${document.querySelector(`[data-part="${next}"] h3`).textContent} », puis cliqué sur « J'ai bien compris ».` : "";
+  if(!next) lockMsg.classList.add("hidden");
+  $("#leconFinie").classList.toggle("hidden", !!next);
+}
+/* Règle : 3 questions tirées au hasard dans le bloc, à faire dans l'ordre.
+   Une seule erreur => on recommence à la question 1 (nouveau tirage). */
+ORDER.forEach(id=>{
+  const part = document.querySelector(`[data-part="${id}"]`);
+  const btn = part.querySelector("[data-done]");
+  const box = el("div",{class:"verif"});
+  part.insertBefore(box, btn);
+  let tirage = [], step = 0, msg = "";
+  const paintBtn = () => {
+    const all = step>=3;
+    btn.disabled = !all && !doneStore[id];
+    btn.classList.toggle("on", !!doneStore[id]);
+    btn.textContent = doneStore[id] ? "Compris ✓" : all ? "J'ai bien compris" : "J'ai bien compris (réussis d'abord les 3 questions)";
+  };
+  const nouveauTirage = () => { tirage = shuffle(CHECKS[id].map((_,k)=>k)).slice(0,3); step = 0; };
+  const render = () => {
+    box.innerHTML = "";
+    box.appendChild(el("div",{class:"verif-t"},"✏️ Je vérifie que j'ai compris : 3 questions à réussir d'affilée (je peux relire le bloc au-dessus)."));
+    if(doneStore[id]){ box.appendChild(el("div",{class:"fb ok"},"Bloc réussi ✓")); paintBtn(); return; }
+    const st = el("div",{class:"steps3"});
+    [0,1,2].forEach(k=>st.appendChild(el("span",{class: k<step?"ok":(k===step?"cur":"")}, (k<step?"✓ ":"")+"Question "+(k+1))));
+    box.appendChild(st);
+    if(msg){ box.appendChild(el("div",{class:"fb ko"},msg)); }
+    if(step>=3){ box.appendChild(el("div",{class:"fb ok"},"Les 3 réponses sont justes ! Clique sur « J'ai bien compris »."));
+      paintBtn(); return; }
+    const [q,opts] = CHECKS[id][tirage[step]];   // opts[0] = la bonne réponse
+    const c = el("div",{class:"vq"});
+    c.appendChild(el("div",{class:"q"},`Question ${step+1} sur 3 : ${q}`));
+    const row = el("div",{class:"qcm-v"});
+    shuffle(opts.slice()).forEach(o=>{
+      const b = el("button",{class:"btn-v"},o);
+      b.onclick = () => {
+        if(o === opts[0]){ step++; msg=""; render(); }
+        else { msg = "❌ Ce n'est pas la bonne réponse. <b>Tu recommences à la question 1.</b> Relis bien le bloc au-dessus avant de répondre."; nouveauTirage(); render(); }
+        paintBtn();
+      };
+      row.appendChild(b);
+    });
+    c.append(row); box.appendChild(c);
+    paintBtn();
+  };
+  nouveauTirage(); render();
+  btn.onclick = () => {
+    if(btn.disabled || doneStore[id]) return;
+    doneStore[id] = true; store.set("p021_compris",doneStore); render(); paintParts(); paintTabs();
+    const n = ORDER[ORDER.indexOf(id)+1];
+    if(n) setTimeout(()=>document.querySelector(`[data-part="${n}"]`).scrollIntoView({behavior:"smooth",block:"start"}),100);
+  };
+});
+paintParts();
+paintTabs();
+showNotes();
+chargerNotesCompte();
+{ const c = store.get(KEY_C); if(c && c.ids) controleInterrompu(c); }
+</script>
+<script src="../atelier-clavier.js"></script>
+</body>
+</html>
