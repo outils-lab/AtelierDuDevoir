@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>École du repreneur</title>
+<meta name="claude:search" content="École du repreneur : une formation complète pour apprendre à gérer et à racheter une petite entreprise, avec l'exemple d'une métallerie. Des onglets par matière (comptabilité, devis, trésorerie, commercial, communication, équipe, droit, reprise), des leçons, exercices corrigés, séance de révision du jour, calculs à chiffres variables, mises en situation, livret de compétences, calculateurs et un dossier de reprise à cocher. Page rouge et blanche avec un garde-corps qui se remplit selon la progression.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191b);--ink:light-dark(#1d2326,#eef1f2);--soft:light-dark(#eef1f2,#20272a);--line:light-dark(#cfd6d9,#3a4448);--mute:light-dark(#56636a,#a9b5ba);--field:light-dark(#c2371d,#8f2814);--steel:#1d2326;--arc:light-dark(#0b5cd6,#7db4ff);--ok:light-dark(#176b3a,#7fd6a2);--ko:light-dark(#b3261e,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:30px}h3{font-size:23px;margin:26px 0 8px}
+p{margin:0 0 12px}ul{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+a{color:var(--arc)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--arc);outline-offset:2px}
+.in{max-width:1120px;margin:auto;padding:0 18px}.read{max-width:760px;margin:auto;padding:0 18px}
+.btn{display:inline-block;min-height:46px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;cursor:pointer;border-radius:3px}
+.btn.b2{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--soft)}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:7px 6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+[hidden]{display:none!important}nav{position:sticky;top:0;z-index:5;background:var(--steel);color:#fff}
+nav div{display:flex;overflow-x:auto;scrollbar-width:thin;padding:0 10px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:13px 12px 10px;font-size:15px;font-weight:500;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:#ff7a5c;font-weight:700}
+</style>
+<nav aria-label="Matières" hidden><div id="tabs"></div></nav>
+<main id="v"></main>
+<style>
+.hero{background:var(--field);color:#fff;padding:34px 0 0}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:end}
+.hero p{font-size:18px;max-width:34em}.hero .btn{background:#fff;color:#1d2326;border-color:#fff}.hero .b2{background:transparent;color:#fff}
+.rail{border-top:12px solid var(--steel);border-bottom:12px solid var(--steel);display:flex;gap:4px;height:250px}
+.rail a{flex:1;position:relative;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;display:flex;justify-content:center;overflow:hidden}
+.rail i{position:absolute;inset:auto 0 0 0;background:var(--steel)}
+.rail span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;font-weight:600;padding:8px 0;white-space:nowrap;line-height:1.1;align-self:center}
+.cap{font-size:14.5px;margin:8px 0 22px}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr);gap:14px}.rail{height:210px;gap:3px}}
+.bloc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.bloc h2{font-size:26px}
+@media(max-width:800px){.bloc{grid-template-columns:minmax(0,1fr)}}
+.mat{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 16px;padding:12px 0;text-decoration:none;color:inherit;border-top:1px solid var(--line);align-items:center}
+.mat:first-child{border:0;padding-top:2px}.mat b{font-size:19px}.mat small{display:block;color:var(--mute);font-size:15px}
+.mat em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.bar{height:8px;background:var(--line);margin-top:4px}.bar i{display:block;height:100%;background:var(--field)}
+.top{background:var(--soft);padding:26px 0 22px;margin-bottom:24px}.top p{margin:10px 0 0}.top a{font-weight:600}
+.les{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;align-items:baseline}
+.les b{flex:1;font-size:18px}.les small{display:block;font-weight:400;font-size:15px;color:var(--mute)}.les em{font-style:normal;font-size:15px;color:var(--mute);white-space:nowrap}.les em.ok{color:var(--ok);font-weight:600}
+.cas,.ia{padding:16px 18px;margin:22px 0}.cas{background:var(--soft)}.ia{background:var(--steel);color:#fff}.ia h3,.cas h3{margin-top:0}
+.ia ul{margin-bottom:14px}.ia button{background:#fff;color:#1d2326;border:0;padding:9px 14px;min-height:44px;cursor:pointer;border-radius:3px;font-weight:600}
+.ask{display:grid;gap:10px;margin:0;padding:0;list-style:none}.ask li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;border-top:1px solid #56636a;padding-top:10px}
+details{border:2px solid var(--line);padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}details p{margin:10px 0 0}
+.quiz{border-top:6px solid var(--field);padding-top:18px;margin-top:34px}
+.quiz .q{font-size:20px;font-weight:600;line-height:1.35;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 14px;margin:8px 0;cursor:pointer;border-radius:3px;min-height:48px}
+.opt:disabled{cursor:default;opacity:1}.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}.opt.ko{border-color:var(--ko);color:var(--ko)}
+.fb{padding:12px 0}.big{font:700 54px/1 "Barlow Condensed",sans-serif}
+.opt.sel{border-color:var(--arc);box-shadow:inset 0 0 0 1px var(--arc)}
+.conf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.conf button{min-height:48px;background:var(--ink);color:var(--bg);border:0;border-radius:3px;font-weight:600;cursor:pointer}
+.pre>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0}.pre small{color:var(--mute);font-size:15px}.pre em{font-style:normal}.pre em.ok{color:var(--ok);font-weight:600}.pre .bar{grid-column:1/-1}
+.rep{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.rep input{width:170px;padding:11px;font-size:19px;text-align:right;background:var(--bg);border:2px solid var(--ink);border-radius:3px}
+.cor{padding:12px 0;border-bottom:1px solid var(--line)}.cor p{margin:6px 0 0}code{overflow-wrap:anywhere}
+textarea{width:100%;min-height:110px;padding:12px;background:var(--bg);border:2px solid var(--line);border-radius:3px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 34px;padding:22px 0 34px;border-bottom:1px solid var(--line)}
+.calc h2,.calc>p{grid-column:1/-1;margin:0}.calc label{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center;margin:7px 0;font-size:16px}
+.calc input{width:100%;padding:9px;font-size:16px;text-align:right;background:var(--bg);border:2px solid var(--line);border-radius:3px}
+.out{background:var(--steel);color:#fff;padding:18px;align-self:start}.out div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:16px}.out div b{white-space:nowrap}
+.out .big{display:block;margin:2px 0 8px}.out p{margin:12px 0 0;border-top:1px solid #56636a;padding-top:12px}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;gap:12px;padding:9px 0;align-items:flex-start;cursor:pointer}.chk input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--field)}
+footer{padding:34px 0 50px;color:var(--mute);font-size:15px}
+</style>
+<footer hidden><div class="in">L'Atelier Bertin et tous ses chiffres sont inventés pour le cours. Règles et montants vérifiés en décembre 2026 : ils changent, fais-les confirmer par ton expert-comptable ou ton avocat avant de décider. <span id="ret"></span></div></footer>
+<script src="cours-1.js"></script><script src="cours-2.js"></script><script src="cours-3.js"></script><script src="cours-4.js"></script>
+<script src="evaluation.js"></script>
+<script>
+/* Sur le site : le compte famille (Supabase). Dans Claude : rien à charger, la page est déjà privée. */
+{
+  const suite = l => l.forEach(u => { const s = document.createElement('script'); s.src = u; s.async = false; document.body.append(s); });
+  window.CHEZ_CLAUDE = !!window.claude || /claude/.test(location.hostname);
+  if (window.CHEZ_CLAUDE) suite(['ecole.js']);
+  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js']); }
+}
+</script>
+</body>
+</html>
