@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<title>Histoire chapitre 2 : le parcours complet — Le passage secret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe3; --paper:#fffaf2; --ink:#2b2118; --muted:#7a6a58; --line:#e3d5bf;
+  --ochre:#c1662b; --ochre-l:#fbe9dc; --char:#3b2a1a; --moss:#3f7d4e; --moss-l:#e5f3e8;
+  --red:#b3392c; --red-l:#fbe6e3; --gold:#c9961f; --gold-l:#fdf3d8; --blue:#2f6aa8; --blue-l:#e6eff9;
+}
+*{box-sizing:border-box}
+:root{color-scheme:light}
+.retour{display:inline-block;color:#e8c9a6;text-decoration:none;font-weight:800;font-size:15px;padding:0 0 8px}
+#atelier-progression-box{margin-top:14px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--char);color:#fff;padding:14px 16px 0}
+header .top{max-width:860px;margin:0 auto}
+header small{color:#e8c9a6;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+header h1{margin:2px 0 10px;font-size:24px}
+nav{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto}
+nav button{flex:1;min-width:110px;border:0;border-radius:10px 10px 0 0;padding:10px 8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:#5a4430;color:#f3e3cf}
+nav button.on{background:var(--bg);color:var(--char)}
+main{max-width:860px;margin:0 auto;padding:16px 16px 140px}
+h2{font-size:21px;margin:22px 0 8px;color:var(--char)}
+.part{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.part h3{margin:0 0 8px;font-size:18px;color:var(--ochre)}
+.part ul{margin:6px 0;padding-left:20px}
+.part li{margin:3px 0}
+.def{background:var(--ochre-l);border-left:5px solid var(--ochre);border-radius:8px;padding:8px 10px;margin:8px 0}
+.warn{background:var(--red-l);border-left:5px solid var(--red);border-radius:8px;padding:8px 10px;margin:8px 0}
+.tip{background:var(--gold-l);border-left:5px solid var(--gold);border-radius:8px;padding:8px 10px;margin:8px 0}
+.k{font-weight:700;color:var(--char)}
+body.mem .k{color:transparent;background:#e9dcc6;border-radius:4px;cursor:pointer;user-select:none}
+body.mem .k.show{color:var(--moss);background:var(--moss-l)}
+.memctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--char);color:#fff}
+.btn.alt{background:#fff;color:var(--char);border:2px solid var(--char)}
+.btn.ok{background:var(--moss)}
+.btn:disabled{opacity:.45;cursor:default}
+.done-btn{margin-top:8px}
+.done-btn.on{background:var(--moss)}
+/* frise */
+.frise{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin-top:6px}
+.frise .d{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.frise .e{padding:4px 8px;border-radius:6px}
+.frise .pa{background:var(--ochre-l)}
+.frise .ne{background:var(--moss-l)}
+.frise .sep{grid-column:1/-1;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+/* exercices */
+.intro{background:var(--paper);border:2px solid var(--char);border-radius:14px;padding:12px 14px}
+.prog{height:10px;background:#e7dbc8;border-radius:6px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--ochre);width:0;transition:width .3s}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card .n{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.card .q{font-weight:600;margin:4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ochre)}
+.opt.good{border-color:var(--moss);background:var(--moss-l)}
+.opt.bad{border-color:var(--red);background:var(--red-l)}
+.bar{display:flex;margin:6px 0;font-weight:800;font-size:15px;max-width:460px}
+.bar span{border:2px solid #222;padding:7px 4px;text-align:center;margin-right:-2px;white-space:nowrap;overflow:hidden}
+.bar .t{background:#dfe9f5}.bar .a{background:var(--ochre-l)}.bar .b{background:var(--moss-l)}
+.bar .q{background:#fff;border-style:dashed;color:var(--red)}
+.bar .vide{border:none;background:none}
+.barlbl{font-size:13px;color:var(--muted);font-weight:700;margin-top:8px}
+.opt.sel{border-color:var(--char);background:#efe3d0}
+.revoir{background:#fff;border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin:14px 0;text-align:left}
+.revoir h3{margin-top:0;color:var(--red)}
+.revoir .part{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--paper)}
+.revoir .ques{margin:4px 0 8px;padding-left:18px}
+input[type=text],textarea{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%;max-width:340px}
+textarea{max-width:100%;min-height:70px;resize:vertical}
+input.blank{width:auto;min-width:90px;max-width:170px;padding:3px 6px;margin:2px 2px;display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{font-size:14px;color:var(--blue);background:var(--blue-l);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+.fb{margin-top:8px;border-radius:8px;padding:7px 10px;font-size:15px}
+.fb.ok{background:var(--moss-l);color:#1f5131}
+.fb.mid{background:var(--gold-l);color:#6b4e08}
+.fb.ko{background:var(--red-l);color:#7d241a}
+.seq{min-height:38px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.seq span{background:var(--char);color:#fff;border-radius:8px;padding:4px 10px}
+.sort{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center}
+.sort .opt{padding:5px 10px;font-size:14px}
+.result{border-radius:14px;padding:16px;margin:18px 0;text-align:center}
+.result.ok{background:var(--moss-l);border:2px solid var(--moss)}
+.result.ko{background:var(--red-l);border:2px solid var(--red)}
+.result .big{font-size:40px;font-weight:900}
+.notes{position:fixed;left:0;right:0;bottom:0;background:var(--char);color:#fff;z-index:20;box-shadow:0 -4px 14px rgba(0,0,0,.2)}
+.notes .in{max-width:860px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notes .box{background:#4b3826;border-radius:10px;padding:6px 10px}
+.notes .lab{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#e8c9a6}
+.notes .val{font-size:18px;font-weight:800}
+.notes .ver{font-size:13px}
+.notes .ver.ok{color:#9fe0ae}.notes .ver.ko{color:#ffb4a8}
+.hidden{display:none}
+.tbl{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--ochre);color:#fff}
+body.lock nav, body.lock .retour, body.lock #tab-lecon, body.lock #tab-aide{display:none!important}
+#lockBar{max-width:860px;margin:0 auto;padding:10px 0 12px;font-weight:800;color:#ffd9b0}
+.gate ul{margin:6px 0 10px;padding-left:20px}
+.gate .row{margin-top:8px}
+@media (max-width:520px){
+  html,body{font-size:16px}
+  .notes .val{font-size:16px}
+  .sort{grid-template-columns:1fr auto}
+  .sort .lbl{grid-column:1/-1;margin-top:4px}
+}
+.svgbox{overflow-x:auto;margin:6px 0}.svgbox svg{max-width:100%;height:auto}
+.verif{background:#fff;border:2px dashed var(--ochre);border-radius:12px;padding:10px 12px;margin:12px 0 4px}
+.verif-t{font-weight:800;color:var(--ochre);margin-bottom:4px}
+.qcm-v{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.btn-v{font:inherit;font-weight:700;text-align:left;background:#fff;border:2px solid #e2d6c3;border-radius:12px;padding:11px 14px;cursor:pointer;color:inherit}
+.btn-v:hover{border-color:var(--ochre);background:#fffaf2}
+.vq{padding:6px 0;border-top:1px dotted var(--line)}
+.vq:first-of-type{border-top:0}
+nav button.locked{opacity:.55}
+nav button.locked::before{content:"🔒 "}
+.gatebox{background:#fff;border:2px solid var(--ochre);border-radius:14px;padding:16px;margin:12px 0}
+.gatebox h3{margin-top:0}
+.steps3{display:flex;gap:6px;margin:4px 0 6px;font-size:14px;font-weight:800}
+.steps3 span{flex:1;text-align:center;border-radius:8px;padding:3px;background:#eee;color:#777}
+.steps3 span.ok{background:var(--moss-l);color:#1f5131}
+.steps3 span.cur{background:var(--gold-l);color:#6b4e08}
+.ex{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+
+.frise.f4{grid-template-columns:auto 1fr auto 1fr}
+.say{border:0;background:none;cursor:pointer;font-size:16px;padding:0 3px;line-height:1;vertical-align:middle}
+body.noson .say, body.noson .ecoute{display:none}
+.ecoute{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.ecoute a{font-size:13px;color:var(--muted)}
+.txt{background:#fff;border:2px solid var(--char);border-radius:12px;padding:10px 14px;margin:8px 0 12px;line-height:1.7}
+.txt h4{margin:0 0 4px;font-size:18px;color:var(--char)}
+.txt .num{font-weight:900;color:var(--ochre)}
+.poem{font-style:italic;line-height:1.6}
+.fr{color:var(--muted);font-size:15px}
+.sort.cx{grid-template-columns:auto repeat(var(--n),minmax(44px,auto));justify-content:start}
+.sort.cx .lbl{font-weight:800;text-align:right;padding-right:6px}
+.sort.cx.stack{grid-template-columns:repeat(var(--n),minmax(64px,auto))}
+.sort.cx.stack .lbl{grid-column:1/-1;text-align:left;margin-top:6px}
+@media (max-width:520px){
+  .sort:not(.cx){grid-template-columns:1fr 1fr}
+  .sort.cx{grid-template-columns:auto repeat(var(--n),1fr)}
+  .sort.cx .lbl{grid-column:auto;margin-top:0}
+  .sort.cx.stack{grid-template-columns:repeat(var(--n),1fr)}
+  .sort.cx.stack .lbl{grid-column:1/-1;margin-top:6px}
+  .sort.cx.stack .opt{padding:6px 2px}
+}
+</style>
+<style>
+.etape{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--ochre);border-radius:14px;padding:12px 14px;margin:12px 0;text-decoration:none;color:inherit}
+.etape .num{font-size:28px;width:44px;text-align:center}
+.etape .t{font-weight:900;font-size:17px}
+.etape > div:nth-child(2){flex:1;min-width:0}
+.etape .s{font-size:14px;color:var(--muted)}
+.etape .st{margin-left:auto;font-size:13px;font-weight:900;border-radius:999px;padding:4px 10px;white-space:nowrap;background:var(--gold-l);color:#6b4e08}
+.etape.ok{border-left-color:var(--moss)} .etape.ok .st{background:var(--moss-l);color:#1f5131}
+.etape.ferme{opacity:.55;cursor:default} .etape.ferme .st{background:#eee;color:#555}
+@media (max-width:520px){ .etape{flex-wrap:wrap} .etape > div:nth-child(2){flex:1 1 200px} .etape .st{margin-left:56px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="retour" href="../passage-secret.html">← Retour au passage secret</a><br>
+    <small>🗝️ Passage secret · Raphaël · 6e · Histoire · chapitre 2</small>
+    <h1>📜 L'écriture, les premiers États et l'Égypte</h1>
+  </div>
+</header>
+<main>
+  <div class="tip"><b>Le parcours complet pour le gros contrôle du chapitre 2.</b> 4 parties de 15 à 20 minutes, puis un contrôle blanc. Dans chaque partie : <b>la leçon → avec aide → sans aide</b>. Avec <b>15 / 20 sans aide</b>, la partie suivante s'ouvre.</div>
+  <div class="tip" style="background:var(--ochre-l);border-left-color:var(--ochre)">Conseil : <b>une partie par jour</b>, et le contrôle blanc la veille ou l'avant-veille du vrai contrôle.</div>
+  <div id="etapes"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const ETAPES = [{"n": 1, "code": "P037-1", "key": "p037_1_note_sans", "aide": "p037_1_note_aide", "compris": "p037_1_compris", "file": "fiche_P037_1_ecriture_alphabet_6e.html", "titre": "L'écriture, de son invention à l'alphabet", "emoji": "✍️", "duree": "15 à 20 min"}, {"n": 2, "code": "P037-2", "key": "p037_2_note_sans", "aide": "p037_2_note_aide", "compris": "p037_2_compris", "file": "fiche_P037_2_etats_ur_6e.html", "titre": "Les premiers États et la cité d'Ur", "emoji": "🏛️", "duree": "15 à 20 min"}, {"n": 3, "code": "P037-3", "key": "p037_3_note_sans", "aide": "p037_3_note_aide", "compris": "p037_3_compris", "file": "fiche_P037_3_egypte_pharaons_6e.html", "titre": "L'Égypte des pharaons", "emoji": "🐫", "duree": "15 à 20 min"}, {"n": 4, "code": "P037-4", "key": "p037_4_note_sans", "aide": "p037_4_note_aide", "compris": "p037_4_compris", "file": "fiche_P037_4_rois_guerriers_danss_6e.html", "titre": "Les rois guerriers et la méthode DANSS", "emoji": "⚔️", "duree": "15 à 20 min"}, {"n": 5, "code": "P037", "key": "p037_5_note_sans", "aide": "p037_5_note_aide", "compris": "p037_5_compris", "file": "fiche_P037_5_controle_blanc_6e.html", "titre": "Contrôle blanc : tout le chapitre", "emoji": "⏱️", "duree": "environ 15 min, sans aide"}];
+const PROFIL = (()=>{ try{ return localStorage.getItem("atelier_enfant_actif") || ""; }catch(e){ return ""; } })();
+const cle = k => PROFIL ? k+"__"+PROFIL : k;
+const get = k => { try{ return JSON.parse(localStorage.getItem(cle(k))); }catch(e){ return null; } };
+const REMOTE = {};
+const fmt = x => (Math.round(x*100)/100).toString().replace(".",",");
+function meilleure(e, key, code){
+  const d = get(key) || {};
+  const loc = Math.max(d.best ? d.best.pct : -1, d.last ? d.last.pct : -1);
+  const r = REMOTE[code]; return Math.max(loc, r==null ? -1 : r);
+}
+function dessiner(){
+  const box = document.getElementById("etapes"); box.innerHTML = "";
+  let ouvert = true;
+  ETAPES.forEach((e, i) => {
+    const best = meilleure(e, e.key, e.code);
+    const valide = best >= 75;
+    const aide = meilleure(e, e.aide, e.code+"-aide");
+    const compris = get(e.compris) || {};
+    const commence = aide >= 0 || Object.keys(compris).some(k => compris[k]);
+    const a = document.createElement(ouvert ? "a" : "div");
+    a.className = "etape" + (valide ? " ok" : "") + (ouvert ? "" : " ferme");
+    if(ouvert) a.href = e.file;
+    const nom = e.n < 5 ? "Partie " + e.n + " sur 4" : "Pour finir";
+    let st;
+    if(!ouvert) st = "🔒 " + (e.n < 5 ? "finis la partie " + (e.n-1) : "finis la partie 4");
+    else if(valide) st = "Validée ✓ " + fmt(Math.round(best/5*2)/2) + " / 20";
+    else if(best >= 0) st = "Sans aide : " + fmt(Math.round(best/5*2)/2) + " / 20 · à refaire";
+    else if(commence) st = "En cours";
+    else st = "À faire";
+    a.innerHTML = `<div class="num">${e.emoji}</div><div><div class="s">${nom} · ${e.duree}</div><div class="t">${e.titre}</div></div><div class="st">${st}</div>`;
+    box.appendChild(a);
+    if(!valide) ouvert = false;
+  });
+}
+async function chargerCompte(){
+  try{
+    if(typeof supabase==="undefined") return;
+    const sb = supabase.createClient("https://rwqsvrmjjoihuhmvbwuu.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3cXN2cm1qam9paHVobXZid3V1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjQxNTMsImV4cCI6MjA5OTk0MDE1M30.VtdOnI169-erf48NpxLPCC0th6kHqBcsBuCauOx52HI");
+    const s = await sb.auth.getSession(); if(!s.data.session) return;
+    let id = null; try{ id = localStorage.getItem("atelier_enfant_actif"); }catch(e){}
+    if(!id) return;
+    const codes = ETAPES.flatMap(e => [e.code, e.code+"-aide"]);
+    const r = await sb.from("progression").select("fiche_code,score,total").eq("enfant_id",id).in("fiche_code",codes);
+    if(r.error || !r.data) return;
+    r.data.forEach(l => { const p = l.total>0 ? Math.round(l.score/l.total*100) : 0; REMOTE[l.fiche_code] = Math.max(REMOTE[l.fiche_code]||0, p); });
+    dessiner();
+  }catch(e){}
+}
+dessiner(); chargerCompte();
+</script>
+<script src="../atelier-clavier.js"></script>
+</body>
+</html>
