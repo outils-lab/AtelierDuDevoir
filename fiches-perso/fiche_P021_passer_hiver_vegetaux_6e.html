@@ -304,6 +304,21 @@ function hasKey(text, alts){
   }
   return false;
 }
+/* La réponse est-elle RÉDIGÉE, ou n'est-ce qu'une liste de mots-clés ?
+   On retire du texte les mots-clés attendus : ce qui reste est le tissu de la
+   phrase (déterminants, verbes, liaisons). Une liste nue n'en laisse aucun.
+   Le critère ne regarde pas QUELS mots sont employés : il ne pénalise donc pas
+   un enfant qui rédige avec ses propres mots, seulement celui qui ne rédige pas. */
+function estRedige(text, groups){
+  const toks = norm(text).split(" ").filter(Boolean);
+  (groups||[]).forEach(g => (g||[]).forEach(a =>
+    norm(a).split(" ").filter(Boolean).forEach(w => {
+      const i = toks.indexOf(w);
+      if(i !== -1) toks.splice(i,1);
+    })));
+  const seuil = Math.max(4, Math.ceil((groups||[]).length * 1.5));
+  return { ok: toks.length >= seuil, reste: toks.length };
+}
 /* Lit une date tapée : renvoie {val, neg} */
 function parseDate(s){
   const raw = (s||"").toLowerCase();
@@ -560,9 +575,17 @@ function renderCard(q, mode, n){
         ta.disabled=true; b.disabled=true;
         const miss=[]; let got=0;
         q.groups.forEach((g,i)=>{ if(hasKey(ta.value,g)) got++; else miss.push(keys[i]||g[0]); });
-        const pts = Math.round(q.w*got/q.groups.length*4)/4;
-        done(pts, `${got} mot(s)-clé(s) sur ${q.groups.length} → ${fmt(pts)} / ${q.w} points.`
+        /* Deux moitiés : les mots-clés trouvés, et le fait d'avoir rédigé.
+           Aligner les mots imposés sans rien construire ne vaut plus la note entière. */
+        const red = estRedige(ta.value, q.groups), moitie = q.w/2;
+        const ptsCles = moitie*got/q.groups.length;
+        const pts = Math.round((ptsCles + (red.ok ? moitie : 0))*4)/4;
+        done(pts, `Mots-clés : ${got} sur ${q.groups.length} → ${fmt(ptsCles)} / ${fmt(moitie)} points.`
           + (miss.length?`<br>Mots-clés oubliés : <b>${miss.join(", ")}</b>`:"<br>Tous les mots-clés y sont, bravo !")
+          + `<br>Phrases construites : ` + (red.ok
+              ? `${fmt(moitie)} / ${fmt(moitie)} points.`
+              : `0 / ${fmt(moitie)} points. <b>Tes mots-clés sont là, mais tu ne les as pas reliés.</b> On te demande d'expliquer avec des phrases, pas d'aligner les mots.`)
+          + `<br>Total : <b>${fmt(pts)} / ${q.w} points</b>`
           + `<br>Définition de la leçon : ${model}`);
       };
       body.append(ta,b);
