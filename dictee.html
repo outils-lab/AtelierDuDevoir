@@ -35,6 +35,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e
 .ph span{flex:1;font-weight:800;}
 .ph button{border:2px solid #ddd6fe;background:#fff;color:#5b21b6;border-radius:12px;font-weight:800;font-size:.9rem;min-height:46px;padding:0 12px;}
 .texte{margin-top:12px;background:#f8fafc;border-radius:12px;padding:14px;font-size:1.1rem;font-weight:700;line-height:1.7;}
+/* ── Choix du mode : à l'écrit ou sur l'application ── */
+.modes{display:grid;gap:12px;margin-top:10px;}
+.mode{display:block;width:100%;text-align:left;border:2px solid #ddd6fe;background:#fff;border-radius:16px;padding:16px;font-family:inherit;cursor:pointer;}
+.mode:hover,.mode:focus-visible{border-color:#6d28d9;background:#faf5ff;}
+.mode-ico{font-size:1.7rem;display:block;}
+.mode-nom{display:block;font-weight:900;font-size:1.05rem;color:#5b21b6;margin-top:4px;}
+.mode-txt{display:block;color:#64748b;font-size:.88rem;font-weight:600;line-height:1.5;margin-top:4px;}
+/* ── Saisie des phrases, dans le mode application ── */
+.sz{margin-top:14px;padding-top:14px;border-top:1px solid #ede9fe;}
+.sz:first-child{border-top:none;padding-top:0;}
+.sz textarea{width:100%;margin-top:8px;border:2px solid #ddd6fe;border-radius:12px;padding:12px;
+  font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.6;min-height:84px;resize:vertical;}
+.sz textarea:focus{outline:none;border-color:#6d28d9;}
+.ecrit-par{margin-top:10px;border:2px solid #e2e8f0;border-radius:12px;padding:10px 12px;}
+.ecrit-par summary{font-weight:800;color:#5b21b6;cursor:pointer;font-size:.9rem;}
+.ecrit-par .ep{margin-top:8px;font-size:.95rem;line-height:1.8;}
+.ecrit-par .ep b{display:block;color:#64748b;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;}
+.ecrit-par i{font-style:normal;background:#fee2e2;color:#b91c1c;border-radius:5px;padding:1px 4px;font-weight:800;}
 /* Correction */
 .onglets{display:flex;gap:8px;margin-bottom:14px;}
 .onglet{flex:1;border:2px solid #e2e8f0;background:#fff;color:#475569;border-radius:14px;padding:10px 8px;font-weight:800;font-size:1rem;min-height:52px;}
@@ -68,12 +86,36 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e
 
     <section class="bloc" id="bloc-avant" hidden><h2>Dernier résultat</h2><div id="avant"></div></section>
 
-    <section class="bloc">
+    <section class="bloc" id="bloc-mode">
+      <h2>Comment se passe la dictée&nbsp;?</h2>
+      <div class="modes">
+        <button type="button" class="mode" data-m="ecrit">
+          <span class="mode-ico" aria-hidden="true">✏️</span>
+          <span class="mode-nom">À l'écrit, sur le cahier</span>
+          <span class="mode-txt">Un adulte dicte et corrige ensuite en touchant les mots faux. Plusieurs enfants peuvent la faire en même temps.</span>
+        </button>
+        <button type="button" class="mode" data-m="app">
+          <span class="mode-ico" aria-hidden="true">⌨️</span>
+          <span class="mode-nom">Sur l'application</span>
+          <span class="mode-txt">L'enfant écoute et tape chaque phrase, tout seul. La correction se fait automatiquement.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="bloc" id="bloc-qui" hidden>
       <h2>Qui fait la dictée ?</h2>
       <div id="qui"></div>
     </section>
 
-    <section class="bloc" id="bloc-dicter">
+    <section class="bloc" id="bloc-saisie" hidden>
+      <h2>1. Écoute et écris</h2>
+      <p id="saisie-qui"></p>
+      <div id="saisies"></div>
+      <button type="button" class="btn" id="fini-saisie">J'ai fini : on corrige</button>
+      <p class="aide">Écoute autant de fois que tu veux. Les majuscules et la ponctuation ne sont pas comptées.</p>
+    </section>
+
+    <section class="bloc" id="bloc-dicter" hidden>
       <h2>1. Dicter, sur une feuille</h2>
       <p>Lis le texte toi-même, ou laisse le téléphone dicter phrase par phrase.</p>
       <div id="ecoute"></div>
@@ -86,6 +128,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e
       <h2>2. Corriger</h2>
       <div class="onglets" id="onglets"></div>
       <p id="consigne"></p>
+      <details class="ecrit-par" id="ecrit-par" hidden><summary>Voir ce qui a été tapé</summary><div id="ecrit-detail"></div></details>
       <div class="mots" id="mots" style="margin-top:12px"></div>
       <div class="note20" id="note" aria-live="polite"></div>
       <p class="aide">Chaque mot faux enlève 1 point. À partir de 15/20, la dictée est acquise.</p>
@@ -210,14 +253,125 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e
     setTimeout(function(){ speechSynthesis.speak(u); }, 80);
   });
 
+  /* ═══ Mode « sur l'application » ═══
+     L'enfant est seul devant l'écran : il écoute, tape chaque phrase, et la
+     correction compare mot à mot. Elle pré-coche les mots faux dans l'écran de
+     correction habituel, qui reste modifiable : la machine propose, l'adulte
+     garde le dernier mot. */
+  var MODE = null, TAPE = [];
+
+  /* Deux mots sont-ils le même ? Les accents comptent — c'est une dictée.
+     La ponctuation et les majuscules, non : elles sont dictées à voix haute,
+     donc données, et les compter ne mesurerait pas l'orthographe. */
+  function memeMot(a, b){
+    function f(s){
+      return (s || '').replace(/[\u2018\u2019\u00ab\u00bb"]/g, "'")
+        .replace(/^[^0-9a-zA-Z\u00c0-\u024f']+|[^0-9a-zA-Z\u00c0-\u024f']+$/g, '').toLowerCase();
+    }
+    return f(a) === f(b) && f(a) !== '';
+  }
+
+  /* Aligne les mots tapés sur les mots attendus (distance d'édition sur les mots).
+     Un mot oublié ou ajouté ne décale donc pas le reste de la phrase : sans cet
+     alignement, un seul oubli ferait compter toute la phrase comme fausse. */
+  function aligner(attendus, tapes){
+    var n = attendus.length, m = tapes.length, d = [], i, j, c;
+    for(i = 0; i <= n; i++){ d.push([]); for(j = 0; j <= m; j++) d[i].push(i === 0 ? j : (j === 0 ? i : 0)); }
+    for(i = 1; i <= n; i++) for(j = 1; j <= m; j++){
+      c = memeMot(attendus[i-1], tapes[j-1]) ? 0 : 1;
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + c);
+    }
+    var faux = [], k; for(k = 0; k < n; k++) faux.push(false);
+    i = n; j = m;
+    while(i > 0 || j > 0){
+      if(i > 0 && j > 0){
+        c = memeMot(attendus[i-1], tapes[j-1]) ? 0 : 1;
+        if(d[i][j] === d[i-1][j-1] + c){ if(c) faux[i-1] = true; i--; j--; continue; }
+      }
+      if(i > 0 && d[i][j] === d[i-1][j] + 1){ faux[i-1] = true; i--; continue; }  // mot oublié
+      j--;                                                                        // mot ajouté : ignoré
+    }
+    return faux;
+  }
+
+  function motsDe(t){ return (t || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean); }
+
+  function choisirMode(m){
+    MODE = m;
+    el('bloc-mode').hidden = true;
+    el('bloc-qui').hidden = (m === 'app');          // sur l'application : un seul enfant, celui de la page
+    el('bloc-dicter').hidden = (m === 'app');
+    el('bloc-saisie').hidden = (m !== 'app');
+    if(m === 'app'){
+      AVEC = [POUR];
+      el('saisie-qui').innerHTML = 'À toi, <b>' + esc(enfant(POUR).prenom) + '</b> : écoute chaque phrase, puis écris-la.';
+      el('saisies').innerHTML = DIC.phrases.map(function(ph, i){
+        return '<div class="sz"><div class="ph"><span>Phrase ' + (i+1) + '</span>'
+          + ('speechSynthesis' in window ? '<button type="button" data-i="' + i + '">🔊 Écouter</button>'
+             + '<button type="button" data-i="' + i + '" data-l="1">🐢 Lent</button>' : '') + '</div>'
+          + '<textarea data-i="' + i + '" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off"'
+          + ' spellcheck="false" data-gramm="false" aria-label="Phrase ' + (i+1) + '"></textarea></div>';
+      }).join('');
+    }
+    (m === 'app' ? el('bloc-saisie') : el('bloc-qui')).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  el('bloc-mode').addEventListener('click', function(ev){
+    var b = ev.target.closest('.mode'); if(b) choisirMode(b.dataset.m);
+  });
+  /* Les boutons d'écoute de la saisie suivent la même règle que ceux de la dictée */
+  el('saisies').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(phraseDictee(+b.dataset.i)); u.lang = 'fr-FR';
+    if(voix) u.voice = voix; u.rate = b.dataset.l ? 0.55 : 0.85;
+    setTimeout(function(){ speechSynthesis.speak(u); }, 80);
+  });
+
+  el('fini-saisie').onclick = function(){
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    TAPE = DIC.phrases.map(function(ph, i){
+      var t = el('saisies').querySelector('textarea[data-i="' + i + '"]');
+      return t ? t.value : '';
+    });
+    /* Correction automatique : on aligne phrase par phrase, puis on reporte les
+       mots faux sur les indices de la liste à plat utilisée par la correction. */
+    var base = 0; FAUX[POUR] = {};
+    DIC.phrases.forEach(function(ph, i){
+      var faux = aligner(ph.map(function(m){ return m[0]; }), motsDe(TAPE[i]));
+      faux.forEach(function(f, k){ if(f) FAUX[POUR][base + k] = true; });
+      base += ph.length;
+    });
+    el('bloc-saisie').hidden = true;
+    versCorrection();
+  };
+
+  /* Rappel de ce que l'enfant a tapé, les mots comptés faux en rouge */
+  function ecritPar(){
+    if(MODE !== 'app'){ el('ecrit-par').hidden = true; return; }
+    var base = 0;
+    el('ecrit-detail').innerHTML = DIC.phrases.map(function(ph, i){
+      var att = ph.map(function(m){ return m[0]; }), faux = aligner(att, motsDe(TAPE[i]));
+      var attendu = att.map(function(m, k){ return faux[k] ? '<i>' + esc(m) + '</i>' : esc(m); }).join(' ');
+      base += ph.length;
+      return '<div class="ep"><b>Phrase ' + (i+1) + ' — ce que tu as écrit</b>' + (esc(TAPE[i]) || '<i>(rien)</i>')
+        + '<b style="margin-top:6px">Le texte exact</b>' + attendu + '</div>';
+    }).join('');
+    el('ecrit-par').hidden = false;
+  }
+
+  function versCorrection(){
+    el('bloc-dicter').hidden = true; el('bloc-avant').hidden = true; el('bloc-corriger').hidden = false;
+    COURANT = POUR; correction(); ecritPar();
+    el('bloc-corriger').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
   el('voir').onclick = function(){
     var c = el('texte').hidden; el('texte').hidden = !c; this.setAttribute('aria-expanded', c);
     this.textContent = c ? '🙈 Cacher le texte' : '👁 Afficher le texte (parent)';
   };
   el('corriger').onclick = function(){
     if('speechSynthesis' in window) speechSynthesis.cancel();
-    el('bloc-dicter').hidden = true; el('bloc-avant').hidden = true; el('bloc-corriger').hidden = false; COURANT = POUR; correction();
-    el('bloc-corriger').scrollIntoView({behavior:'smooth', block:'start'});
+    versCorrection();
   };
 
   /* ── Correction : on touche les mots faux, pour chaque enfant ── */
@@ -228,7 +382,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e
         + '<b>' + (VU[c] ? noteDe(c) + '/20' : 'à corriger') + '</b></button>';
     }).join('');
     el('onglets').hidden = AVEC.length < 2;
-    el('consigne').innerHTML = 'Touche chaque mot que <b>' + esc(enfant(COURANT).prenom) + '</b> a mal écrit. Touche-le encore pour annuler.';
+    el('consigne').innerHTML = MODE === 'app'
+      ? 'Correction automatique : les mots comptés faux sont en rouge. Touche un mot pour le changer.'
+      : 'Touche chaque mot que <b>' + esc(enfant(COURANT).prenom) + '</b> a mal écrit. Touche-le encore pour annuler.';
     el('mots').innerHTML = MOTS.map(function(m, i){
       return '<button type="button" class="mot" data-i="' + i + '" aria-pressed="' + !!FAUX[COURANT][i] + '">' + esc(m[0]) + '</button>';
     }).join('');
