@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Dictée — Le passage secret</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:#f5f7fa;color:#1e293b;min-height:100vh;padding:18px 14px 60px;line-height:1.5;}
+.wrap{max-width:720px;margin:0 auto;}
+[hidden]{display:none !important;}
+.retour{display:inline-block;color:#64748b;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 0;margin-bottom:8px;}
+h1{font-family:'Lilita One',cursive;font-weight:400;font-size:1.6rem;line-height:1.2;}
+h2{font-family:'Lilita One',cursive;font-weight:400;font-size:1.2rem;margin-bottom:10px;}
+.sous{color:#64748b;font-weight:700;font-size:.9rem;margin:4px 0 18px;}
+.bloc{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(30,41,59,.08);}
+.bloc p{font-weight:600;font-size:.95rem;}
+.aide{color:#64748b;font-size:.86rem !important;margin-top:8px;}
+button{font-family:inherit;cursor:pointer;}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;}
+.btn{display:block;width:100%;border:none;border-radius:14px;background:#6d28d9;color:#fff;font-weight:800;font-size:1rem;padding:14px 16px;text-align:center;text-decoration:none;margin-top:12px;}
+.btn:disabled{background:#94a3b8;cursor:default;}
+.btn.clair{background:#ede9fe;color:#5b21b6;}
+/* Qui fait la dictée */
+.qui{display:flex;align-items:center;gap:12px;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:800;min-height:52px;cursor:pointer;}
+.qui input{width:24px;height:24px;flex-shrink:0;accent-color:#6d28d9;}
+.qui.on{border-color:#6d28d9;background:#f5f3ff;}
+.qui.fixe{cursor:default;}
+/* Écoute */
+.ph{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.ph span{flex:1;font-weight:800;}
+.ph button{border:2px solid #ddd6fe;background:#fff;color:#5b21b6;border-radius:12px;font-weight:800;font-size:.9rem;min-height:46px;padding:0 12px;}
+.texte{margin-top:12px;background:#f8fafc;border-radius:12px;padding:14px;font-size:1.1rem;font-weight:700;line-height:1.7;}
+/* Correction */
+.onglets{display:flex;gap:8px;margin-bottom:14px;}
+.onglet{flex:1;border:2px solid #e2e8f0;background:#fff;color:#475569;border-radius:14px;padding:10px 8px;font-weight:800;font-size:1rem;min-height:52px;}
+.onglet b{display:block;font-size:.85rem;font-weight:800;}
+.onglet.on{border-color:#6d28d9;background:#f5f3ff;color:#4c1d95;}
+.mots{line-height:1;}
+.mot{display:inline-block;border:none;background:#f1f5f9;color:#1e293b;border-radius:9px;font-weight:700;font-size:1.12rem;padding:10px 8px;margin:0 4px 7px 0;min-height:42px;}
+.mot[aria-pressed="true"]{background:#fee2e2;color:#b91c1c;text-decoration:underline wavy 2px;text-underline-offset:4px;}
+.note20{font-family:'Lilita One',cursive;font-size:2rem;text-align:center;margin:10px 0 0;}
+.note20 small{display:block;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;color:#64748b;}
+/* Bilan */
+.res{border-top:1px solid #e2e8f0;padding-top:14px;margin-top:14px;}
+.res:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+.res h3{font-size:1.05rem;font-weight:900;display:flex;justify-content:space-between;gap:10px;}
+.ok{color:#15803d;} .ko{color:#c2410c;}
+.lien{display:block;background:#f5f3ff;color:#4c1d95;border-radius:12px;padding:12px 14px;margin-top:8px;text-decoration:none;font-weight:800;font-size:.95rem;}
+.lien small{display:block;color:#64748b;font-weight:700;font-size:.82rem;}
+.msg{border-radius:12px;padding:12px 14px;font-weight:800;font-size:.92rem;margin-top:12px;background:#fee2e2;color:#991b1b;}
+.msg.bon{background:#dcfce7;color:#166534;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" id="retour" href="passage-secret.html">← Retour aux dictées</a>
+
+  <div class="bloc" id="ec-attente"><p id="attente">Un instant…</p><a class="btn" id="attente-lien" hidden href="connexion.html">Se connecter</a></div>
+
+  <main id="ec-dictee" hidden>
+    <h1 id="titre"></h1>
+    <div class="sous" id="sous"></div>
+
+    <section class="bloc" id="bloc-avant" hidden><h2>Dernier résultat</h2><div id="avant"></div></section>
+
+    <section class="bloc">
+      <h2>Qui fait la dictée ?</h2>
+      <div id="qui"></div>
+    </section>
+
+    <section class="bloc" id="bloc-dicter">
+      <h2>1. Dicter, sur une feuille</h2>
+      <p>Lis le texte toi-même, ou laisse le téléphone dicter phrase par phrase.</p>
+      <div id="ecoute"></div>
+      <button type="button" class="btn clair" id="voir" aria-expanded="false" aria-controls="texte">👁 Afficher le texte (parent)</button>
+      <div class="texte" id="texte" hidden></div>
+      <button type="button" class="btn" id="corriger">Dictée finie : on corrige</button>
+    </section>
+
+    <section class="bloc" id="bloc-corriger" hidden>
+      <h2>2. Corriger</h2>
+      <div class="onglets" id="onglets"></div>
+      <p id="consigne"></p>
+      <div class="mots" id="mots" style="margin-top:12px"></div>
+      <div class="note20" id="note" aria-live="polite"></div>
+      <p class="aide">Chaque mot faux enlève 1 point. À partir de 15/20, la dictée est acquise.</p>
+      <button type="button" class="btn" id="enregistrer"></button>
+      <div class="msg" id="erreur" role="alert" hidden></div>
+    </section>
+
+    <section class="bloc" id="bloc-bilan" hidden>
+      <h2>3. À revoir</h2>
+      <div class="msg bon" id="fait" role="status" style="margin:0 0 14px"></div>
+      <div id="bilan"></div>
+      <a class="btn" id="fin" href="passage-secret.html">Retour aux dictées</a>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var U = "https://rwqsvrmjjoihuhmvbwuu.supabase.co";
+  var K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3cXN2cm1qam9paHVobXZid3V1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjQxNTMsImV4cCI6MjA5OTk0MDE1M30.VtdOnI169-erf48NpxLPCC0th6kHqBcsBuCauOx52HI";
+  var SEUIL = 15;
+  var p = new URLSearchParams(location.search), NUM = +p.get('n'), POUR = p.get('pour');
+  var SB, DIC, NOT, ENF = [], IDS = {}, PRENOM_ACTIF = '', ID_ACTIF = null;
+  var MOTS = [];          // liste à plat : [mot, notion, …]
+  var FAUX = {};          // clé enfant → {indice: true}
+  var VU = {}, AVEC = [], COURANT = null;
+
+  function el(id){ return document.getElementById(id); }
+  function esc(s){ var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+  function norm(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+  function attente(t, lien, lib){ el('attente').textContent = t; el('attente-lien').hidden = !lien; if(lien){ el('attente-lien').href = lien; el('attente-lien').textContent = lib; } }
+  function enfant(c){ return ENF.filter(function(e){ return e.cle === c; })[0]; }
+  function nbFaux(c){ return Object.keys(FAUX[c] || {}).length; }
+  function noteDe(c){ return Math.max(0, 20 - nbFaux(c)); }
+  function propre(m){ return m.replace(/^[«\s]+|[\s.,:;!?»]+$/g, ''); }
+
+  async function demarrer(){
+    try{
+      if(typeof supabase === 'undefined') return attente('Connexion impossible. Vérifie internet, puis recharge la page.', location.href, 'Réessayer');
+      SB = supabase.createClient(U, K);
+      var s = await SB.auth.getSession();
+      if(!s.data.session) return attente('Connecte-toi avec le compte de la famille pour ouvrir les dictées.', 'connexion.html', 'Se connecter');
+      var r = await SB.rpc('est_admin');
+      if(r.error || r.data !== true) return attente('Cet espace est réservé à une seule famille.', 'index.html', 'Retour à l\'accueil');
+      var rep = await Promise.all([fetch('dictees.json?v=' + Date.now()), fetch('passage-secret.json?v=' + Date.now())]);
+      var J = await rep[0].json(); ENF = (await rep[1].json()).enfants || [];
+      NOT = J.notions; DIC = J.dictees.filter(function(d){ return d.n === NUM; })[0];
+      if(!enfant(POUR)) POUR = (ENF[0] || {}).cle;
+      el('retour').href = el('fin').href = 'passage-secret.html#dictees-' + POUR;
+      if(!DIC) return attente('Cette dictée n\'existe pas.', el('retour').href, 'Voir les dictées');
+      DIC.phrases.forEach(function(ph){ ph.forEach(function(m){ MOTS.push(m); }); });
+      await profils();
+      if(!IDS[POUR]) return attente('Le profil de ' + enfant(POUR).prenom + ' est introuvable dans « Ma famille ».', 'ma-famille.html', 'Ouvrir Ma famille');
+      afficher();
+      dernierResultat();
+    }catch(e){ attente('Quelque chose n\'a pas fonctionné. Recharge la page dans un instant.', location.href, 'Réessayer'); }
+  }
+
+  /* Même règle que passage-secret.html : prénom exact, sinon diminutif */
+  async function profils(){
+    var re = await SB.from('enfants').select('id,prenom');
+    if(re.error) throw re.error;
+    ENF.forEach(function(e){
+      if(e.enfant_id){ IDS[e.cle] = e.enfant_id; return; }
+      var c = norm(e.prenom), x = re.data.filter(function(q){ return norm(q.prenom) === c; })[0]
+        || re.data.filter(function(q){ var n = norm(q.prenom); return n.length >= 3 && (c.indexOf(n.slice(0,3)) === 0 || n.indexOf(c.slice(0,3)) === 0); })[0];
+      if(x) IDS[e.cle] = x.id;
+    });
+    try{ ID_ACTIF = localStorage.getItem('atelier_enfant_actif'); }catch(e){}
+    var a = re.data.filter(function(q){ return String(q.id) === String(ID_ACTIF); })[0];
+    if(a) PRENOM_ACTIF = a.prenom;
+  }
+
+  function afficher(){
+    document.title = 'Dictée ' + DIC.n + ' — Le passage secret';
+    el('titre').textContent = 'Dictée ' + DIC.n + ' : ' + NOT[DIC.notion].nom;
+    el('sous').textContent = (DIC.revision_de ? 'Révision de la dictée ' + DIC.revision_de : 'Nouvelle notion') + ' · ' + DIC.source;
+    AVEC = [POUR]; ENF.forEach(function(e){ FAUX[e.cle] = {}; });
+    el('qui').innerHTML = ENF.slice().sort(function(a, b){ return (b.cle === POUR) - (a.cle === POUR); }).map(function(e){
+      if(e.cle === POUR) return '<div class="qui on fixe"><span aria-hidden="true">✅</span>' + esc(e.prenom) + '</div>';
+      return IDS[e.cle] ? '<label class="qui"><input type="checkbox" data-c="' + esc(e.cle) + '">Faite aussi par ' + esc(e.prenom) + '</label>'
+        : '<div class="aide">Le profil de ' + esc(e.prenom) + ' est introuvable dans « Ma famille ».</div>';
+    }).join('');
+    el('qui').addEventListener('change', function(ev){
+      var c = ev.target.dataset.c; ev.target.closest('.qui').classList.toggle('on', ev.target.checked);
+      AVEC = AVEC.filter(function(x){ return x !== c; }); if(ev.target.checked) AVEC.push(c);
+      if(AVEC.indexOf(COURANT) < 0) COURANT = POUR;
+      if(!el('bloc-corriger').hidden) correction();
+    });
+    el('ecoute').innerHTML = 'speechSynthesis' in window
+      ? DIC.phrases.map(function(ph, i){
+          return '<div class="ph"><span>Phrase ' + (i+1) + '</span><button type="button" data-i="' + i + '">🔊 Écouter</button><button type="button" data-i="' + i + '" data-l="1">🐢 Lent</button></div>';
+        }).join('') : '';
+    el('texte').innerHTML = DIC.phrases.map(function(ph){ return ph.map(function(m){ return esc(m[0]); }).join(' '); }).join(' ')
+      + '<p class="aide">À surveiller : ' + esc(DIC.points) + '.</p>';
+    el('ec-attente').hidden = true; el('ec-dictee').hidden = false;
+  }
+
+  /* ── Écoute : la ponctuation est dite à voix haute, comme dans la salle d'arcade ── */
+  var voix = null;
+  function choisirVoix(){
+    var vs = speechSynthesis.getVoices();
+    ['Thomas','Amelie','Amélie','Aurelie','Aurélie','Julie'].forEach(function(n){ voix = voix || vs.filter(function(v){ return v.name.indexOf(n) >= 0 && /^fr/i.test(v.lang); })[0]; });
+    voix = voix || vs.filter(function(v){ return /^fr[-_]FR/i.test(v.lang); })[0] || vs.filter(function(v){ return /^fr/i.test(v.lang); })[0] || null;
+  }
+  if('speechSynthesis' in window){ choisirVoix(); speechSynthesis.onvoiceschanged = choisirVoix; }
+  function dicte(t){
+    return t.replace(/\u00a0/g, ' ')
+      .replace(/\.(\s|$)/g, ' point.$1').replace(/\s*,\s*/g, ' virgule, ').replace(/\s*:\s*/g, ' deux points, ')
+      .replace(/\s*\?\s*/g, " point d'interrogation. ").replace(/\s*!\s*/g, " point d'exclamation. ").replace(/\s+/g, ' ').trim();
+  }
+  /* Les guillemets se remplacent APRÈS la ponctuation, sinon « virgule » serait dit pour rien */
+  function phraseDictee(i){
+    var t = DIC.phrases[i].map(function(m){ return m[0]; }).join(' ').replace(/«/g, '⟦').replace(/»/g, '⟧');
+    return dicte(t).replace(/⟦\s*/g, 'ouvrez les guillemets. ').replace(/\s*⟧/g, ' fermez les guillemets.');
+  }
+  el('ecoute').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(phraseDictee(+b.dataset.i)); u.lang = 'fr-FR'; if(voix) u.voice = voix; u.rate = b.dataset.l ? 0.55 : 0.85;
+    setTimeout(function(){ speechSynthesis.speak(u); }, 80);
+  });
+
+  el('voir').onclick = function(){
+    var c = el('texte').hidden; el('texte').hidden = !c; this.setAttribute('aria-expanded', c);
+    this.textContent = c ? '🙈 Cacher le texte' : '👁 Afficher le texte (parent)';
+  };
+  el('corriger').onclick = function(){
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    el('bloc-dicter').hidden = true; el('bloc-avant').hidden = true; el('bloc-corriger').hidden = false; COURANT = POUR; correction();
+    el('bloc-corriger').scrollIntoView({behavior:'smooth', block:'start'});
+  };
+
+  /* ── Correction : on touche les mots faux, pour chaque enfant ── */
+  function correction(){
+    VU[COURANT] = true;
+    el('onglets').innerHTML = AVEC.map(function(c){
+      return '<button type="button" class="onglet' + (c === COURANT ? ' on' : '') + '" data-c="' + esc(c) + '" aria-pressed="' + (c === COURANT) + '">' + esc(enfant(c).prenom)
+        + '<b>' + (VU[c] ? noteDe(c) + '/20' : 'à corriger') + '</b></button>';
+    }).join('');
+    el('onglets').hidden = AVEC.length < 2;
+    el('consigne').innerHTML = 'Touche chaque mot que <b>' + esc(enfant(COURANT).prenom) + '</b> a mal écrit. Touche-le encore pour annuler.';
+    el('mots').innerHTML = MOTS.map(function(m, i){
+      return '<button type="button" class="mot" data-i="' + i + '" aria-pressed="' + !!FAUX[COURANT][i] + '">' + esc(m[0]) + '</button>';
+    }).join('');
+    totaux();
+  }
+  function totaux(){
+    var n = nbFaux(COURANT);
+    el('note').innerHTML = noteDe(COURANT) + '/20<small>' + (n ? n + (n > 1 ? ' mots faux' : ' mot faux') : 'aucune faute') + '</small>';
+    var o = el('onglets').querySelector('[data-c="' + COURANT + '"] b'); if(o) o.textContent = noteDe(COURANT) + '/20';
+    var reste = AVEC.filter(function(c){ return !VU[c]; })[0];
+    el('enregistrer').textContent = reste ? 'Corriger maintenant ' + enfant(reste).prenom + ' →'
+      : 'Enregistrer : ' + AVEC.map(function(c){ return enfant(c).prenom + ' ' + noteDe(c) + '/20'; }).join(' · ');
+  }
+  function aller(c){ COURANT = c; correction(); el('bloc-corriger').scrollIntoView({behavior:'smooth', block:'start'}); }
+  el('onglets').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(b) aller(b.dataset.c); });
+  el('mots').addEventListener('click', function(ev){
+    var b = ev.target.closest('.mot'); if(!b) return; var i = b.dataset.i, f = FAUX[COURANT];
+    if(f[i]) delete f[i]; else f[i] = true;
+    b.setAttribute('aria-pressed', !!f[i]); totaux();
+  });
+
+  /* ── Enregistrement : une ligne par enfant, chacun sur son propre profil ── */
+  el('enregistrer').onclick = async function(){
+    var reste = AVEC.filter(function(c){ return !VU[c]; })[0]; if(reste) return aller(reste);
+    var b = this; b.disabled = true; b.textContent = 'Enregistrement…'; el('erreur').hidden = true;
+    document.querySelectorAll('#qui input').forEach(function(x){ x.disabled = true; });
+    var lignes = AVEC.map(function(c){
+      return {enfant_id:IDS[c], fiche_code:DIC.code, score:noteDe(c), total:20,
+        erreurs:Object.keys(FAUX[c]).map(function(i){ return {t:'mot', i:+i, b:propre(MOTS[i][0])}; })};
+    });
+    var r;
+    try{
+      r = await SB.from('progression').insert(lignes);
+      // Colonne « erreurs » absente dans Supabase : on enregistre au moins les notes
+      if(r.error && /erreurs/.test(r.error.message || '')) r = await SB.from('progression').insert(lignes.map(function(l){ return {enfant_id:l.enfant_id, fiche_code:l.fiche_code, score:l.score, total:l.total}; }));
+    }catch(e){ r = {error:e}; }
+    if(r.error){
+      b.disabled = false; totaux(); document.querySelectorAll('#qui input').forEach(function(x){ x.disabled = false; });
+      el('erreur').textContent = 'Les notes n\'ont pas été enregistrées. Vérifie internet, puis appuie de nouveau : la correction est toujours là.'; el('erreur').hidden = false; return;
+    }
+    el('fait').textContent = '✅ Enregistré : ' + AVEC.map(function(c){ return enfant(c).prenom + ' ' + noteDe(c) + '/20'; }).join(' · ');
+    el('bilan').innerHTML = AVEC.map(function(c){ return resultat(c, noteDe(c), Object.keys(FAUX[c]).map(Number)); }).join('');
+    el('bloc-corriger').hidden = true; el('qui').parentNode.hidden = true; el('bloc-bilan').hidden = false;
+    el('bloc-bilan').scrollIntoView({behavior:'smooth', block:'start'});
+  };
+
+  /* Notes + mots à recopier + leçons à refaire (la notion la plus ratée d'abord) */
+  function resultat(c, note, idx){
+    var cpt = {};
+    idx.forEach(function(i){ if(MOTS[i]) MOTS[i].slice(1).forEach(function(k, j){ (cpt[k] = cpt[k] || {n:0, m:[]}); cpt[k].n += j ? .5 : 1; cpt[k].m.push(propre(MOTS[i][0])); }); });
+    var ks = Object.keys(cpt).sort(function(a, b){ return cpt[b].n - cpt[a].n || (b === DIC.notion) - (a === DIC.notion); }).slice(0, 3);
+    var h = '<div class="res"><h3><span>' + esc(enfant(c).prenom) + '</span><span class="' + (note >= SEUIL ? 'ok' : 'ko') + '">' + note + '/20</span></h3>';
+    if(!idx.length) return h + '<p>' + (note === 20 ? 'Aucune faute, bravo !' : 'Le détail des mots n\'est pas disponible.') + '</p></div>';
+    h += '<p>Mots à recopier : <b>' + idx.map(function(i){ return MOTS[i] ? esc(propre(MOTS[i][0])) : ''; }).filter(Boolean).join(', ') + '</b></p>';
+    ks.forEach(function(k){
+      var l = ((NOT[k][c] || []).concat(NOT[k].lecons))[0];
+      h += '<a class="lien" href="' + esc(l.fichier) + '">📖 ' + esc(l.titre) + '<small>Pour : ' + esc(cpt[k].m.filter(function(m, i, t){ return t.indexOf(m) === i; }).join(', ')) + '</small></a>';
+    });
+    if(ks.length && PRENOM_ACTIF && String(IDS[c]) !== String(ID_ACTIF))
+      h += '<p class="aide">Le profil actif est ' + esc(PRENOM_ACTIF) + '. <a href="ma-famille.html">Passe sur ' + esc(enfant(c).prenom) + '</a> avant de faire ces leçons, pour que la note aille au bon enfant.</p>';
+    return h + '</div>';
+  }
+
+  async function dernierResultat(){
+    try{
+      var ids = ENF.map(function(e){ return IDS[e.cle]; }).filter(Boolean);
+      var r = await SB.from('progression').select('*').eq('fiche_code', DIC.code).in('enfant_id', ids).order('fait_le', {ascending:false});
+      if(r.error || !r.data || !r.data.length || !el('bloc-corriger').hidden) return;
+      el('avant').innerHTML = ENF.map(function(e){
+        var l = r.data.filter(function(x){ return String(x.enfant_id) === String(IDS[e.cle]); })[0];
+        return l ? resultat(e.cle, l.score, (l.erreurs || []).filter(function(x){ return x.t === 'mot'; }).map(function(x){ return x.i; })) : '';
+      }).join('');
+      el('bloc-avant').hidden = !el('avant').innerHTML;
+    }catch(e){}
+  }
+
+  demarrer();
+})();
+</script>
+</body>
+</html>

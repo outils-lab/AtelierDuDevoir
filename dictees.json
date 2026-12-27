@@ -1,0 +1,1758 @@
+{
+ "_lisezmoi": "Programme de 30 dictées communes (Nina et Raphaël), affiché dans le dossier « Dictées » du passage secret et utilisé par dictee.html. Une note par enfant est enregistrée sous le code PD01 à PD30. phrases : chaque mot est une liste [mot, notion, …] ; la notion renvoie vers la leçon à refaire si le mot est faux.",
+ "notions": {
+  "pr": {
+   "nom": "Présent des verbes en -er",
+   "lecons": [
+    {
+     "code": "C03",
+     "titre": "Présent indicatif : verbes en -er",
+     "fichier": "fiches/fiche_C03_present_verbes_er_CE1.html"
+    }
+   ]
+  },
+  "sv": {
+   "nom": "Accord sujet-verbe",
+   "lecons": [
+    {
+     "code": "O307",
+     "titre": "L'accord du verbe avec sujet éloigné",
+     "fichier": "fiches/fiche_O307_accord_verbe_sujet_eloigne_CM2.html"
+    },
+    {
+     "code": "G15",
+     "titre": "L'accord sujet-verbe",
+     "fichier": "fiches/fiche_G15_accord_sujet_verbe_CE1.html"
+    }
+   ]
+  },
+  "aa": {
+   "nom": "a / à",
+   "lecons": [
+    {
+     "code": "O09",
+     "titre": "Homophones : a vs à",
+     "fichier": "fiches/fiche_O09_homophones_a_a_CE2.html"
+    }
+   ]
+  },
+  "gn": {
+   "nom": "Accords dans le groupe nominal",
+   "lecons": [
+    {
+     "code": "O306",
+     "titre": "L'accord de l'adjectif qualificatif",
+     "fichier": "fiches/fiche_O306_accord_adjectif_CM1.html"
+    },
+    {
+     "code": "G11",
+     "titre": "L'accord dans le groupe nominal",
+     "fichier": "fiches/fiche_G11_accord_groupe_nominal_CE2.html"
+    }
+   ],
+   "raphael": [
+    {
+     "code": "P035",
+     "titre": "L'adjectif",
+     "fichier": "fiches-perso/fiche_P035_adjectif_6e.html"
+    }
+   ]
+  },
+  "ir": {
+   "nom": "Être, avoir, aller, faire et verbes irréguliers",
+   "lecons": [
+    {
+     "code": "C05",
+     "titre": "Présent indicatif : verbes irréguliers",
+     "fichier": "fiches/fiche_C05_present_verbes_irreguliers_CE2.html"
+    }
+   ]
+  },
+  "es": {
+   "nom": "et / est, son / sont",
+   "lecons": [
+    {
+     "code": "O10",
+     "titre": "Homophones : est vs et",
+     "fichier": "fiches/fiche_O10_homophones_est_et_CE2.html"
+    },
+    {
+     "code": "O12",
+     "titre": "Homophones : son vs sont",
+     "fichier": "fiches/fiche_O12_homophones_son_sont_CE2.html"
+    }
+   ]
+  },
+  "im": {
+   "nom": "Imparfait",
+   "lecons": [
+    {
+     "code": "C301",
+     "titre": "L'imparfait de l'indicatif",
+     "fichier": "fiches/fiche_C301_imparfait_CM1.html"
+    }
+   ],
+   "raphael": [
+    {
+     "code": "P020",
+     "titre": "L'imparfait de l'indicatif",
+     "fichier": "fiches-perso/fiche_P020_imparfait_6e.html"
+    }
+   ]
+  },
+  "ce": {
+   "nom": "ces / ses / c'est / s'est",
+   "lecons": [
+    {
+     "code": "O301",
+     "titre": "Homophones : ces/ses/c'est/s'est",
+     "fichier": "fiches/fiche_O301_homophones_ces_ses_CM1.html"
+    }
+   ],
+   "raphael": [
+    {
+     "code": "P015",
+     "titre": "ce, se, c'est, s'est, ces, ses : ne plus se tromper",
+     "fichier": "fiches-perso/fiche_P015_homophones_ce_se_cest_sest_6e.html"
+    }
+   ]
+  },
+  "pc": {
+   "nom": "Passé composé avec avoir",
+   "lecons": [
+    {
+     "code": "C302",
+     "titre": "Le passé composé",
+     "fichier": "fiches/fiche_C302_passe_compose_CM1.html"
+    }
+   ]
+  },
+  "pe": {
+   "nom": "Participe passé avec être",
+   "lecons": [
+    {
+     "code": "C308",
+     "titre": "Accord du participe passé : règles de base — N1",
+     "fichier": "fiches/fiche_C308_accord_participe_CM2.html"
+    }
+   ]
+  },
+  "er": {
+   "nom": "Infinitif -er ou participe -é",
+   "lecons": [
+    {
+     "code": "O309",
+     "titre": "Les finales en -é/-er/-ez/-ée",
+     "fichier": "fiches/fiche_O309_finales_e_er_ez_ee_CM1.html"
+    }
+   ]
+  },
+  "fu": {
+   "nom": "Futur",
+   "lecons": [
+    {
+     "code": "C304",
+     "titre": "Le futur simple",
+     "fichier": "fiches/fiche_C304_futur_simple_CM1.html"
+    }
+   ]
+  },
+  "oo": {
+   "nom": "on / ont, ou / où",
+   "lecons": [
+    {
+     "code": "O11",
+     "titre": "Homophones : on vs ont",
+     "fichier": "fiches/fiche_O11_homophones_on_ont_CE2.html"
+    },
+    {
+     "code": "O303",
+     "titre": "Homophones : ou/où",
+     "fichier": "fiches/fiche_O303_homophones_ou_ou_CM1.html"
+    }
+   ]
+  },
+  "le": {
+   "nom": "leur / leurs",
+   "lecons": [
+    {
+     "code": "O302",
+     "titre": "Homophones : leur/leurs",
+     "fichier": "fiches/fiche_O302_homophones_leur_leurs_CM1.html"
+    }
+   ]
+  },
+  "ps": {
+   "nom": "Passé simple",
+   "lecons": [
+    {
+     "code": "C306",
+     "titre": "Le passé simple",
+     "fichier": "fiches/fiche_C306_passe_simple_CM2.html"
+    }
+   ],
+   "raphael": [
+    {
+     "code": "P032",
+     "titre": "Imparfait, être et avoir, passé simple (contrôle)",
+     "fichier": "fiches-perso/fiche_P032_imparfait_passe_simple_etre_avoir_6e.html"
+    }
+   ]
+  },
+  "mm": {
+   "nom": "mais / mes",
+   "lecons": [
+    {
+     "code": "O304",
+     "titre": "Homophones : mais/mes",
+     "fichier": "fiches/fiche_O304_homophones_mais_mes_CM2.html"
+    }
+   ]
+  }
+ },
+ "dictees": [
+  {
+   "n": 1,
+   "code": "PD01",
+   "notion": "pr",
+   "revision_de": null,
+   "source": "D'après La Fontaine, La Cigale et la Fourmi",
+   "points": "-e au singulier, -ent au pluriel",
+   "phrases": [
+    [
+     ["La"],
+     ["cigale"],
+     ["chante", "pr"],
+     ["tout"],
+     ["l'été."]
+    ],
+    [
+     ["Elle"],
+     ["danse,", "pr"],
+     ["elle"],
+     ["joue", "pr"],
+     ["et", "es"],
+     ["elle"],
+     ["oublie", "pr"],
+     ["l'hiver."]
+    ],
+    [
+     ["Quand"],
+     ["la"],
+     ["bise"],
+     ["arrive,", "pr"],
+     ["elle"],
+     ["frappe", "pr"],
+     ["chez"],
+     ["la"],
+     ["fourmi."]
+    ],
+    [
+     ["Les"],
+     ["deux"],
+     ["voisines", "gn"],
+     ["parlent,", "pr", "sv"],
+     ["mais", "mm"],
+     ["la"],
+     ["fourmi"],
+     ["garde", "pr"],
+     ["ses", "ce"],
+     ["provisions.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "code": "PD02",
+   "notion": "sv",
+   "revision_de": null,
+   "source": "D'après Daudet, La Chèvre de monsieur Seguin",
+   "points": "sujet éloigné du verbe, -nt au pluriel",
+   "phrases": [
+    [
+     ["Les"],
+     ["chèvres", "gn"],
+     ["de"],
+     ["monsieur"],
+     ["Seguin"],
+     ["rêvent", "sv"],
+     ["de"],
+     ["liberté."]
+    ],
+    [
+     ["Elles"],
+     ["regardent", "sv"],
+     ["la"],
+     ["montagne"],
+     ["et", "es"],
+     ["oublient", "sv"],
+     ["le"],
+     ["pré."]
+    ],
+    [
+     ["Les"],
+     ["sapins", "gn"],
+     ["l'appellent", "sv"],
+     ["et", "es"],
+     ["les"],
+     ["fleurs", "gn"],
+     ["l'attendent.", "sv"]
+    ],
+    [
+     ["Le"],
+     ["soir,"],
+     ["le"],
+     ["loup"],
+     ["guette", "sv"],
+     ["la"],
+     ["petite", "gn"],
+     ["chèvre."]
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "code": "PD03",
+   "notion": "aa",
+   "revision_de": null,
+   "source": "D'après Perrault, Le Petit Chaperon rouge",
+   "points": "a = avait, sinon à",
+   "phrases": [
+    [
+     ["La"],
+     ["petite", "gn"],
+     ["fille"],
+     ["a", "aa"],
+     ["une"],
+     ["galette"],
+     ["à", "aa"],
+     ["porter", "er"],
+     ["à", "aa"],
+     ["sa"],
+     ["mère-grand."]
+    ],
+    [
+     ["Elle"],
+     ["a", "aa"],
+     ["peur"],
+     ["du"],
+     ["bois"],
+     ["mais", "mm"],
+     ["elle"],
+     ["part", "ir"],
+     ["à", "aa"],
+     ["pied."]
+    ],
+    [
+     ["Le"],
+     ["loup"],
+     ["a", "aa"],
+     ["faim :"],
+     ["il"],
+     ["court", "ir"],
+     ["à", "aa"],
+     ["la"],
+     ["maison."]
+    ],
+    [
+     ["Il"],
+     ["a", "aa"],
+     ["frappé", "pc", "er"],
+     ["à", "aa"],
+     ["la"],
+     ["porte"],
+     ["avant"],
+     ["elle."]
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "code": "PD04",
+   "notion": "gn",
+   "revision_de": null,
+   "source": "D'après Hugo, Les Misérables",
+   "points": "genre et nombre de l'adjectif",
+   "phrases": [
+    [
+     ["Cosette"],
+     ["porte", "pr"],
+     ["un"],
+     ["grand", "gn"],
+     ["seau"],
+     ["d'eau"],
+     ["froide.", "gn"]
+    ],
+    [
+     ["Ses", "ce"],
+     ["petites", "gn"],
+     ["mains", "gn"],
+     ["sont", "es"],
+     ["rouges", "gn"],
+     ["et", "es"],
+     ["ses", "ce"],
+     ["pieds", "gn"],
+     ["nus", "gn"],
+     ["sont", "es"],
+     ["gelés.", "gn"]
+    ],
+    [
+     ["Dans"],
+     ["la"],
+     ["forêt"],
+     ["noire,", "gn"],
+     ["les"],
+     ["grands", "gn"],
+     ["arbres", "gn"],
+     ["font", "ir"],
+     ["peur."]
+    ],
+    [
+     ["Les"],
+     ["étoiles", "gn"],
+     ["brillantes", "gn"],
+     ["éclairent", "pr", "sv"],
+     ["les"],
+     ["chemins", "gn"],
+     ["glacés.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "code": "PD05",
+   "notion": "ir",
+   "revision_de": null,
+   "source": "D'après Verne, Le Tour du monde en quatre-vingts jours",
+   "points": "est, êtes, a, ont, allons, vont, faisons, font",
+   "phrases": [
+    [
+     ["Phileas"],
+     ["Fogg"],
+     ["est", "ir"],
+     ["un"],
+     ["gentleman"],
+     ["anglais"],
+     ["et", "es"],
+     ["il"],
+     ["a", "ir"],
+     ["un"],
+     ["pari"],
+     ["à", "aa"],
+     ["gagner.", "er"]
+    ],
+    [
+     ["Nous"],
+     ["allons", "ir"],
+     ["avec"],
+     ["lui"],
+     ["et", "es"],
+     ["nous"],
+     ["faisons", "ir"],
+     ["le"],
+     ["tour"],
+     ["du"],
+     ["monde."]
+    ],
+    [
+     ["Vous"],
+     ["êtes", "ir"],
+     ["surpris ?"]
+    ],
+    [
+     ["Passepartout"],
+     ["et", "es"],
+     ["son", "es"],
+     ["maître"],
+     ["ont", "ir"],
+     ["quatre-vingts"],
+     ["jours,", "gn"],
+     ["ils"],
+     ["vont", "ir"],
+     ["vite"],
+     ["et", "es"],
+     ["font", "ir"],
+     ["tout"],
+     ["pour"],
+     ["réussir."]
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "code": "PD06",
+   "notion": "pr",
+   "revision_de": 1,
+   "source": "D'après La Fontaine, Le Loup et l'Agneau",
+   "points": "-e au singulier, -ent au pluriel",
+   "phrases": [
+    [
+     ["Un"],
+     ["agneau"],
+     ["boit", "ir"],
+     ["dans"],
+     ["le"],
+     ["courant"],
+     ["d'une"],
+     ["onde"],
+     ["pure.", "gn"]
+    ],
+    [
+     ["Un"],
+     ["loup"],
+     ["arrive", "pr"],
+     ["et", "es"],
+     ["cherche", "pr"],
+     ["une"],
+     ["dispute."]
+    ],
+    [
+     ["Les"],
+     ["deux"],
+     ["animaux", "gn"],
+     ["parlent", "pr", "sv"],
+     ["et", "es"],
+     ["l'agneau"],
+     ["explique", "pr"],
+     ["tout."]
+    ],
+    [
+     ["Mais", "mm"],
+     ["le"],
+     ["loup"],
+     ["l'emporte", "pr"],
+     ["et", "es"],
+     ["le"],
+     ["mange.", "pr"]
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "code": "PD07",
+   "notion": "es",
+   "revision_de": null,
+   "source": "D'après Hugo, Les Misérables",
+   "points": "est = était, sont = étaient",
+   "phrases": [
+    [
+     ["Cosette"],
+     ["est", "es"],
+     ["petite", "gn"],
+     ["et", "es"],
+     ["maigre.", "gn"]
+    ],
+    [
+     ["Son", "es"],
+     ["seau"],
+     ["est", "es"],
+     ["lourd", "gn"],
+     ["et", "es"],
+     ["son", "es"],
+     ["chemin"],
+     ["est", "es"],
+     ["long.", "gn"]
+    ],
+    [
+     ["Ses", "ce"],
+     ["habits", "gn"],
+     ["sont", "es"],
+     ["vieux", "gn"],
+     ["et", "es"],
+     ["ses", "ce"],
+     ["sabots", "gn"],
+     ["sont", "es"],
+     ["usés.", "gn"]
+    ],
+    [
+     ["Jean"],
+     ["Valjean"],
+     ["est", "es"],
+     ["là,"],
+     ["et", "es"],
+     ["son", "es"],
+     ["cœur"],
+     ["est", "es"],
+     ["bon.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "code": "PD08",
+   "notion": "sv",
+   "revision_de": 2,
+   "source": "D'après Daudet, Lettres de mon moulin",
+   "points": "sujet éloigné ; deux sujets = pluriel",
+   "phrases": [
+    [
+     ["Les"],
+     ["lapins", "gn"],
+     ["du"],
+     ["moulin"],
+     ["courent", "sv"],
+     ["dans"],
+     ["l'herbe."]
+    ],
+    [
+     ["Autour"],
+     ["du"],
+     ["moulin,"],
+     ["les"],
+     ["cigales", "gn"],
+     ["chantent", "sv"],
+     ["et", "es"],
+     ["les"],
+     ["pins", "gn"],
+     ["sentent", "sv"],
+     ["bon."]
+    ],
+    [
+     ["Le"],
+     ["soir,"],
+     ["les"],
+     ["moutons", "gn"],
+     ["du"],
+     ["berger"],
+     ["rentrent", "sv"],
+     ["à", "aa"],
+     ["l'étable."]
+    ],
+    [
+     ["Le"],
+     ["vent"],
+     ["et", "es"],
+     ["le"],
+     ["soleil"],
+     ["réchauffent", "sv"],
+     ["la"],
+     ["vieille", "gn"],
+     ["tour."]
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "code": "PD09",
+   "notion": "im",
+   "revision_de": null,
+   "source": "D'après Pergaud, La Guerre des boutons",
+   "points": "-ais, -ait, -aient",
+   "phrases": [
+    [
+     ["Les"],
+     ["garçons", "gn"],
+     ["de"],
+     ["Longeverne"],
+     ["se"],
+     ["battaient", "im"],
+     ["contre"],
+     ["ceux"],
+     ["de"],
+     ["Velrans."]
+    ],
+    [
+     ["Ils"],
+     ["couraient", "im"],
+     ["dans"],
+     ["les"],
+     ["bois"],
+     ["et", "es"],
+     ["criaient", "im"],
+     ["très"],
+     ["fort."]
+    ],
+    [
+     ["Lebrac"],
+     ["commandait", "im"],
+     ["la"],
+     ["bande."]
+    ],
+    [
+     ["Les"],
+     ["prisonniers", "gn"],
+     ["perdaient", "im"],
+     ["leurs", "le"],
+     ["boutons", "gn"],
+     ["et", "es"],
+     ["rentraient", "im"],
+     ["chez"],
+     ["eux"],
+     ["tout"],
+     ["penauds.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "code": "PD10",
+   "notion": "aa",
+   "revision_de": 3,
+   "source": "D'après Perrault, Le Chat botté",
+   "points": "a = avait, sinon à",
+   "phrases": [
+    [
+     ["Le"],
+     ["meunier"],
+     ["a", "aa"],
+     ["laissé", "pc", "er"],
+     ["un"],
+     ["chat"],
+     ["à", "aa"],
+     ["son", "es"],
+     ["plus"],
+     ["jeune"],
+     ["fils."]
+    ],
+    [
+     ["Le"],
+     ["chat"],
+     ["a", "aa"],
+     ["demandé", "pc", "er"],
+     ["des"],
+     ["bottes", "gn"],
+     ["à", "aa"],
+     ["son", "es"],
+     ["maître."]
+    ],
+    [
+     ["Il"],
+     ["a", "aa"],
+     ["porté", "pc", "er"],
+     ["un"],
+     ["lapin"],
+     ["à", "aa"],
+     ["la"],
+     ["cuisine"],
+     ["du"],
+     ["roi."]
+    ],
+    [
+     ["Grâce"],
+     ["à", "aa"],
+     ["lui,"],
+     ["le"],
+     ["jeune"],
+     ["homme"],
+     ["a", "aa"],
+     ["épousé", "pc", "er"],
+     ["la"],
+     ["princesse."]
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "code": "PD11",
+   "notion": "ce",
+   "revision_de": null,
+   "source": "D'après La Fontaine, Le Corbeau et le Renard",
+   "points": "ses = les siens, ces = ceux-là, c'est = cela est, s'est devant un participe",
+   "phrases": [
+    [
+     ["Le"],
+     ["corbeau"],
+     ["tient", "ir"],
+     ["un"],
+     ["fromage"],
+     ["dans"],
+     ["ses", "ce"],
+     ["pattes.", "gn"]
+    ],
+    [
+     ["C'est", "ce"],
+     ["un"],
+     ["bel"],
+     ["oiseau,"],
+     ["fier"],
+     ["de"],
+     ["ses", "ce"],
+     ["plumes.", "gn"]
+    ],
+    [
+     ["Le"],
+     ["renard"],
+     ["admire", "pr"],
+     ["ces", "ce"],
+     ["plumes", "gn"],
+     ["noires", "gn"],
+     ["et", "es"],
+     ["ces", "ce"],
+     ["ailes", "gn"],
+     ["brillantes.", "gn"]
+    ],
+    [
+     ["Le"],
+     ["corbeau"],
+     ["s'est", "ce"],
+     ["mis", "pe"],
+     ["à", "aa"],
+     ["chanter :", "er"],
+     ["c'est", "ce"],
+     ["une"],
+     ["erreur !"]
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "code": "PD12",
+   "notion": "gn",
+   "revision_de": 4,
+   "source": "D'après Verne, Vingt mille lieues sous les mers",
+   "points": "genre et nombre de l'adjectif",
+   "phrases": [
+    [
+     ["Le"],
+     ["Nautilus"],
+     ["glisse", "pr"],
+     ["dans"],
+     ["les"],
+     ["eaux", "gn"],
+     ["profondes.", "gn"]
+    ],
+    [
+     ["De"],
+     ["grands", "gn"],
+     ["poissons", "gn"],
+     ["argentés", "gn"],
+     ["passent", "pr", "sv"],
+     ["devant"],
+     ["les"],
+     ["vitres", "gn"],
+     ["épaisses.", "gn"]
+    ],
+    [
+     ["Des"],
+     ["algues", "gn"],
+     ["vertes", "gn"],
+     ["et", "es"],
+     ["des"],
+     ["coraux", "gn"],
+     ["rouges", "gn"],
+     ["décorent", "pr", "sv"],
+     ["les"],
+     ["rochers", "gn"],
+     ["sombres.", "gn"]
+    ],
+    [
+     ["Les"],
+     ["marins", "gn"],
+     ["étonnés", "gn"],
+     ["admirent", "pr", "sv"],
+     ["ces", "ce"],
+     ["merveilles", "gn"],
+     ["sous-marines.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "code": "PD13",
+   "notion": "pc",
+   "revision_de": null,
+   "source": "D'après Verne, Vingt mille lieues sous les mers",
+   "points": "avoir conjugué + participe, sans accord avec le sujet",
+   "phrases": [
+    [
+     ["Le"],
+     ["capitaine"],
+     ["Nemo"],
+     ["a", "aa"],
+     ["construit", "pc"],
+     ["le"],
+     ["Nautilus."]
+    ],
+    [
+     ["Nous"],
+     ["avons", "pc"],
+     ["plongé", "pc"],
+     ["au"],
+     ["fond"],
+     ["de"],
+     ["l'océan."]
+    ],
+    [
+     ["J'ai", "pc"],
+     ["vu", "pc"],
+     ["des"],
+     ["poissons", "gn"],
+     ["étranges", "gn"],
+     ["et", "es"],
+     ["des"],
+     ["forêts", "gn"],
+     ["d'algues.", "gn"]
+    ],
+    [
+     ["Les"],
+     ["marins", "gn"],
+     ["ont", "oo"],
+     ["chassé", "pc"],
+     ["sous"],
+     ["la"],
+     ["mer."]
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "code": "PD14",
+   "notion": "ir",
+   "revision_de": 5,
+   "source": "D'après Perrault, Le Petit Poucet",
+   "points": "est, sommes, ont, a, vont, allez, font",
+   "phrases": [
+    [
+     ["Le"],
+     ["Petit"],
+     ["Poucet"],
+     ["est", "ir"],
+     ["le"],
+     ["plus"],
+     ["jeune"],
+     ["de"],
+     ["sept"],
+     ["frères.", "gn"]
+    ],
+    [
+     ["Ils"],
+     ["ont", "ir"],
+     ["faim"],
+     ["et", "es"],
+     ["vont", "ir"],
+     ["dans"],
+     ["la"],
+     ["forêt."]
+    ],
+    [
+     ["« Nous"],
+     ["sommes", "ir"],
+     ["perdus ! »", "pe"],
+     ["disent-ils,", "ir"],
+     ["mais", "mm"],
+     ["Poucet"],
+     ["a", "ir"],
+     ["une"],
+     ["idée."]
+    ],
+    [
+     ["Vous"],
+     ["allez", "ir"],
+     ["voir :"],
+     ["ils"],
+     ["font", "ir"],
+     ["un"],
+     ["chemin"],
+     ["avec"],
+     ["des"],
+     ["cailloux.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "code": "PD15",
+   "notion": "pe",
+   "revision_de": null,
+   "source": "D'après Perrault, La Belle au bois dormant",
+   "points": "le participe s'accorde avec le sujet",
+   "phrases": [
+    [
+     ["La"],
+     ["princesse"],
+     ["est", "es"],
+     ["tombée", "pe"],
+     ["dans"],
+     ["un"],
+     ["long", "gn"],
+     ["sommeil."]
+    ],
+    [
+     ["Les"],
+     ["servantes", "gn"],
+     ["sont", "es"],
+     ["restées", "pe"],
+     ["endormies.", "pe"]
+    ],
+    [
+     ["Le"],
+     ["roi"],
+     ["et", "es"],
+     ["la"],
+     ["reine"],
+     ["sont", "es"],
+     ["partis.", "pe"]
+    ],
+    [
+     ["Cent"],
+     ["ans"],
+     ["plus"],
+     ["tard,"],
+     ["un"],
+     ["prince"],
+     ["est", "es"],
+     ["arrivé", "pe"],
+     ["au"],
+     ["château."]
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "code": "PD16",
+   "notion": "es",
+   "revision_de": 7,
+   "source": "D'après Daudet, La Chèvre de monsieur Seguin",
+   "points": "est = était, sont = étaient",
+   "phrases": [
+    [
+     ["Blanquette"],
+     ["est", "es"],
+     ["jeune", "gn"],
+     ["et", "es"],
+     ["jolie.", "gn"]
+    ],
+    [
+     ["Son", "es"],
+     ["poil"],
+     ["est", "es"],
+     ["blanc", "gn"],
+     ["et", "es"],
+     ["ses", "ce"],
+     ["cornes", "gn"],
+     ["sont", "es"],
+     ["fines.", "gn"]
+    ],
+    [
+     ["Les"],
+     ["prés", "gn"],
+     ["sont", "es"],
+     ["verts", "gn"],
+     ["et", "es"],
+     ["la"],
+     ["montagne"],
+     ["est", "es"],
+     ["belle.", "gn"]
+    ],
+    [
+     ["Son", "es"],
+     ["maître"],
+     ["est", "es"],
+     ["triste", "gn"],
+     ["et", "es"],
+     ["son", "es"],
+     ["enclos"],
+     ["est", "es"],
+     ["vide.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "code": "PD17",
+   "notion": "er",
+   "revision_de": null,
+   "source": "D'après Daudet, Le Secret de maître Cornille",
+   "points": "remplacer par vendre (-er) ou vendu (-é)",
+   "phrases": [
+    [
+     ["Maître"],
+     ["Cornille"],
+     ["a", "aa"],
+     ["caché", "er"],
+     ["son", "es"],
+     ["secret."]
+    ],
+    [
+     ["Il"],
+     ["voulait", "im"],
+     ["garder", "er"],
+     ["son", "es"],
+     ["moulin"],
+     ["et", "es"],
+     ["continuer", "er"],
+     ["à", "aa"],
+     ["tourner.", "er"]
+    ],
+    [
+     ["Les"],
+     ["villageois", "gn"],
+     ["ont", "oo"],
+     ["cherché", "er"],
+     ["à", "aa"],
+     ["comprendre."]
+    ],
+    [
+     ["Ils"],
+     ["ont", "oo"],
+     ["trouvé", "er"],
+     ["des"],
+     ["sacs", "gn"],
+     ["de"],
+     ["plâtre"],
+     ["et", "es"],
+     ["ont", "oo"],
+     ["décidé", "er"],
+     ["d'aider", "er"],
+     ["le"],
+     ["vieux"],
+     ["meunier."]
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "code": "PD18",
+   "notion": "im",
+   "revision_de": 9,
+   "source": "D'après Perrault, Cendrillon",
+   "points": "-ais, -ait, -aient",
+   "phrases": [
+    [
+     ["Cendrillon"],
+     ["travaillait", "im"],
+     ["du"],
+     ["matin"],
+     ["au"],
+     ["soir."]
+    ],
+    [
+     ["Elle"],
+     ["lavait", "im"],
+     ["la"],
+     ["vaisselle"],
+     ["et", "es"],
+     ["nettoyait", "im"],
+     ["les"],
+     ["escaliers.", "gn"]
+    ],
+    [
+     ["Ses", "ce"],
+     ["sœurs", "gn"],
+     ["se"],
+     ["regardaient", "im"],
+     ["dans"],
+     ["les"],
+     ["miroirs.", "gn"]
+    ],
+    [
+     ["Le"],
+     ["soir,"],
+     ["elle"],
+     ["s'asseyait", "im"],
+     ["dans"],
+     ["les"],
+     ["cendres", "gn"],
+     ["et", "es"],
+     ["rêvait.", "im"]
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "code": "PD19",
+   "notion": "fu",
+   "revision_de": null,
+   "source": "D'après Hugo, Demain, dès l'aube",
+   "points": "-ai, -as, -a, -ons, -ez, -ont",
+   "phrases": [
+    [
+     ["Demain,"],
+     ["dès"],
+     ["l'aube,"],
+     ["je"],
+     ["partirai.", "fu"]
+    ],
+    [
+     ["Je"],
+     ["marcherai", "fu"],
+     ["à", "aa"],
+     ["travers"],
+     ["la"],
+     ["forêt"],
+     ["et", "es"],
+     ["la"],
+     ["montagne."]
+    ],
+    [
+     ["Les"],
+     ["voiles", "gn"],
+     ["descendront", "fu"],
+     ["au"],
+     ["loin"],
+     ["et", "es"],
+     ["je"],
+     ["ne"],
+     ["les"],
+     ["regarderai", "fu"],
+     ["pas."]
+    ],
+    [
+     ["Quand"],
+     ["j'arriverai,", "fu"],
+     ["je"],
+     ["poserai", "fu"],
+     ["des"],
+     ["fleurs.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "code": "PD20",
+   "notion": "ce",
+   "revision_de": 11,
+   "source": "D'après La Fontaine, La Grenouille qui se veut faire aussi grosse que le Bœuf",
+   "points": "ses, ces, c'est, s'est",
+   "phrases": [
+    [
+     ["Une"],
+     ["grenouille"],
+     ["voit", "ir"],
+     ["un"],
+     ["bœuf"],
+     ["et", "es"],
+     ["admire", "pr"],
+     ["ses", "ce"],
+     ["cornes.", "gn"]
+    ],
+    [
+     ["C'est", "ce"],
+     ["un"],
+     ["animal"],
+     ["énorme,", "gn"],
+     ["et", "es"],
+     ["ces", "ce"],
+     ["muscles", "gn"],
+     ["l'impressionnent.", "pr", "sv"]
+    ],
+    [
+     ["Elle"],
+     ["s'est", "ce"],
+     ["gonflée", "pe"],
+     ["pour"],
+     ["devenir"],
+     ["aussi"],
+     ["grosse.", "gn"]
+    ],
+    [
+     ["C'est", "ce"],
+     ["trop :"],
+     ["elle"],
+     ["s'est", "ce"],
+     ["crevée", "pe"],
+     ["devant"],
+     ["ses", "ce"],
+     ["amies.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "code": "PD21",
+   "notion": "oo",
+   "revision_de": null,
+   "source": "D'après La Fontaine, Le Lièvre et la Tortue",
+   "points": "ont = avaient, on = il, ou = ou bien, où = lieu",
+   "phrases": [
+    [
+     ["On", "oo"],
+     ["dit", "ir"],
+     ["que"],
+     ["le"],
+     ["lièvre"],
+     ["court", "ir"],
+     ["vite."]
+    ],
+    [
+     ["Les"],
+     ["animaux", "gn"],
+     ["ont", "oo"],
+     ["parlé", "pc", "er"],
+     ["de"],
+     ["la"],
+     ["course :"],
+     ["où", "oo"],
+     ["est", "es"],
+     ["l'arrivée,"],
+     ["ici"],
+     ["ou", "oo"],
+     ["là-bas ?"]
+    ],
+    [
+     ["La"],
+     ["tortue"],
+     ["part", "ir"],
+     ["doucement,"],
+     ["et", "es"],
+     ["on", "oo"],
+     ["la"],
+     ["voit", "ir"],
+     ["gagner.", "er"]
+    ],
+    [
+     ["Les"],
+     ["spectateurs", "gn"],
+     ["ont", "oo"],
+     ["ri", "pc"],
+     ["du"],
+     ["lièvre."]
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "code": "PD22",
+   "notion": "pc",
+   "revision_de": 13,
+   "source": "D'après Verne, Le Tour du monde en quatre-vingts jours",
+   "points": "avoir conjugué + participe en -é",
+   "phrases": [
+    [
+     ["Phileas"],
+     ["Fogg"],
+     ["a", "aa"],
+     ["quitté", "pc", "er"],
+     ["Londres"],
+     ["un"],
+     ["soir"],
+     ["d'octobre."]
+    ],
+    [
+     ["Il"],
+     ["a", "aa"],
+     ["traversé", "pc", "er"],
+     ["l'Inde"],
+     ["à", "aa"],
+     ["dos"],
+     ["d'éléphant."]
+    ],
+    [
+     ["Passepartout"],
+     ["a", "aa"],
+     ["sauvé", "pc", "er"],
+     ["la"],
+     ["jeune"],
+     ["Aouda."]
+    ],
+    [
+     ["Ensemble,"],
+     ["ils"],
+     ["ont", "oo"],
+     ["gagné", "pc", "er"],
+     ["le"],
+     ["pari."]
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "code": "PD23",
+   "notion": "le",
+   "revision_de": null,
+   "source": "D'après Daudet, Lettres de mon moulin",
+   "points": "leur devant un verbe (invariable), leurs devant un nom pluriel",
+   "phrases": [
+    [
+     ["Les"],
+     ["bergers", "gn"],
+     ["descendent", "sv"],
+     ["de"],
+     ["la"],
+     ["montagne"],
+     ["avec"],
+     ["leurs", "le"],
+     ["moutons.", "gn"]
+    ],
+    [
+     ["Leurs", "le"],
+     ["chiens", "gn"],
+     ["courent", "sv"],
+     ["autour"],
+     ["du"],
+     ["troupeau."]
+    ],
+    [
+     ["Au"],
+     ["mas,"],
+     ["les"],
+     ["fermiers", "gn"],
+     ["leur", "le"],
+     ["offrent", "sv"],
+     ["de"],
+     ["la"],
+     ["soupe"],
+     ["et", "es"],
+     ["leur", "le"],
+     ["montrent", "pr", "sv"],
+     ["leurs", "le"],
+     ["granges.", "gn"]
+    ],
+    [
+     ["Le"],
+     ["soir,"],
+     ["les"],
+     ["enfants", "gn"],
+     ["leur", "le"],
+     ["demandent", "pr", "sv"],
+     ["des"],
+     ["histoires.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "code": "PD24",
+   "notion": "pe",
+   "revision_de": 15,
+   "source": "D'après Pergaud, La Guerre des boutons",
+   "points": "le participe s'accorde avec le sujet",
+   "phrases": [
+    [
+     ["Les"],
+     ["garçons", "gn"],
+     ["de"],
+     ["Longeverne"],
+     ["sont", "es"],
+     ["partis", "pe"],
+     ["dans"],
+     ["le"],
+     ["bois."]
+    ],
+    [
+     ["Les"],
+     ["filles", "gn"],
+     ["sont", "es"],
+     ["restées", "pe"],
+     ["au"],
+     ["village."]
+    ],
+    [
+     ["Lebrac"],
+     ["est", "es"],
+     ["monté", "pe"],
+     ["sur"],
+     ["un"],
+     ["arbre"],
+     ["et", "es"],
+     ["il"],
+     ["est", "es"],
+     ["tombé.", "pe"]
+    ],
+    [
+     ["Le"],
+     ["soir,"],
+     ["la"],
+     ["bande"],
+     ["est", "es"],
+     ["rentrée", "pe"],
+     ["en"],
+     ["chantant."]
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "code": "PD25",
+   "notion": "ps",
+   "revision_de": null,
+   "source": "D'après Verne, Le Tour du monde en quatre-vingts jours",
+   "points": "-a / -èrent, -it / -irent, -int / -inrent",
+   "phrases": [
+    [
+     ["Phileas"],
+     ["Fogg"],
+     ["quitta", "ps"],
+     ["Londres"],
+     ["un"],
+     ["soir"],
+     ["d'octobre."]
+    ],
+    [
+     ["Il"],
+     ["traversa", "ps"],
+     ["l'Inde"],
+     ["et", "es"],
+     ["sauva", "ps"],
+     ["la"],
+     ["jeune"],
+     ["Aouda."]
+    ],
+    [
+     ["Les"],
+     ["voyageurs", "gn"],
+     ["arrivèrent", "ps"],
+     ["en"],
+     ["Amérique"],
+     ["et", "es"],
+     ["prirent", "ps"],
+     ["le"],
+     ["train."]
+    ],
+    [
+     ["Enfin,"],
+     ["ils"],
+     ["revinrent", "ps"],
+     ["à", "aa"],
+     ["Londres"],
+     ["et", "es"],
+     ["gagnèrent", "ps"],
+     ["le"],
+     ["pari."]
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "code": "PD26",
+   "notion": "er",
+   "revision_de": 17,
+   "source": "D'après Perrault, Le Petit Chaperon rouge",
+   "points": "remplacer par vendre (-er) ou vendu (-é)",
+   "phrases": [
+    [
+     ["Le"],
+     ["loup"],
+     ["a", "aa"],
+     ["décidé", "er"],
+     ["de"],
+     ["manger", "er"],
+     ["la"],
+     ["fillette."]
+    ],
+    [
+     ["Il"],
+     ["a", "aa"],
+     ["couru", "pc"],
+     ["frapper", "er"],
+     ["chez"],
+     ["la"],
+     ["grand-mère."]
+    ],
+    [
+     ["Il"],
+     ["s'est", "ce"],
+     ["couché", "er"],
+     ["pour"],
+     ["attendre."]
+    ],
+    [
+     ["Le"],
+     ["Petit"],
+     ["Chaperon"],
+     ["rouge"],
+     ["est", "es"],
+     ["arrivé", "er"],
+     ["pour"],
+     ["apporter", "er"],
+     ["la"],
+     ["galette."]
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "code": "PD27",
+   "notion": "fu",
+   "revision_de": 19,
+   "source": "D'après La Fontaine, Le Laboureur et ses Enfants",
+   "points": "terminaisons du futur ; serons, aurez, saura",
+   "phrases": [
+    [
+     ["Le"],
+     ["laboureur"],
+     ["dit"],
+     ["à", "aa"],
+     ["ses", "ce"],
+     ["enfants :", "gn"],
+     ["« Vous"],
+     ["travaillerez", "fu"],
+     ["sans"],
+     ["repos."]
+    ],
+    [
+     ["Vous"],
+     ["creuserez", "fu"],
+     ["nos"],
+     ["champs", "gn"],
+     ["et", "es"],
+     ["vous"],
+     ["trouverez", "fu"],
+     ["un"],
+     ["trésor."]
+    ],
+    [
+     ["Nous"],
+     ["serons", "fu"],
+     ["riches", "gn"],
+     ["et", "es"],
+     ["vous"],
+     ["aurez", "fu"],
+     ["une"],
+     ["belle", "gn"],
+     ["vie."]
+    ],
+    [
+     ["Mais", "mm"],
+     ["personne"],
+     ["ne"],
+     ["saura", "fu"],
+     ["où", "oo"],
+     ["il"],
+     ["est", "es"],
+     ["caché ! »", "pe"]
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "code": "PD28",
+   "notion": "oo",
+   "revision_de": 21,
+   "source": "D'après Perrault, Le Petit Poucet",
+   "points": "on, ont, ou, où",
+   "phrases": [
+    [
+     ["Les"],
+     ["enfants", "gn"],
+     ["ont", "oo"],
+     ["marché", "pc", "er"],
+     ["longtemps :"],
+     ["où", "oo"],
+     ["sont-ils ?", "es"]
+    ],
+    [
+     ["On", "oo"],
+     ["entend", "ir"],
+     ["le"],
+     ["vent"],
+     ["ou", "oo"],
+     ["les"],
+     ["loups.", "gn"]
+    ],
+    [
+     ["Ils"],
+     ["ont", "oo"],
+     ["aperçu", "pc"],
+     ["une"],
+     ["maison"],
+     ["où", "oo"],
+     ["brillait", "im"],
+     ["une"],
+     ["lumière."]
+    ],
+    [
+     ["On", "oo"],
+     ["leur", "le"],
+     ["ouvre,"],
+     ["mais", "mm"],
+     ["c'est", "ce"],
+     ["la"],
+     ["maison"],
+     ["de"],
+     ["l'ogre."]
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "code": "PD29",
+   "notion": "le",
+   "revision_de": 23,
+   "source": "D'après Verne, Vingt mille lieues sous les mers",
+   "points": "leur devant un verbe (invariable), leurs devant un nom pluriel",
+   "phrases": [
+    [
+     ["Les"],
+     ["marins", "gn"],
+     ["regardent", "pr", "sv"],
+     ["la"],
+     ["mer"],
+     ["par"],
+     ["leurs", "le"],
+     ["hublots.", "gn"]
+    ],
+    [
+     ["Le"],
+     ["capitaine"],
+     ["Nemo"],
+     ["leur", "le"],
+     ["montre", "pr"],
+     ["leurs", "le"],
+     ["nouvelles", "gn"],
+     ["cabines.", "gn"]
+    ],
+    [
+     ["Leurs", "le"],
+     ["yeux", "gn"],
+     ["brillent", "pr", "sv"],
+     ["quand"],
+     ["il"],
+     ["leur", "le"],
+     ["parle", "pr"],
+     ["des"],
+     ["trésors", "gn"],
+     ["engloutis.", "gn"]
+    ],
+    [
+     ["Il"],
+     ["leur", "le"],
+     ["promet"],
+     ["un"],
+     ["voyage"],
+     ["inoubliable.", "gn"]
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "code": "PD30",
+   "notion": "ps",
+   "revision_de": 25,
+   "source": "D'après Perrault, Cendrillon",
+   "points": "-a / -èrent, -it",
+   "phrases": [
+    [
+     ["Cendrillon"],
+     ["alla", "ps"],
+     ["au"],
+     ["bal"],
+     ["et", "es"],
+     ["dansa", "ps"],
+     ["avec"],
+     ["le"],
+     ["prince."]
+    ],
+    [
+     ["À", "aa"],
+     ["minuit,"],
+     ["elle"],
+     ["partit", "ps"],
+     ["en"],
+     ["courant"],
+     ["et", "es"],
+     ["perdit", "ps"],
+     ["sa"],
+     ["pantoufle."]
+    ],
+    [
+     ["Le"],
+     ["prince"],
+     ["la"],
+     ["chercha", "ps"],
+     ["partout."]
+    ],
+    [
+     ["Enfin,"],
+     ["il"],
+     ["la"],
+     ["retrouva", "ps"],
+     ["et", "es"],
+     ["ils"],
+     ["se"],
+     ["marièrent.", "ps"]
+    ]
+   ]
+  }
+ ]
+}

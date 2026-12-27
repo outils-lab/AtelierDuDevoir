@@ -265,6 +265,10 @@ function niveauMaitrise(pct){
     var dps = await rps.json();
     persoFiches = (dps.fiches || []).map(function(f){ return {code:f.code, titre:f.titre, niveau:'Passage secret'}; });
   } catch(e){}
+  try{
+    var dd = await (await fetch('dictees.json?v=' + Date.now())).json();
+    dd.dictees.forEach(function(d){ persoFiches.push({code:d.code, titre:'Dictée ' + d.n + ' : ' + dd.notions[d.notion].nom, niveau:'Passage secret'}); });
+  } catch(e){}
 
   var re = await sb.from('enfants').select('*').order('cree_le', {ascending:true});
   document.getElementById('chargement').style.display = 'none';
