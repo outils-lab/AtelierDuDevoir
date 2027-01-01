@@ -121,7 +121,7 @@ En novembre, tu écris : ventes prévues, marge, frais, embauches, investissemen
 # Et toi ?
 Un patron épuisé décide mal. Bloque tes congés dans le planning comme un chantier. Et trouve un groupe d'autres patrons.`,
 cas:"Le repreneur fixe un plafond : le chef d'atelier achète seul jusqu'à 500 €. Fini les 15 appels par jour pour des disques à meuler.",
-ex:["Classe ces décisions : changer de fournisseur de gaz, signer un bail de 9 ans, embaucher un commercial, repeindre l'atelier. Lesquelles demandent une page écrite ?","**Le bail** et **l'embauche** : chères et difficiles à défaire. Le gaz (sauf contrat long) et la peinture se décident vite, voire se délèguent."],
+ex:["Classe ces décisions : changer de fournisseur de gaz, signer un bail de 9 ans, embaucher un commercial, repeindre l'atelier. Lesquelles demandent une page écrite, et pourquoi ?","**Le bail** et **l'embauche** : chères et difficiles à défaire. Le gaz (sauf contrat long) et la peinture se décident vite, voire se délèguent."],
 ia:"Demande-lui toujours l'avis contraire : « donne-moi les cinq raisons de ne pas le faire ». Elle a tendance à te dire oui.",
 q:[["Une décision facile à annuler :",["Se prend vite","Demande un mois d'étude","Se vote"],0,"Garde ton énergie pour les autres."],
 ["Que ne délègues-tu pas ?",["L'achat des disques","La politique de prix","Le rangement"],1,"Prix et trésorerie sont le cœur de ton rôle."],

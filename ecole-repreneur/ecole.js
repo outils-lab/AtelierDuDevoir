@@ -86,7 +86,9 @@ const eur = n => (isFinite(n) ? Math.round(n).toLocaleString('fr-FR') : '–') +
 /* ---------- Progression ---------- */
 const JOUR = 864e5, DELAIS = [1, 1, 3, 7, 16, 35, 70];
 const minuit = () => new Date().setHours(0, 0, 0, 0);
-const faite = id => P[id] && P[id].s >= 2;
+/* Note d'une leçon sur 20 : exercice écrit 12 points, quiz 8 points. Validée à partir de 18 (90 %). */
+const SEUIL = 18, noteL = id => (P['g-' + id] || {}).note, faite = id => noteL(id) >= SEUIL;
+const n20 = x => String(Math.round(x * 2) / 2).replace('.', ',');
 const avance = m => m.l.filter(l => faite(l.id)).length;
 const suivante = () => TOUTES.find(l => !faite(l.id));
 const question = k => { const [id, n] = k.split('-'), x = LEC[id]; return x && x.l.q[n] ? {k, q: x.l.q[n], l: x.l, m: x.m} : null; };
@@ -115,7 +117,7 @@ function noterCalcul(id, ok) { const k = {...((P.calculs || {}).k || {})}, a = k
 /* Les cinq preuves de maîtrise d'une matière */
 function preuves(m) {
   const q = P['q-' + m.id], c = calcsDe(m), ex = m.l.filter(l => ((P['x-' + l.id] || {}).p || []).length >= 2).length, n = clesDe(m).length, so = solides(m);
-  const p = [['Comprendre', 'quiz des leçons', avance(m), m.l.length], ['Expliquer', 'avec mes mots, 2 points sur 3', ex, m.l.length], ['Retenir', 'questions retrouvées plusieurs jours après', Math.min(so, Math.ceil(n * .7)), Math.ceil(n * .7)], ['Réussir seul', 'interro à 80 %', q && q.s / q.t >= .8 ? 1 : 0, 1]];
+  const p = [['Comprendre', 'leçons à 18/20 ou plus', avance(m), m.l.length], ['Expliquer', 'avec mes mots, 2 points sur 3', ex, m.l.length], ['Retenir', 'questions retrouvées plusieurs jours après', Math.min(so, Math.ceil(n * .7)), Math.ceil(n * .7)], ['Réussir seul', 'interro à 80 %', q && q.s / q.t >= .8 ? 1 : 0, 1]];
   if (c.length) p.splice(2, 0, ['Calculer', '3 fois de suite sans aide', c.filter(x => suite3(x.id) >= 3).length, c.length]);
   return p;
 }
@@ -188,15 +190,15 @@ function score(id, s, t) { const a = P[id] || {}; const mieux = !a.t || s / t >=
 function accueil() {
   const s = suivante(), f = TOUTES.filter(l => faite(l.id)).length, du = dues().length;
   V.innerHTML = `<section class="hero"><div class="in"><div><h1>École du repreneur</h1><p style="margin-top:14px">Apprendre à gérer une entreprise en partant de zéro, avec un but : en reprendre une. ${C.length} matières, ${TOUTES.length} leçons, une métallerie comme fil rouge.</p>
-    <div class="row">${P.test || f ? `<a class="btn" href="#seance">Ma séance du jour${du ? ` : ${du} question${du > 1 ? 's' : ''} à revoir` : ''}</a>` : '<a class="btn" href="#test">Commencer par le test de niveau</a>'}${s ? `<a class="btn b2" href="#l-${s.id}">${f ? 'Leçon suivante' : 'Aller à la première leçon'}</a>` : ''}</div></div>
-    <div><div class="rail">${C.map(m => `<a href="#m-${m.id}" aria-label="${esc(m.t)}, ${pct(m)} %"><i style="height:${pct(m)}%"></i><span>${esc(court(m))}</span></a>`).join('')}</div><p class="cap">${f} leçon${f > 1 ? 's' : ''} comprise${f > 1 ? 's' : ''} sur ${TOUTES.length}. Un barreau est plein quand la matière est maîtrisée.</p></div></div></section>
+    <div class="row">${P.test || f ? `<a class="btn" href="#seance">Ma séance du jour${du ? ` : ${du} question${du > 1 ? 's' : ''} à revoir` : ''}</a>` : '<a class="btn" href="#test">Commencer par le test de niveau</a>'}${s ? `<a class="btn b2" href="#l-${s.id}">${noteL(s.id) != null ? 'Recommencer : ' + fr(s.t) : f ? 'Leçon suivante' : 'Aller à la première leçon'}</a>` : ''}</div></div>
+    <div><div class="rail">${C.map(m => `<a href="#m-${m.id}" aria-label="${esc(m.t)}, ${pct(m)} %"><i style="height:${pct(m)}%"></i><span>${esc(court(m))}</span></a>`).join('')}</div><p class="cap">${f} leçon${f > 1 ? 's' : ''} validée${f > 1 ? 's' : ''} sur ${TOUTES.length}. Un barreau est plein quand la matière est maîtrisée.</p></div></div></section>
   <div class="in">${[...new Set(C.map(m => m.bloc))].map(b => { const k = window.CAS.find(x => x.b === b); return `<section class="bloc"><h2>${esc(b)}</h2><div>${C.filter(m => m.bloc === b).map(m => `<a class="mat" href="#m-${m.id}"><span><b>${esc(m.t)}</b><small>${fr(m.d)}</small></span><em>${niveau(m)}<div class="bar"><i style="width:${pct(m)}%"></i></div></em></a>`).join('')}<a class="mat" href="#k-${k.id}"><span><b>Mise en situation</b><small>${fr(k.t)}</small></span><em>${P['k-' + k.id] && P['k-' + k.id].p ? P['k-' + k.id].p.length + ' / 5' : 'À faire'}</em></a></div></section>`; }).join('')}<p id="sauv" style="margin:24px 0 0">${TXT_SAUV[sauvegarde]()}</p></div>`;
 }
 function matiere(m) {
   const r = P['q-' + m.id], c = calcsDe(m);
   V.innerHTML = `<div class="top"><div class="read"><h1>${esc(m.t)}</h1><p>${fr(m.d)}</p></div></div><div class="read">
   <h3 style="margin-top:0">${niveau(m)} : mes preuves</h3><div class="pre">${preuves(m).map(([a, b, x, n]) => `<div><span><b>${a}</b> <small>${b}</small></span><em class="${x >= n ? 'ok' : ''}">${n === 1 ? (x ? 'Fait' : 'À faire') : x + ' / ' + n}</em><div class="bar"><i style="width:${x / n * 100}%"></i></div></div>`).join('')}</div>
-  <h3>Les leçons</h3>${m.l.map((l, i) => { const p = P[l.id]; return `<a class="les" href="#l-${l.id}"><span>${i + 1}</span><b>${fr(l.t)}<small>${fr(l.o)}</small></b><em class="${faite(l.id) ? 'ok' : ''}">${p && p.t ? p.s + ' / ' + p.t : 'À faire'}</em></a>`; }).join('')}
+  <h3>Les leçons</h3>${m.l.map((l, i) => { const p = noteL(l.id); return `<a class="les" href="#l-${l.id}"><span>${i + 1}</span><b>${fr(l.t)}<small>${fr(l.o)}</small></b><em class="${faite(l.id) ? 'ok' : ''}">${p != null ? n20(p) + ' / 20' + (faite(l.id) ? '' : ' · à refaire') : 'À faire'}</em></a>`; }).join('')}
   <div class="row"><a class="btn" href="#q-${m.id}">${r ? 'Refaire l’interro' : 'Passer l’interro'}</a>${r ? `<p style="align-self:center;margin:0">Meilleure note : <b>${r.s} / ${r.t}</b></p>` : ''}</div>
   ${c.length ? `<h3>Les calculs</h3>${c.map(x => `<a class="les" href="#c-${x.id}"><b>${fr(x.t)}</b><em class="${suite3(x.id) >= 3 ? 'ok' : ''}">${suite3(x.id) >= 3 ? 'Acquis' : suite3(x.id) + ' / 3 de suite'}</em></a>`).join('')}` : ''}
   <div class="ia"><h3>Ce que l'IA fait dans cette matière</h3><p><b>Elle fait tout, tu contrôles</b></p>${liste(m.seule)}<p><b>Elle prépare, tu décides</b></p>${liste(m.prep)}<p><b>Ça reste pour toi</b></p>${liste(m.toi)}
@@ -205,26 +207,51 @@ function matiere(m) {
 }
 function copier(t, b) { const a = b.textContent; const dit = x => { b.textContent = x; setTimeout(() => b.textContent = a, 1800); }; try { navigator.clipboard.writeText(t).then(() => dit('Copié'), () => dit('Copie refusée')); } catch (e) { dit('Copie refusée'); } }
 function lecon({l, m, i}) {
-  const k = TOUTES.indexOf(l), av = TOUTES[k - 1], ap = TOUTES[k + 1], note = P['n-' + l.id], x0 = P['x-' + l.id] || {};
-  V.innerHTML = `<div class="top"><div class="read"><a href="#m-${m.id}">${esc(m.t)}</a> · leçon ${i + 1} sur ${m.l.length}<h1 style="margin-top:8px">${fr(l.t)}</h1><p>${fr(l.o)}</p></div></div><article class="read">${md(l.x)}
+  const k = TOUTES.indexOf(l), av = TOUTES[k - 1], ap = TOUTES[k + 1], carnet = P['n-' + l.id], x0 = P['x-' + l.id] || {}, E0 = 'e-' + l.id;
+  V.innerHTML = `<div class="top"><div class="read"><a href="#m-${m.id}">${esc(m.t)}</a> · leçon ${i + 1} sur ${m.l.length}${noteL(l.id) != null ? ` · meilleure note ${n20(noteL(l.id))}/20` : ''}<h1 style="margin-top:8px">${fr(l.t)}</h1><p>${fr(l.o)}</p></div></div><article class="read">${md(l.x)}
   <div class="cas"><h3>À l'Atelier Bertin</h3>${md(l.cas)}</div>
-  <h3>À toi</h3>${md(l.ex[0])}<details><summary>Voir le corrigé</summary>${md(l.ex[1])}</details>
   <div class="ia"><h3>Et l'IA là-dedans ?</h3>${md(l.ia)}</div>
-  <section class="quiz"><h2>1. Quiz</h2><div id="qz"></div></section>
-  <section class="quiz"><h2>2. Explique avec tes mots</h2><label for="exp">Sans remonter dans la page, explique cette leçon comme si tu parlais à un collègue. Trois ou quatre phrases, tu peux dicter.</label><textarea id="exp"></textarea><div class="row"><button class="btn" id="voir">Comparer avec les points clés</button></div><div id="pc"></div></section>
-  <h3>Mes notes</h3><label for="note">Ce que tu as compris, vu sur le terrain, ou veux demander.</label><textarea id="note"></textarea>
+  <section class="quiz"><h2>1. À toi de répondre</h2><p>Sur 12 points</p>${md(l.ex[0])}<label for="rx">Ta réponse</label><textarea id="rx"></textarea><div id="ex" aria-live="polite"></div></section>
+  <section class="quiz"><h2>2. Quiz</h2><p>Sur 8 points</p><div id="qz"></div></section>
+  <section class="note" id="nl" aria-live="polite"></section>
+  <section class="quiz"><h2>3. Explique avec tes mots</h2><label for="exp">Pour mieux retenir, sans compter dans la note. Sans remonter dans la page, explique cette leçon comme si tu parlais à un collègue.</label><textarea id="exp"></textarea><div class="row"><button class="btn" id="voir">Comparer avec les points clés</button></div><div id="pc"></div></section>
+  <h3>Mes notes</h3><label for="note">Ce que tu as vu sur le terrain, ou veux demander.</label><textarea id="note"></textarea>
   <div class="row">${av ? `<a class="btn b2" href="#l-${av.id}">Leçon précédente</a>` : ''}${ap ? `<a class="btn b2" href="#l-${ap.id}">Leçon suivante</a>` : ''}</div></article>`;
-  const go = () => quiz($('qz'), l.q.map((_, n) => l.id + '-' + n), S => { score(l.id, S.s, 3); $('qz').innerHTML = `<p class="big">${S.s} / 3</p><p>${S.s >= 2 ? 'Leçon comprise. Ces questions reviendront dans tes séances, de plus en plus espacées, pour vérifier que tu les retiens.' : 'Pas encore. Relis la leçon, puis refais le quiz.'}</p><div class="row"><button class="btn b2" id="re">Refaire</button></div>`; $('re').onclick = go; });
-  go();
+  const R = $('rx'), ex = () => P[E0] || {};
+  /* Exercice écrit : un premier essai avec des pistes, un second qui compte */
+  const exo = () => {
+    const e = ex(); R.value = e.txt || ''; R.disabled = !!e.fini;
+    if (e.fini) {
+      $('ex').innerHTML = `<p class="big">${n20(e.r * 12)} / 12</p>${e.det.map(x => `<p class="crit ${x.v >= 1 ? 'ok' : x.v ? '' : 'ko'}"><b>${x.v >= 1 ? 'Trouvé' : x.v ? 'En partie' : 'Manque'}</b> ${fr(x.h)}</p>`).join('')}<div class="cas"><h3>Le corrigé</h3>${md(l.ex[1])}</div>${e.corr ? `<div class="cas"><h3>La correction de Claude</h3>${md(e.corr)}</div>` : e.r < 1 && e.txt ? `<div class="row"><button class="btn b2" id="rel" ${e.rel ? 'disabled' : ''}>${e.rel ? 'Relecture demandée' : 'Ma réponse est juste, dite autrement'}</button></div><p id="relt">${e.rel ? 'Dans Claude, écris : « corrige mes réponses ».' : ''}</p>` : ''}`;
+      if ($('rel')) $('rel').onclick = () => { garder(E0, {...ex(), rel: 1}); exo(); };
+      return;
+    }
+    $('ex').innerHTML = `${e.essai ? `<p><b>Pas encore complet.</b> Complète ta réponse, puis valide une deuxième fois. Il reste à répondre à :</p><ul>${e.manque.map(h => `<li>${fr(h)}</li>`).join('')}</ul>` : ''}<div class="row"><button class="btn" id="val">${e.essai ? 'Valider définitivement' : 'Valider ma réponse'}</button><button class="btn b2" id="nsp">Je ne sais pas</button></div><p id="aide"></p>`;
+    const finir = c => { garder(E0, {txt: R.value, fini: 1, r: c.r, det: c.d, h: [...(ex().h || []), {txt: R.value, r: c.r, le: Date.now()}].slice(-5)}); exo(); noteLecon(); };
+    $('val').onclick = () => { if (!R.value.trim()) { $('aide').textContent = 'Écris d’abord ta réponse, même courte.'; return R.focus(); }
+      const c = window.corrigerExo(l.id, R.value); if (c.r >= 1 || ex().essai) return finir(c);
+      garder(E0, {...ex(), txt: R.value, essai: 1, manque: c.d.filter(x => x.v < 1).map(x => x.h)}); exo(); };
+    $('nsp').onclick = () => finir(window.corrigerExo(l.id, ''));
+  };
+  let te; R.oninput = () => { clearTimeout(te); te = setTimeout(() => { if (!ex().fini) garder(E0, {...ex(), txt: R.value}); }, 700); };
+  const qz = () => { const p = P[l.id];
+    if (p && p.run) { $('qz').innerHTML = `<p class="big">${n20(p.dernier / 3 * 8)} / 8</p><p>${p.dernier} bonne${p.dernier > 1 ? 's' : ''} réponse${p.dernier > 1 ? 's' : ''} sur 3. Ces questions reviendront dans tes séances, de plus en plus espacées.</p>`; return; }
+    quiz($('qz'), l.q.map((_, n) => l.id + '-' + n), S => { score(l.id, S.s, 3); garder(l.id, {...P[l.id], run: 1}); qz(); noteLecon(); }); };
+  const noteLecon = () => { const e = ex(), p = P[l.id] || {}, N = $('nl');
+    if (!e.fini || !p.run) { N.innerHTML = `<h2>Ma note</h2><p>${e.fini ? 'Il te reste le quiz.' : p.run ? 'Il te reste l’exercice écrit.' : 'Réponds à l’exercice et au quiz pour avoir ta note.'} Il faut 18/20, soit 90 %, pour valider la leçon.</p>`; return; }
+    const t = e.r * 12 + p.dernier / 3 * 8, g = P['g-' + l.id] || {}, ok = t >= SEUIL - .01;
+    if (g.run !== e.h.length) garder('g-' + l.id, {note: Math.max(g.note || 0, t), der: t, run: e.h.length, n: (g.n || 0) + 1});
+    N.innerHTML = `<h2>Ma note</h2><p class="big">${n20(t)} / 20</p><p>${ok ? '<b>Leçon validée.</b>' : `<b>Moins de 90 % : on recommence.</b> ${e.r < 1 && p.dernier < 3 ? 'Relis la leçon et le corrigé' : e.r < 1 ? 'C’est l’exercice écrit qui coince : relis le corrigé' : 'C’est le quiz qui coince : relis la leçon'}, puis refais tout sans regarder.`}</p><div class="row">${ok ? (ap ? `<a class="btn" href="#l-${ap.id}">Suivante : ${fr(ap.t)}</a>` : '') : ''}<button class="btn ${ok ? 'b2' : ''}" id="tout">Recommencer la leçon</button></div>`;
+    $('tout').onclick = () => { garder(E0, {txt: '', h: ex().h}); garder(l.id, {...P[l.id], run: 0}); afficher(); }; onglets(); };
+  exo(); qz(); noteLecon();
   const E = $('exp'), cl = window.CLES[l.id]; E.value = x0.txt || '';
-  const points = () => { const p = (P['x-' + l.id] || {}).p || []; $('pc').innerHTML = '<p><b>Coche honnêtement ce qui était dans ton explication :</b></p>' + cl.map((c, n) => `<label class="chk"><input type="checkbox" id="pc${n}" ${p.includes(n) ? 'checked' : ''}><span>${fr(c)}</span></label>`).join('') + `<div class="row"><button class="btn b2" id="cc">Copier pour que Claude me corrige</button>${ap ? `<a class="btn" href="#l-${ap.id}">Leçon suivante</a>` : ''}</div>`;
+  const points = () => { const p = (P['x-' + l.id] || {}).p || []; $('pc').innerHTML = '<p><b>Coche honnêtement ce qui était dans ton explication :</b></p>' + cl.map((c, n) => `<label class="chk"><input type="checkbox" id="pc${n}" ${p.includes(n) ? 'checked' : ''}><span>${fr(c)}</span></label>`).join('') + '<div class="row"><button class="btn b2" id="cc">Copier pour que Claude me corrige</button></div>';
     cl.forEach((_, n) => $('pc' + n).onchange = () => garder('x-' + l.id, {txt: E.value, p: cl.map((_, i) => i).filter(i => $('pc' + i).checked)}));
     $('cc').onclick = () => copier(`Leçon « ${l.t} » (${m.t}). Voici mon explication :\n${E.value}\n\nPoints attendus : ${cl.join(' ; ')}.\nDis-moi ce qui est juste, ce qui manque, ce qui est faux, puis pose-moi une question difficile.`, $('cc')); };
   $('voir').onclick = () => { if (E.value.trim().length < 40) { $('pc').innerHTML = '<p>Écris d’abord au moins deux phrases : c’est l’effort de retrouver qui fait retenir.</p>'; return E.focus(); } garder('x-' + l.id, {txt: E.value, p: (P['x-' + l.id] || {}).p || []}); points(); };
   if (x0.p) points();
-  const z = $('note'); z.value = note ? note.txt : ''; let t;
+  const z = $('note'); z.value = carnet ? carnet.txt : ''; let t;
   z.oninput = () => { clearTimeout(t); t = setTimeout(() => garder('n-' + l.id, {txt: z.value}), 700); };
-  z.onblur = () => { clearTimeout(t); if (z.value !== ((P['n-' + l.id] || {}).txt || '')) garder('n-' + l.id, {txt: z.value}); };
 }
 const cadre = (t, x) => { V.innerHTML = `<div class="top"><div class="read"><h1>${t}</h1><p>${x}</p></div></div><div class="read"><div id="qz"></div></div>`; return $('qz'); };
 function interro(m) {

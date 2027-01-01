@@ -73,6 +73,8 @@ details{border:2px solid var(--line);padding:12px 16px;margin:12px 0}summary{cur
 .conf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.conf button{min-height:48px;background:var(--ink);color:var(--bg);border:0;border-radius:3px;font-weight:600;cursor:pointer}
 .pre>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0}.pre small{color:var(--mute);font-size:15px}.pre em{font-style:normal}.pre em.ok{color:var(--ok);font-weight:600}.pre .bar{grid-column:1/-1}
 .rep{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.rep input{width:170px;padding:11px;font-size:19px;text-align:right;background:var(--bg);border:2px solid var(--ink);border-radius:3px}
+.note{background:var(--field);color:#fff;padding:20px 18px;margin-top:34px}.note .btn{background:#fff;color:#1d2326;border-color:#fff}.note .b2{background:transparent;color:#fff}.note p:last-child{margin:0}
+.crit{margin:6px 0}.crit b{display:inline-block;min-width:86px}.crit.ok b{color:var(--ok)}.crit.ko b{color:var(--ko)}#rx{margin-top:6px;min-height:130px}#rx:disabled{opacity:1;color:var(--ink)}
 .cor{padding:12px 0;border-bottom:1px solid var(--line)}.cor p{margin:6px 0 0}code{overflow-wrap:anywhere}
 textarea{width:100%;min-height:110px;padding:12px;background:var(--bg);border:2px solid var(--line);border-radius:3px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 34px;padding:22px 0 34px;border-bottom:1px solid var(--line)}
@@ -85,15 +87,15 @@ textarea{width:100%;min-height:110px;padding:12px;background:var(--bg);border:2p
 footer{padding:34px 0 50px;color:var(--mute);font-size:15px}
 </style>
 <footer hidden><div class="in">L'Atelier Bertin et tous ses chiffres sont inventés pour le cours. Règles et montants vérifiés en décembre 2026 : ils changent, fais-les confirmer par ton expert-comptable ou ton avocat avant de décider. <span id="ret"></span></div></footer>
-<script src="cours-1.js"></script><script src="cours-2.js"></script><script src="cours-3.js"></script><script src="cours-4.js"></script>
-<script src="evaluation.js"></script>
+<script src="cours-1.js?v=3"></script><script src="cours-2.js?v=3"></script><script src="cours-3.js?v=3"></script><script src="cours-4.js?v=3"></script>
+<script src="evaluation.js?v=3"></script><script src="exercices.js?v=3"></script>
 <script>
 /* Sur le site : le compte famille (Supabase). Dans Claude : rien à charger, la page est déjà privée. */
 {
   const suite = l => l.forEach(u => { const s = document.createElement('script'); s.src = u; s.async = false; document.body.append(s); });
   window.CHEZ_CLAUDE = !!window.claude || /claude/.test(location.hostname);
-  if (window.CHEZ_CLAUDE) suite(['ecole.js']);
-  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js']); }
+  if (window.CHEZ_CLAUDE) suite(['ecole.js?v=3']);
+  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js?v=3']); }
 }
 </script>
 </body>
