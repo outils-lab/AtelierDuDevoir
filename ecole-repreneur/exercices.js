@@ -69,5 +69,7 @@ const nombres = t => { const r = []; for (const m of t.matchAll(/\d{1,3}(?:[ .]\
 const a = (v, n) => n.some(x => Math.abs(x - v) <= Math.max(v * .025, .02));
 /* rend la part trouvée, entre 0 et 1 */
 const cherche = (c, t, n) => typeof c === 'number' ? +a(c, n) : c instanceof RegExp ? +new RegExp(c.source, 's').test(t) : Array.isArray(c) ? +c.some(v => a(v, n)) : c.de ? Math.min(1, c.de.filter(x => cherche(x, t, n)).length / c.min) : +(a(c.n, n) && !a(c.sauf, n));
-window.corrigerExo = (id, texte) => { const t = norme(texte), n = nombres(t), d = window.EXOS[id].map(([h, c]) => ({h, v: cherche(c, t, n)})); return {d, r: d.reduce((s, x) => s + x.v, 0) / d.length}; };
+/* recopier l'énoncé ne rapporte rien : ses phrases sont retirées avant la correction */
+const sansEnonce = (id, t) => { const l = (window.COURS || []).flatMap(m => m.l).find(x => x.id === id); if (l) norme(l.ex[0]).split(/[.?!]\s/).map(x => x.replace(/[.?!]$/, '').trim()).filter(x => x.length > 15).forEach(x => { t = t.split(x).join(' '); }); return t; };
+window.corrigerExo = (id, texte) => { const t = sansEnonce(id, norme(texte)), n = nombres(t), d = window.EXOS[id].map(([h, c]) => ({h, v: cherche(c, t, n)})); return {d, r: d.reduce((s, x) => s + x.v, 0) / d.length}; };
 }

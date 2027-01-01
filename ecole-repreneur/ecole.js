@@ -1,11 +1,11 @@
 /* École du repreneur : navigation, quiz, sauvegarde, outils */
 {
 const C = window.COURS, V = document.getElementById('v'), $ = i => document.getElementById(i);
-const COURT = {securite:'Sécurité', droit:'Droit et impôts', ia:'IA', reprise:'Reprendre', rh:'Équipe', devis:'Devis'};
+const COURT = {securite:'Sécurité', droit:'Droit et impôts', ia:'IA', reprise:'Reprendre', rh:'Équipe', devis:'Devis', secteur:'Choisir', metallerie:'Métallerie', menuiserie:'Menuiserie', fermetures:'Fermetures'};
 const court = m => COURT[m.id] || m.t;
 /* Une couleur du carnet par matière et par page */
-const TON = {entreprise:'orange', metier:'brown', compta:'blue', devis:'teal', tresorerie:'gold', commercial:'salmon', communication:'pink', production:'sand', rh:'violet', securite:'butter', droit:'lav', pilotage:'sage', ia:'moss', reprise:'peach', accueil:'butter', seance:'orange', dossier:'rose', outils:'sage', resultats:'teal', test:'violet', revisions:'salmon'};
-const BLOC = {"Comprendre":'orange', "L'argent":'blue', 'Vendre et parler':'salmon', 'Produire et encadrer':'violet', 'Les règles':'lav', 'Diriger':'sage', 'Reprendre':'peach'};
+const TON = {entreprise:'orange', metier:'brown', compta:'blue', devis:'teal', tresorerie:'gold', commercial:'salmon', communication:'pink', production:'sand', rh:'violet', securite:'butter', droit:'lav', pilotage:'sage', ia:'moss', secteur:'rose', metallerie:'brown', menuiserie:'gold', fermetures:'blue', reprise:'peach', accueil:'butter', seance:'orange', dossier:'rose', outils:'sage', resultats:'teal', test:'violet', revisions:'salmon'};
+const BLOC = {"Comprendre":'orange', "L'argent":'blue', 'Vendre et parler':'salmon', 'Produire et encadrer':'violet', 'Les règles':'lav', 'Diriger':'sage', 'Choisir son secteur':'rose', 'Reprendre':'peach'};
 const ton = x => `--c:var(--${x});--w:var(--${x}-w);--t:var(--${x}-t)`;
 /* Entête de page : flèche, titre surligné, sous-titre */
 const tete = (fil, titre, sous, lien) => { const w = fil.length * 8.4 + 40, t = lien ? 'a' : 'span'; return `<div class="top"><${t} class="arrow"${lien ? ` href="${lien}"` : ''}><svg width="${w}" height="32" viewBox="0 0 ${w} 32" aria-hidden="true"><path d="M2 4H${w - 24}L${w - 4} 16L${w - 24} 28H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><text x="11" y="21">${esc(fil)}</text></svg></${t}><h1>${titre}</h1><p>${sous}</p></div>`; };

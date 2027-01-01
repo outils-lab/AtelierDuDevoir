@@ -71,11 +71,11 @@ td{text-align:left;padding:8px 7px;border-bottom:1.5px dotted var(--line);vertic
 .tag,.box>h2,.quiz>h2,.ia>h3,.calc>h2{position:absolute;top:-16px;left:12px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font-family:var(--title);font-weight:700;font-size:18px;line-height:1.3;padding:2px 10px;background:var(--c);color:var(--t);border:1.5px solid var(--ink);border-radius:4px;box-shadow:2.5px 2.5px 0 var(--ink);transform:rotate(-1.2deg)}
 .total,.big{display:block;font-family:var(--title);font-weight:700;font-size:clamp(40px,12vw,60px);line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
 .big{font-size:44px}
-.rail{display:flex;gap:4px;height:190px;border-block:5px solid var(--ink);margin:18px 0 8px}
+.rail{display:flex;gap:3px;height:190px;border-block:5px solid var(--ink);margin:18px 0 8px}
 .rail a{flex:1;position:relative;background:var(--card);border-inline:1.5px solid var(--ink);text-decoration:none;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .rail i,.bar i{background:repeating-linear-gradient(-45deg,var(--c) 0 2px,var(--w) 2px 7px)}
 .rail i{position:absolute;inset:auto 0 0 0;border-top:1.5px solid var(--ink)}
-.rail span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);font-size:15px;line-height:1.1;white-space:nowrap;background:var(--card);border-radius:3px;padding:3px 0}
+.rail span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;line-height:1;white-space:nowrap;background:var(--card);border-radius:3px;padding:3px 0}
 .cap{font-size:16px;color:var(--soft);margin:0}
 .mat,.les{text-decoration:none;color:inherit;border-top:1.5px dotted var(--line);padding:11px 0}
 .mat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}.mat b,.les b{font-size:19px;line-height:1.25}
@@ -111,16 +111,16 @@ textarea{width:100%;min-height:120px;resize:vertical;font-size:19px;line-height:
 footer{padding:34px 0 60px;color:var(--soft);font-size:16px}
 </style>
 <main id="v"></main>
-<footer hidden><div class="in">L'Atelier Bertin et tous ses chiffres sont inventés pour le cours. Règles et montants vérifiés en décembre 2026 : ils changent, fais-les confirmer par ton expert-comptable ou ton avocat avant de décider. <span id="ret"></span></div></footer>
-<script src="cours-1.js?v=4"></script><script src="cours-2.js?v=4"></script><script src="cours-3.js?v=4"></script><script src="cours-4.js?v=4"></script>
-<script src="evaluation.js?v=4"></script><script src="exercices.js?v=4"></script>
+<footer hidden><div class="in">L'Atelier Bertin, Vasseur, Delorme et leurs chiffres sont inventés pour le cours. Règles et montants vérifiés entre décembre 2026 et janvier 2027 : ils changent, fais-les confirmer par ton expert-comptable ou ton avocat avant de décider. <span id="ret"></span></div></footer>
+<script src="cours-1.js?v=5"></script><script src="cours-2.js?v=5"></script><script src="cours-3.js?v=5"></script><script src="cours-4.js?v=5"></script>
+<script src="evaluation.js?v=5"></script><script src="exercices.js?v=5"></script><script src="secteurs.js?v=5"></script>
 <script>
 /* Sur le site : le compte famille (Supabase). Dans Claude : rien à charger, la page est déjà privée. */
 {
   const suite = l => l.forEach(u => { const s = document.createElement('script'); s.src = u; s.async = false; document.body.append(s); });
   window.CHEZ_CLAUDE = !!window.claude || /claude/.test(location.hostname);
-  if (window.CHEZ_CLAUDE) suite(['ecole.js?v=4']);
-  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js?v=4']); }
+  if (window.CHEZ_CLAUDE) suite(['ecole.js?v=5']);
+  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js?v=5']); }
 }
 </script>
 </body>
