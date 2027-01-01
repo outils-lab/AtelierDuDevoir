@@ -75,7 +75,36 @@ ex:["Tu as deux semaines pour te faire un avis sur un secteur. Cite cinq choses 
 ia:"Elle fait toute la partie lecture en une heure et te prépare les questions. Les rencontres, c'est toi.",
 q:[["Où trouver gratuitement les marges habituelles d'un métier ?",["À la Banque de France, par secteur","Nulle part","À la mairie"],0,"Les fascicules sectoriels sont publics."],
 ["Qui sait le mieux qui paie et qui ferme ?",["Les fournisseurs","Les voisins","Les journaux"],0,"Ils livrent tous les ateliers du coin."],
-["Pourquoi passer une journée en atelier ?",["Pour apprendre le geste","Pour savoir si ce monde te convient","Pour faire peur au chef"],1,"Tu vas y passer dix ans."]]}
+["Pourquoi passer une journée en atelier ?",["Pour apprendre le geste","Pour savoir si ce monde te convient","Pour faire peur au chef"],1,"Tu vas y passer dix ans."]]},
+{id:'h4', t:"Quatre vrais dossiers du Loiret", o:"Comparer les entreprises inventées du cours à la réalité d'ici.",
+x:`Ici, rien n'est inventé. Ce sont deux entreprises du Loiret qui publient leurs comptes, et deux annonces de vente relevées début janvier 2027. Les noms sont retirés.
+# Deux entreprises en activité
+| | Métallerie A | Menuiserie B |
+| Salariés | 10 à 19 | 10 à 19 |
+| Comptes clos en | sept. 2024 | déc. 2025 |
+| Ventes | 1 518 000 € | 1 855 000 € |
+| Résultat d'exploitation | 85 000 € | 58 000 € |
+| Résultat net | 77 000 € | 18 000 € |
+| Capitaux propres | 218 000 € | 143 000 € |
+| Dettes | 210 000 € | 578 000 € |
+| En banque | 93 000 € | 0 € |
+**B vend plus que A, mais A est bien plus solide.** A dégage 5,6 % d'exploitation, B 3,1 %. Et en deux ans, B a perdu 13 % de ses ventes. Le chiffre d'affaires ne dit presque rien de la santé d'une boîte.
+# Deux annonces de vente
+| | Fermetures C | Tôlerie D |
+| Ventes annoncées | 1 200 000 € | 650 000 € |
+| Effectif | 7 salariés | 3, dont le patron |
+| Prix demandé | 350 000 € | 200 000 € |
+| Clients | Surtout particuliers | Industrie |
+| EBE | Non donné | Non donné |
+Dans la C, **c'est le patron qui prend les cotes et chiffre**. Dans la D, l'activité est limitée par le manque de gens qualifiés, et on y cherche un profil industriel **opérationnel**. Deux drapeaux rouges pour toi, avant même de parler du prix.
+# Ce que ça t'apprend sur le cours
+La métallerie Bertin affiche 10 % d'EBE : c'est **optimiste**. La métallerie A, bien réelle, est plutôt à 6 %. Garde ce repère en tête quand un cédant te promet mieux.`,
+cas:"Pour comparer : Bertin est inventée, avec 7 salariés et 900 000 € de ventes. Sa taille est plausible, sa marge est un peu flatteuse, et son passage à 5,6 % après retraitement du salaire du patron la ramène dans la réalité.",
+ex:["L'annonce C demande 350 000 € pour les parts et ne donne pas l'EBE. Avec un multiple de 4, et sans dette ni trésorerie connues, quel EBE retraité faudrait-il pour justifier ce prix ? Quel pourcentage des 1 200 000 € de ventes cela représente-t-il ?","350 000 ÷ 4 = **87 500 €**. 87 500 ÷ 1 200 000 = **7,3 %** des ventes, **après** avoir payé un vrai salaire de dirigeant. C'est possible, mais c'est mieux que la métallerie A. Première question au cédant : « Montrez-moi vos trois derniers bilans. »"],
+ia:"Donne-lui le numéro SIREN d'une entreprise : elle cherche les comptes publiés et fait le tableau. Beaucoup de petites sociétés cachent leurs comptes : dans ce cas, seul le cédant peut te les donner.",
+q:[["B vend plus que A. Laquelle est la plus solide ?",["A, avec plus de capitaux propres et moins de dettes","B, parce que ses ventes sont plus élevées","On ne peut pas comparer"],0,"A a 218 000 € en propre pour 210 000 € de dettes. B a 143 000 € pour 578 000 €."],
+["Dans une annonce, l'EBE n'est pas indiqué. Tu :",["Penses que tout va bien","Demandes les trois derniers bilans","Fais une offre au prix demandé"],1,"Sans EBE, le prix ne veut rien dire."],
+["Le patron de l'entreprise C prend les cotes et chiffre les chantiers. Pour toi, c'est :",["Un avantage","Un risque majeur s'il n'y a pas de relais","Sans importance"],1,"Le savoir qui fait gagner de l'argent part avec lui."]]}
 ]});
 
 S.push({id:'metallerie', bloc:BL, t:'Reprendre une métallerie', d:"Le modèle, la visite et les pièges, vus par un repreneur.",
@@ -295,6 +324,7 @@ Object.assign(window.CLES, {
 h1:["Un modèle qui tourne sans le patron au poste technique","Obligation, besoin, envie : pas la même résistance","Mon avantage : la sécurité et les clients industriels"],
 h2:["La plupart de ces boîtes sont trop petites pour un non-spécialiste","Il faut un relais technique qui reste","Son coût se retire de l'EBE s'il n'existe pas"],
 h3:["Les ratios de la Banque de France","Patrons, fournisseurs, client, salarié","Une journée en atelier et une en pose"],
+h4:["Le chiffre d'affaires ne dit pas si une boîte est solide","Une vraie métallerie d'ici tourne autour de 6 %","Pas d'EBE dans l'annonce : je demande trois bilans"],
 y1:["Trois modèles : bâtiment, industrie, sous-traitance","Comparer au secteur après retraitement","Mix, chiffrage, facturation : des leviers sans souder"],
 y2:["Pièces qui dorment, air, plans, planning","Dire franchement que je ne suis pas soudeur","Revenir une deuxième fois"],
 y3:["Certificats, qualifications, décennale","Le passé de la société vient avec les parts","Chaque défaut se chiffre et se déduit"],
@@ -309,6 +339,7 @@ Object.assign(window.EXOS, {
 h1:[["Trois raisons différentes ?",{min:3,de:[/savoir|competen|technique|machine|regle|metier/,/client|relation|carnet|contact/,/devis|chiffr|prix/,/relais|remplac|personne|seul|equipe|trop petit|petite|taille|4 salari/,/\bpart\b|depart|parti|retraite|depend/]}]],
 h2:[["Combien reste-t-il après l'embauche ?",28000],["Est-ce que ça passe ?",/\bnon\b|pas assez|insuffis|ne passe pas|passe pas|manque|impossible|trop juste|\b2 ?000\b/]],
 h3:[["Cinq actions différentes ?",{min:5,de:[/banque de france|ratio|statisti|chiffre|insee|etude/,/conjoncture|capeb|\bffb\b|syndicat|federation/,/patron|dirigeant|chef d.?entreprise|entrepreneur/,/fournisseur/,/client/,/salari|ouvrier|technicien/,/atelier|visite|immersion|journee|stage/,/\bpose\b|chantier/,/annonce/,/bilan|comptes/,/internet|lire|article|recherche/,/comptable|banquier|\bcci\b|\bcma\b|\bcra\b/]}]],
+h4:[["Quel EBE justifie ce prix ?",87500],["Quel pourcentage des ventes ?",7.3]],
 y1:[["Laquelle ?",/\bb\b|deuxieme|seconde/],["Pourquoi ?",/regul|revien|recurr|nombreu|vingt|\b20\b|diversif|depend|deux promoteurs|2 promoteurs|promoteur|neuf|risque|industriel/]],
 y2:[["Les portails sous la bâche ?",/litige|erreur|paie|paye|impaye|invendu|bloqu|dort|mauvais|refus|argent/],["Le voile bleu ?",/fumee|aspir|ventil|captage|sante|cancer|conformit|danger|extraction/],["Les plans sans date ?",/ancien|version|indice|erreur|refaire|repris|faux|fausse|trompe|organis|suivi/]],
 y3:[["Quelle valeur, une fois tout déduit ?",215000]],

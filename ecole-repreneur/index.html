@@ -111,16 +111,16 @@ textarea{width:100%;min-height:120px;resize:vertical;font-size:19px;line-height:
 footer{padding:34px 0 60px;color:var(--soft);font-size:16px}
 </style>
 <main id="v"></main>
-<footer hidden><div class="in">L'Atelier Bertin, Vasseur, Delorme et leurs chiffres sont inventés pour le cours. Règles et montants vérifiés entre décembre 2026 et janvier 2027 : ils changent, fais-les confirmer par ton expert-comptable ou ton avocat avant de décider. <span id="ret"></span></div></footer>
-<script src="cours-1.js?v=5"></script><script src="cours-2.js?v=5"></script><script src="cours-3.js?v=5"></script><script src="cours-4.js?v=5"></script>
-<script src="evaluation.js?v=5"></script><script src="exercices.js?v=5"></script><script src="secteurs.js?v=5"></script>
+<footer hidden><div class="in">L'Atelier Bertin, Vasseur, Delorme et leurs chiffres sont inventés pour le cours, sauf les dossiers de la leçon « Quatre vrais dossiers du Loiret ». Règles et montants vérifiés entre décembre 2026 et janvier 2027 : ils changent, fais-les confirmer par ton expert-comptable ou ton avocat avant de décider. <span id="ret"></span></div></footer>
+<script src="cours-1.js?v=6"></script><script src="cours-2.js?v=6"></script><script src="cours-3.js?v=6"></script><script src="cours-4.js?v=6"></script>
+<script src="evaluation.js?v=6"></script><script src="exercices.js?v=6"></script><script src="secteurs.js?v=6"></script>
 <script>
 /* Sur le site : le compte famille (Supabase). Dans Claude : rien à charger, la page est déjà privée. */
 {
   const suite = l => l.forEach(u => { const s = document.createElement('script'); s.src = u; s.async = false; document.body.append(s); });
   window.CHEZ_CLAUDE = !!window.claude || /claude/.test(location.hostname);
-  if (window.CHEZ_CLAUDE) suite(['ecole.js?v=5']);
-  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js?v=5']); }
+  if (window.CHEZ_CLAUDE) suite(['ecole.js?v=6']);
+  else { document.getElementById('ret').innerHTML = '<br><a href="../passage-secret.html">Retour au passage secret</a>'; suite(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'ecole.js?v=6']); }
 }
 </script>
 </body>
