@@ -3,6 +3,12 @@
 const C = window.COURS, V = document.getElementById('v'), $ = i => document.getElementById(i);
 const COURT = {securite:'Sécurité', droit:'Droit et impôts', ia:'IA', reprise:'Reprendre', rh:'Équipe', devis:'Devis'};
 const court = m => COURT[m.id] || m.t;
+/* Une couleur du carnet par matière et par page */
+const TON = {entreprise:'orange', metier:'brown', compta:'blue', devis:'teal', tresorerie:'gold', commercial:'salmon', communication:'pink', production:'sand', rh:'violet', securite:'butter', droit:'lav', pilotage:'sage', ia:'moss', reprise:'peach', accueil:'butter', seance:'orange', dossier:'rose', outils:'sage', resultats:'teal', test:'violet', revisions:'salmon'};
+const BLOC = {"Comprendre":'orange', "L'argent":'blue', 'Vendre et parler':'salmon', 'Produire et encadrer':'violet', 'Les règles':'lav', 'Diriger':'sage', 'Reprendre':'peach'};
+const ton = x => `--c:var(--${x});--w:var(--${x}-w);--t:var(--${x}-t)`;
+/* Entête de page : flèche, titre surligné, sous-titre */
+const tete = (fil, titre, sous, lien) => { const w = fil.length * 8.4 + 40, t = lien ? 'a' : 'span'; return `<div class="top"><${t} class="arrow"${lien ? ` href="${lien}"` : ''}><svg width="${w}" height="32" viewBox="0 0 ${w} 32" aria-hidden="true"><path d="M2 4H${w - 24}L${w - 4} 16L${w - 24} 28H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><text x="11" y="21">${esc(fil)}</text></svg></${t}><h1>${titre}</h1><p>${sous}</p></div>`; };
 const LEC = {}; C.forEach(m => m.l.forEach((l, i) => LEC[l.id] = {l, m, i}));
 const TOUTES = C.flatMap(m => m.l);
 
@@ -41,8 +47,8 @@ async function relierClaude() {
 }
 /* Sur le site : même verrou que le passage secret. est_admin() est vérifié par Supabase, pas ici. */
 function porte(titre, texte, lien, libelle) {
-  document.querySelector('nav').hidden = true; document.querySelector('footer').hidden = true;
-  V.innerHTML = `<div class="read" style="padding-top:60px"><h1>${titre}</h1><p style="margin-top:14px">${texte}</p><div class="row"><a class="btn" href="${lien}">${libelle}</a></div></div>`;
+  $('haut').hidden = true; document.querySelector('footer').hidden = true;
+  V.innerHTML = tete('Passage secret', titre, texte) + `<div class="row" style="justify-content:center"><a class="btn" href="${lien}">${libelle}</a></div>`;
 }
 async function entrer() {
   if (window.CHEZ_CLAUDE) { ouvrir(); if (window.claude && window.claude.use) relierClaude(); return; }
@@ -189,18 +195,19 @@ function score(id, s, t) { const a = P[id] || {}; const mieux = !a.t || s / t >=
 /* ---------- Pages ---------- */
 function accueil() {
   const s = suivante(), f = TOUTES.filter(l => faite(l.id)).length, du = dues().length;
-  V.innerHTML = `<section class="hero"><div class="in"><div><h1>École du repreneur</h1><p style="margin-top:14px">Apprendre à gérer une entreprise en partant de zéro, avec un but : en reprendre une. ${C.length} matières, ${TOUTES.length} leçons, une métallerie comme fil rouge.</p>
-    <div class="row">${P.test || f ? `<a class="btn" href="#seance">Ma séance du jour${du ? ` : ${du} question${du > 1 ? 's' : ''} à revoir` : ''}</a>` : '<a class="btn" href="#test">Commencer par le test de niveau</a>'}${s ? `<a class="btn b2" href="#l-${s.id}">${noteL(s.id) != null ? 'Recommencer : ' + fr(s.t) : f ? 'Leçon suivante' : 'Aller à la première leçon'}</a>` : ''}</div></div>
-    <div><div class="rail">${C.map(m => `<a href="#m-${m.id}" aria-label="${esc(m.t)}, ${pct(m)} %"><i style="height:${pct(m)}%"></i><span>${esc(court(m))}</span></a>`).join('')}</div><p class="cap">${f} leçon${f > 1 ? 's' : ''} validée${f > 1 ? 's' : ''} sur ${TOUTES.length}. Un barreau est plein quand la matière est maîtrisée.</p></div></div></section>
-  <div class="in">${[...new Set(C.map(m => m.bloc))].map(b => { const k = window.CAS.find(x => x.b === b); return `<section class="bloc"><h2>${esc(b)}</h2><div>${C.filter(m => m.bloc === b).map(m => `<a class="mat" href="#m-${m.id}"><span><b>${esc(m.t)}</b><small>${fr(m.d)}</small></span><em>${niveau(m)}<div class="bar"><i style="width:${pct(m)}%"></i></div></em></a>`).join('')}<a class="mat" href="#k-${k.id}"><span><b>Mise en situation</b><small>${fr(k.t)}</small></span><em>${P['k-' + k.id] && P['k-' + k.id].p ? P['k-' + k.id].p.length + ' / 5' : 'À faire'}</em></a></div></section>`; }).join('')}<p id="sauv" style="margin:24px 0 0">${TXT_SAUV[sauvegarde]()}</p></div>`;
+  V.innerHTML = tete('Romain', 'École du repreneur', `Partir de zéro, et finir par reprendre une entreprise.`) + `<div class="in">
+  <section class="box" style="margin-top:6px"><h2>Ma progression</h2><span class="total">${f} / ${TOUTES.length}</span><p>leçon${f > 1 ? 's' : ''} validée${f > 1 ? 's' : ''} à 90 %</p>
+    <div class="row">${P.test || f ? `<a class="btn" href="#seance">Ma séance du jour${du ? ` : ${du} à revoir` : ''}</a>` : '<a class="btn" href="#test">Commencer par le test de niveau</a>'}${s ? `<a class="btn b2" href="#l-${s.id}">${noteL(s.id) != null ? 'Recommencer : ' + fr(s.t) : f ? 'Leçon suivante' : 'Aller à la première leçon'}</a>` : ''}</div>
+    <div class="rail">${C.map(m => `<a href="#m-${m.id}" style="${ton(TON[m.id])}" aria-label="${esc(m.t)}, ${pct(m)} %">${pct(m) ? `<i style="height:${pct(m)}%"></i>` : ''}<span>${esc(court(m))}</span></a>`).join('')}</div><p class="cap">Un barreau est plein quand la matière est maîtrisée.</p></section>
+  ${[...new Set(C.map(m => m.bloc))].map(b => { const k = window.CAS.find(x => x.b === b), pk = (P['k-' + k.id] || {}).p; return `<section class="box" style="${ton(BLOC[b])}"><h2>${esc(b)}</h2>${C.filter(m => m.bloc === b).map(m => `<a class="mat" href="#m-${m.id}" style="${ton(TON[m.id])}"><span><b>${esc(m.t)}</b><small>${fr(m.d)}</small></span><em>${niveau(m)}</em><div class="bar"><i style="width:${pct(m)}%"></i></div></a>`).join('')}<a class="mat" href="#k-${k.id}"><span><b>Mise en situation</b><small>${fr(k.t)}</small></span><em>${pk ? pk.length + ' / 5' : 'À faire'}</em></a></section>`; }).join('')}<p id="sauv" style="margin:28px 0 0">${TXT_SAUV[sauvegarde]()}</p></div>`;
 }
 function matiere(m) {
   const r = P['q-' + m.id], c = calcsDe(m);
-  V.innerHTML = `<div class="top"><div class="read"><h1>${esc(m.t)}</h1><p>${fr(m.d)}</p></div></div><div class="read">
-  <h3 style="margin-top:0">${niveau(m)} : mes preuves</h3><div class="pre">${preuves(m).map(([a, b, x, n]) => `<div><span><b>${a}</b> <small>${b}</small></span><em class="${x >= n ? 'ok' : ''}">${n === 1 ? (x ? 'Fait' : 'À faire') : x + ' / ' + n}</em><div class="bar"><i style="width:${x / n * 100}%"></i></div></div>`).join('')}</div>
-  <h3>Les leçons</h3>${m.l.map((l, i) => { const p = noteL(l.id); return `<a class="les" href="#l-${l.id}"><span>${i + 1}</span><b>${fr(l.t)}<small>${fr(l.o)}</small></b><em class="${faite(l.id) ? 'ok' : ''}">${p != null ? n20(p) + ' / 20' + (faite(l.id) ? '' : ' · à refaire') : 'À faire'}</em></a>`; }).join('')}
+  V.innerHTML = tete(m.bloc, esc(m.t), fr(m.d), '#accueil') + `<div class="read">
+  <section class="box" style="margin-top:6px"><h2>${niveau(m)}</h2><div class="pre">${preuves(m).map(([a, b, x, n]) => `<div><span><b>${a}</b> <small>${b}</small></span><em class="${x >= n ? 'ok' : ''}">${n === 1 ? (x ? 'Fait' : 'À faire') : x + ' / ' + n}</em><div class="bar"><i style="width:${x / n * 100}%"></i></div></div>`).join('')}</div></section>
+  <section class="box"><h2>Les leçons</h2>${m.l.map((l, i) => { const p = noteL(l.id); return `<a class="les" href="#l-${l.id}"><span>${i + 1}</span><b>${fr(l.t)}<small>${fr(l.o)}</small></b><em class="${faite(l.id) ? 'ok' : ''}">${p != null ? n20(p) + ' / 20' + (faite(l.id) ? '' : ' · à refaire') : 'À faire'}</em></a>`; }).join('')}</section>
   <div class="row"><a class="btn" href="#q-${m.id}">${r ? 'Refaire l’interro' : 'Passer l’interro'}</a>${r ? `<p style="align-self:center;margin:0">Meilleure note : <b>${r.s} / ${r.t}</b></p>` : ''}</div>
-  ${c.length ? `<h3>Les calculs</h3>${c.map(x => `<a class="les" href="#c-${x.id}"><b>${fr(x.t)}</b><em class="${suite3(x.id) >= 3 ? 'ok' : ''}">${suite3(x.id) >= 3 ? 'Acquis' : suite3(x.id) + ' / 3 de suite'}</em></a>`).join('')}` : ''}
+  ${c.length ? `<section class="box"><h2>Les calculs</h2>${c.map(x => `<a class="les" href="#c-${x.id}"><b>${fr(x.t)}</b><em class="${suite3(x.id) >= 3 ? 'ok' : ''}">${suite3(x.id) >= 3 ? 'Acquis' : suite3(x.id) + ' / 3 de suite'}</em></a>`).join('')}</section>` : ''}
   <div class="ia"><h3>Ce que l'IA fait dans cette matière</h3><p><b>Elle fait tout, tu contrôles</b></p>${liste(m.seule)}<p><b>Elle prépare, tu décides</b></p>${liste(m.prep)}<p><b>Ça reste pour toi</b></p>${liste(m.toi)}
   <p><b>Questions à lui poser</b></p><ul class="ask">${m.ask.map((a, i) => `<li><span>${fr(a)}</span><button data-c="${i}">Copier</button></li>`).join('')}</ul></div></div>`;
   V.querySelectorAll('[data-c]').forEach(b => b.onclick = () => copier(m.ask[b.dataset.c], b));
@@ -208,7 +215,7 @@ function matiere(m) {
 function copier(t, b) { const a = b.textContent; const dit = x => { b.textContent = x; setTimeout(() => b.textContent = a, 1800); }; try { navigator.clipboard.writeText(t).then(() => dit('Copié'), () => dit('Copie refusée')); } catch (e) { dit('Copie refusée'); } }
 function lecon({l, m, i}) {
   const k = TOUTES.indexOf(l), av = TOUTES[k - 1], ap = TOUTES[k + 1], carnet = P['n-' + l.id], x0 = P['x-' + l.id] || {}, E0 = 'e-' + l.id;
-  V.innerHTML = `<div class="top"><div class="read"><a href="#m-${m.id}">${esc(m.t)}</a> · leçon ${i + 1} sur ${m.l.length}${noteL(l.id) != null ? ` · meilleure note ${n20(noteL(l.id))}/20` : ''}<h1 style="margin-top:8px">${fr(l.t)}</h1><p>${fr(l.o)}</p></div></div><article class="read">${md(l.x)}
+  V.innerHTML = tete(court(m), fr(l.t), `Leçon ${i + 1} sur ${m.l.length}. ${fr(l.o)}${noteL(l.id) != null ? `<br>Meilleure note : ${n20(noteL(l.id))}/20` : ''}`, '#m-' + m.id) + `<article class="read"><div class="cours">${md(l.x)}</div>
   <div class="cas"><h3>À l'Atelier Bertin</h3>${md(l.cas)}</div>
   <div class="ia"><h3>Et l'IA là-dedans ?</h3>${md(l.ia)}</div>
   <section class="quiz"><h2>1. À toi de répondre</h2><p>Sur 12 points</p>${md(l.ex[0])}<label for="rx">Ta réponse</label><textarea id="rx"></textarea><div id="ex" aria-live="polite"></div></section>
@@ -241,6 +248,7 @@ function lecon({l, m, i}) {
     if (!e.fini || !p.run) { N.innerHTML = `<h2>Ma note</h2><p>${e.fini ? 'Il te reste le quiz.' : p.run ? 'Il te reste l’exercice écrit.' : 'Réponds à l’exercice et au quiz pour avoir ta note.'} Il faut 18/20, soit 90 %, pour valider la leçon.</p>`; return; }
     const t = e.r * 12 + p.dernier / 3 * 8, g = P['g-' + l.id] || {}, ok = t >= SEUIL - .01;
     if (g.run !== e.h.length) garder('g-' + l.id, {note: Math.max(g.note || 0, t), der: t, run: e.h.length, n: (g.n || 0) + 1});
+    N.className = 'note ' + (ok ? 'bon' : 'non');
     N.innerHTML = `<h2>Ma note</h2><p class="big">${n20(t)} / 20</p><p>${ok ? '<b>Leçon validée.</b>' : `<b>Moins de 90 % : on recommence.</b> ${e.r < 1 && p.dernier < 3 ? 'Relis la leçon et le corrigé' : e.r < 1 ? 'C’est l’exercice écrit qui coince : relis le corrigé' : 'C’est le quiz qui coince : relis la leçon'}, puis refais tout sans regarder.`}</p><div class="row">${ok ? (ap ? `<a class="btn" href="#l-${ap.id}">Suivante : ${fr(ap.t)}</a>` : '') : ''}<button class="btn ${ok ? 'b2' : ''}" id="tout">Recommencer la leçon</button></div>`;
     $('tout').onclick = () => { garder(E0, {txt: '', h: ex().h}); garder(l.id, {...P[l.id], run: 0}); afficher(); }; onglets(); };
   exo(); qz(); noteLecon();
@@ -253,7 +261,7 @@ function lecon({l, m, i}) {
   const z = $('note'); z.value = carnet ? carnet.txt : ''; let t;
   z.oninput = () => { clearTimeout(t); t = setTimeout(() => garder('n-' + l.id, {txt: z.value}), 700); };
 }
-const cadre = (t, x) => { V.innerHTML = `<div class="top"><div class="read"><h1>${t}</h1><p>${x}</p></div></div><div class="read"><div id="qz"></div></div>`; return $('qz'); };
+const cadre = (t, x) => { V.innerHTML = tete('École', t, x, '#accueil') + `<div class="read"><div id="qz"></div></div>`; return $('qz'); };
 function interro(m) {
   const Z = cadre('Interro : ' + esc(m.t), 'Tu es seul : aucune correction avant la fin. Il faut 80 % pour valider. Dis « je ne sais pas » plutôt que de deviner.');
   epreuveSeule(Z, melange([...pris(clesDe(m), 10), ...pris(calcsDe(m), 2).map(c => 'calc:' + c.id)]), S => { score('q-' + m.id, S.s, S.t);
@@ -295,8 +303,8 @@ function situation(k) {
 function dossier() {
   const f = (P.dossier || {}).f || {}, n = window.DOSSIER.reduce((a, b) => a + b[1].length, 0);
   const fait = () => Object.values(((P.dossier || {}).f) || {}).filter(Boolean).length;
-  V.innerHTML = `<div class="top"><div class="read"><h1>Mon dossier de reprise</h1><p><b id="nd"></b> étapes faites sur ${n}. Coche au fur et à mesure, dans la vraie vie.</p></div></div><div class="read">
-  ${window.DOSSIER.map(([t, a], i) => `<h3>${t}</h3>${a.map((x, j) => `<label class="chk"><input type="checkbox" id="d${i}-${j}" ${f[i + '-' + j] ? 'checked' : ''}><span>${fr(x)}</span></label>`).join('')}`).join('')}
+  V.innerHTML = tete('École', 'Mon dossier de reprise', `<b id="nd"></b> étapes faites sur ${n}. Coche au fur et à mesure, dans la vraie vie.`, '#accueil') + `<div class="read">
+  ${window.DOSSIER.map(([t, a], i) => `<section class="box" style="${ton(['orange', 'salmon', 'blue', 'gold', 'teal'][i])}${i ? '' : ';margin-top:6px'}"><h2>${t}</h2>${a.map((x, j) => `<label class="chk"><input type="checkbox" id="d${i}-${j}" ${f[i + '-' + j] ? 'checked' : ''}><span>${fr(x)}</span></label>`).join('')}</section>`).join('')}
   <h3>Mes critères, mes interdits, mes contacts</h3><label for="crit">Garde ici ce que tu cherches et ce que tu refuses. N'y mets aucun nom d'entreprise couvert par un accord de confidentialité.</label><textarea id="crit" style="min-height:180px"></textarea></div>`;
   $('nd').textContent = fait();
   V.querySelectorAll('.chk input').forEach(c => c.onchange = () => { garder('dossier', {f: {...((P.dossier || {}).f || {}), [c.id.slice(1)]: c.checked}}); $('nd').textContent = fait(); });
@@ -304,8 +312,8 @@ function dossier() {
 }
 function resultats() {
   const e = erreurs(), c = (P.confiance || {}).c || {}, sur = c[2], L = {2: 'Sûr', 1: 'J’hésite', 0: 'Au hasard'};
-  V.innerHTML = `<div class="top"><div class="read"><h1>Mon livret</h1><p>Une matière est maîtrisée quand toutes les preuves sont réunies : comprendre, expliquer, calculer, retenir dans le temps, et réussir seul.</p></div></div><div class="read">
-  ${C.map(m => `<a class="mat" href="#m-${m.id}"><span><b>${esc(m.t)}</b><small>${preuves(m).map(([a, , x, n]) => a + ' ' + (n === 1 ? (x ? 'oui' : 'non') : x + '/' + n)).join(' · ')}</small></span><em>${niveau(m)}<div class="bar"><i style="width:${pct(m)}%"></i></div></em></a>`).join('')}
+  V.innerHTML = tete('École', 'Mon livret', 'Une matière est maîtrisée quand toutes les preuves sont réunies : comprendre, expliquer, calculer, retenir dans le temps, et réussir seul.', '#accueil') + `<div class="read"><section class="box" style="margin-top:6px"><h2>Mes matières</h2>
+  ${C.map(m => `<a class="mat" href="#m-${m.id}" style="${ton(TON[m.id])}"><span><b>${esc(m.t)}</b><small>${preuves(m).map(([a, , x, n]) => a + ' ' + (n === 1 ? (x ? 'oui' : 'non') : x + '/' + n)).join(' · ')}</small></span><em>${niveau(m)}</em><div class="bar"><i style="width:${pct(m)}%"></i></div></a>`).join('')}</section>
   <h3>Est-ce que tu sais ce que tu sais ?</h3>${sur ? `<table><thead><tr><th>Quand tu réponds</th><th style="text-align:right">Fois</th><th style="text-align:right">Juste</th></tr></thead><tbody>${[2, 1, 0].filter(z => c[z]).map(z => `<tr><td>${L[z]}</td><td class="n">${c[z][0]}</td><td class="n">${Math.round(c[z][1] / c[z][0] * 100)} %</td></tr>`).join('')}</tbody></table><p style="margin-top:12px">${sur[1] / sur[0] >= .85 ? 'Quand tu es sûr, tu as raison : ton jugement est fiable.' : 'Tu es parfois sûr à tort. Pour un patron, c’est le plus dangereux : vérifie avant de décider.'}</p>` : '<p>Réponds à quelques quiz pour le découvrir.</p>'}
   <div class="row"><button class="btn" id="cb">Copier mon bilan pour Claude</button><a class="btn b2" href="#revisions">Réviser mes erreurs (${e.length})</a><a class="btn b2" href="#test">${P.test ? 'Refaire' : 'Faire'} le test de niveau</a></div>
   ${e.length ? '<h3>À corriger en premier</h3>' + e.slice(0, 15).map(k => { const x = question(k); return `<a class="les" href="#l-${x.l.id}"><b>${fr(x.q[0])}<small>${esc(x.m.t)}${cartes()[k].f ? ' · tu en étais sûr' : ''}</small></b></a>`; }).join('') : ''}</div>`;
@@ -331,7 +339,7 @@ const OUTILS = [
     q >= 1.3 ? 'Zone de confort. Teste quand même la perte du premier client.' : q >= 1 ? 'Trop tendu : baisse le prix, allonge le crédit vendeur ou augmente l’apport.' : 'L’entreprise ne peut pas rembourser à ces conditions.']; }}];
 function outils() {
   const m = (P.outils || {}).v || {};
-  V.innerHTML = `<div class="top"><div class="in"><h1>Outils</h1><p>Trois calculateurs pour t'entraîner sur de vrais chiffres. Ils donnent un ordre de grandeur, pas un avis d'expert.</p></div></div><div class="in">${OUTILS.map(o => `<section class="calc"><h2>${o.t}</h2><p>${fr(o.p)}</p><div>${o.f.map(([k, l, d]) => `<label for="${o.id}-${k}"><span>${fr(l)}</span><input id="${o.id}-${k}" inputmode="decimal" value="${esc(m[o.id + '-' + k] ?? String(d).replace('.', ','))}"></label>`).join('')}<div class="row"><button class="btn b2" data-r="${o.id}">Remettre l'exemple</button></div></div><div class="out" id="${o.id}-out" aria-live="polite"></div></section>`).join('')}</div>`;
+  V.innerHTML = tete('École', 'Outils', 'Trois calculateurs pour t’entraîner sur de vrais chiffres. Ils donnent un ordre de grandeur, pas un avis d’expert.', '#accueil') + `<div class="in">${OUTILS.map((o, i) => `<section class="calc" style="${ton(['teal', 'gold', 'peach'][i])}"><h2>${o.t}</h2><p>${fr(o.p)}</p><div>${o.f.map(([k, l, d]) => `<label for="${o.id}-${k}"><span>${fr(l)}</span><input id="${o.id}-${k}" inputmode="decimal" value="${esc(m[o.id + '-' + k] ?? String(d).replace('.', ','))}"></label>`).join('')}<div class="row"><button class="btn b2" data-r="${o.id}">Remettre l'exemple</button></div></div><div class="out" id="${o.id}-out" aria-live="polite"></div></section>`).join('')}</div>`;
   let t;
   const compte = o => { const x = {}; o.f.forEach(([k]) => x[k] = parseFloat($(o.id + '-' + k).value.replace(/[\s\u00a0\u202f]/g, '').replace('−', '-').replace(',', '.')) || 0); const [a, b, l, c] = o.r(x); $(o.id + '-out').innerHTML = `${a}<b class="big">${b}</b>${l.map(([p, q]) => `<div><span>${fr(p)}</span><b>${q}</b></div>`).join('')}<p>${c}</p>`; };
   const sauver = () => { const v = {}; V.querySelectorAll('.calc input').forEach(i => v[i.id] = i.value); garder('outils', {v}); };
@@ -343,7 +351,9 @@ function outils() {
 function onglets() {
   const h = location.hash.slice(1) || 'accueil', a = h.startsWith('l-') && LEC[h.slice(2)] ? 'm-' + LEC[h.slice(2)].m.id : h.startsWith('q-') ? 'm-' + h.slice(2) : h.startsWith('c-') && calc(h.slice(2)) ? 'm-' + calc(h.slice(2)).m : h;
   const T = [['accueil', 'Accueil'], ['seance', 'Séance'], ...C.map(m => ['m-' + m.id, court(m)]), ['dossier', 'Dossier'], ['outils', 'Outils'], ['resultats', 'Livret']];
-  $('tabs').innerHTML = T.map(([k, t]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+  $('tabs').innerHTML = T.map(([k, t]) => `<a href="#${k}" style="${ton(TON[k.replace(/^m-/, '')])}"${k === a ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+  const cas = h.startsWith('k-') && window.CAS.find(x => x.id === h.slice(2));
+  V.style.cssText = ton(cas ? BLOC[cas.b] : TON[a.replace(/^m-/, '')] || 'butter');
   const c = $('tabs').querySelector('[aria-current]'); if (c) $('tabs').scrollLeft = c.offsetLeft - $('tabs').clientWidth / 2 + c.offsetWidth / 2;
 }
 function afficher(haut = true) {
@@ -357,7 +367,17 @@ function afficher(haut = true) {
   else if (h === 'dossier') dossier(); else if (h === 'outils') outils(); else if (h === 'resultats') resultats(); else accueil();
   if (haut) scrollTo(0, 0);
 }
+/* Thème : automatique, clair, sombre, comme dans le carnet */
+const MODES = ['auto', 'light', 'dark'], DIT = {auto:'automatique', light:'clair', dark:'sombre'}, racine = document.documentElement;
+let mode = 'auto'; try { mode = localStorage.getItem('ecole-theme') || 'auto'; } catch (e) {}
+function theme() {
+  if (mode !== 'auto') racine.dataset.theme = mode; else if (!window.CHEZ_CLAUDE || racine.dataset.choisi) delete racine.dataset.theme;
+  const b = $('theme'); b.title = 'Thème : ' + DIT[mode]; b.setAttribute('aria-label', b.title);
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + {auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h6M12 12h8M12 16h6"/>', light:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M5.6 18.4l1.5-1.5M16.9 7.1l1.5-1.5"/>', dark:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>'}[mode] + '</svg>';
+}
+$('theme').onclick = () => { mode = MODES[(MODES.indexOf(mode) + 1) % 3]; racine.dataset.choisi = 1; try { localStorage.setItem('ecole-theme', mode); } catch (e) {} theme(); };
+theme();
 let pret = false;
-function ouvrir() { pret = true; document.querySelector('nav').hidden = false; document.querySelector('footer').hidden = false; addEventListener('hashchange', () => afficher()); afficher(); }
+function ouvrir() { pret = true; $('haut').hidden = false; document.querySelector('footer').hidden = false; addEventListener('hashchange', () => afficher()); afficher(); }
 entrer();
 }
